@@ -8,6 +8,14 @@ em animação 3D com Three.js.
 
 TCC de Ciência da Computação, PUC-SP.
 
+## Como usar
+
+Funciona como o Scratch: arraste os blocos da paleta para a área de scripts,
+monte um script por objeto (cada um começa com "quando a bandeira for
+clicada") e clique na bandeira verde em cima do palco. O botão vermelho para
+a animação. O visual usa o renderer "zelos" do Blockly (o formato de blocos do
+Scratch) e as cores das categorias do Scratch 3.
+
 ## Arquitetura
 
 ```

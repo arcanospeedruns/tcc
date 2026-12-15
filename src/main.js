@@ -2,7 +2,7 @@ import * as Blockly from 'blockly/core';
 import 'blockly/blocks';
 import * as Ptbr from 'blockly/msg/pt-br';
 import { criarCena } from './cena.js';
-import { registrarBlocos, toolbox, workspaceParaAst, validarAst } from './blocos/index.js';
+import { registrarBlocos, toolbox, criarTema, workspaceParaAst, validarAst } from './blocos/index.js';
 import { interpretar } from './interpretador/index.js';
 // Todos os exemplos de exemplos/*.workspace.json, pelo nome do arquivo.
 const exemplos = import.meta.glob('../exemplos/*.workspace.json', { eager: true, import: 'default' });
@@ -11,7 +11,14 @@ Blockly.setLocale(Ptbr);
 registrarBlocos(Blockly);
 
 // media: ícones e sons do Blockly servidos localmente (funciona sem internet na banca).
-const workspace = Blockly.inject('editor', { toolbox, trashcan: true, zoom: { controls: true }, media: 'blockly-media/' });
+const workspace = Blockly.inject('editor', {
+  toolbox,
+  renderer: 'zelos', // formato de blocos do Scratch, incluído no Blockly
+  theme: criarTema(Blockly),
+  trashcan: true,
+  zoom: { controls: true, startScale: 0.75 },
+  media: 'blockly-media/',
+});
 const cena = criarCena(document.getElementById('cena'));
 
 function astAtual() {
@@ -36,10 +43,16 @@ for (const caminho of Object.keys(exemplos)) {
   seletor.add(new Option(nome.replaceAll('-', ' '), caminho));
 }
 seletor.addEventListener('change', () => {
-  if (seletor.value) Blockly.serialization.workspaces.load(exemplos[seletor.value], workspace);
+  if (!seletor.value) return;
+  Blockly.serialization.workspaces.load(exemplos[seletor.value], workspace);
+  workspace.cleanUp(); // organiza os scripts em coluna, sem sobreposição
 });
 
-document.getElementById('btn-executar').addEventListener('click', () => {
+// Como no Scratch: a bandeira verde (re)começa a animação e o botão vermelho para.
+document.getElementById('btn-parar').addEventListener('click', () => {
+  if (cena.animacaoAtual) cena.animacaoAtual.acao.paused = true;
+});
+document.getElementById('btn-bandeira').addEventListener('click', () => {
   try {
     interpretar(astAtual(), cena);
     saida.hidden = true;
