@@ -28,3 +28,10 @@ npm install
 npm run dev     # abre o editor em http://localhost:5173
 npm test        # testes
 ```
+
+## Blocos
+
+Os blocos ficam em `src/blocos`. Cada bloco corresponde a uma instrução do
+AST, descrito em [`docs/ast.md`](docs/ast.md), que também lista quais
+princípios da animação já estão cobertos. Há um exemplo em `exemplos/`
+(botão "Carregar exemplo" no editor).

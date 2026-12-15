@@ -1,0 +1,184 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://tcc-animacao/schema/ast.schema.json",
+  "title": "AST da linguagem de animação (versão 1)",
+  "description": "Formato produzido a partir dos blocos e consumido pelo interpretador. Ver docs/ast.md.",
+  "type": "object",
+  "required": ["versao", "objetos"],
+  "additionalProperties": false,
+  "properties": {
+    "versao": { "const": 1 },
+    "objetos": { "type": "array", "items": { "$ref": "#/definitions/objeto" } }
+  },
+  "definitions": {
+    "vetor": {
+      "type": "array",
+      "items": { "type": "number", "minimum": -50, "maximum": 50 },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "graus": {
+      "type": "array",
+      "items": { "type": "number", "minimum": -3600, "maximum": 3600 },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "escala": {
+      "type": "array",
+      "items": { "type": "number", "minimum": 0.01, "maximum": 20 },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "duracao": { "type": "number", "minimum": 0.01, "maximum": 60 },
+    "suavizacao": { "enum": ["linear", "entrada", "saida", "entrada_saida"] },
+    "sequencia": { "type": "array", "items": { "$ref": "#/definitions/instrucao" } },
+    "objeto": {
+      "type": "object",
+      "required": ["id", "forma", "cor", "posicao", "rotacao", "escala", "sequencia"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "forma": { "enum": ["esfera", "cubo", "cilindro", "cone"] },
+        "cor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "posicao": { "$ref": "#/definitions/vetor" },
+        "rotacao": { "$ref": "#/definitions/graus" },
+        "escala": { "$ref": "#/definitions/escala" },
+        "sequencia": { "$ref": "#/definitions/sequencia" }
+      }
+    },
+    "instrucao": {
+      "type": "object",
+      "required": ["tipo"],
+      "properties": {
+        "tipo": {
+          "enum": [
+            "mover", "arco", "girar", "escalar", "esperar",
+            "comprimir_esticar", "antecipacao", "continuidade", "exagero", "timing",
+            "repetir", "em_paralelo"
+          ]
+        }
+      },
+      "allOf": [
+        { "if": { "properties": { "tipo": { "const": "mover" } } }, "then": { "$ref": "#/definitions/mover" } },
+        { "if": { "properties": { "tipo": { "const": "arco" } } }, "then": { "$ref": "#/definitions/arco" } },
+        { "if": { "properties": { "tipo": { "const": "girar" } } }, "then": { "$ref": "#/definitions/girar" } },
+        { "if": { "properties": { "tipo": { "const": "escalar" } } }, "then": { "$ref": "#/definitions/escalar" } },
+        { "if": { "properties": { "tipo": { "const": "esperar" } } }, "then": { "$ref": "#/definitions/esperar" } },
+        { "if": { "properties": { "tipo": { "const": "comprimir_esticar" } } }, "then": { "$ref": "#/definitions/comprimir_esticar" } },
+        { "if": { "properties": { "tipo": { "const": "antecipacao" } } }, "then": { "$ref": "#/definitions/antecipacao" } },
+        { "if": { "properties": { "tipo": { "const": "continuidade" } } }, "then": { "$ref": "#/definitions/continuidade" } },
+        { "if": { "properties": { "tipo": { "const": "exagero" } } }, "then": { "$ref": "#/definitions/exagero" } },
+        { "if": { "properties": { "tipo": { "const": "timing" } } }, "then": { "$ref": "#/definitions/timing" } },
+        { "if": { "properties": { "tipo": { "const": "repetir" } } }, "then": { "$ref": "#/definitions/repetir" } },
+        { "if": { "properties": { "tipo": { "const": "em_paralelo" } } }, "then": { "$ref": "#/definitions/em_paralelo" } }
+      ]
+    },
+    "mover": {
+      "type": "object",
+      "required": ["tipo", "para", "duracao", "suavizacao"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {}, "para": { "$ref": "#/definitions/vetor" },
+        "duracao": { "$ref": "#/definitions/duracao" }, "suavizacao": { "$ref": "#/definitions/suavizacao" }
+      }
+    },
+    "arco": {
+      "type": "object",
+      "required": ["tipo", "para", "altura", "duracao", "suavizacao"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {}, "para": { "$ref": "#/definitions/vetor" },
+        "altura": { "type": "number", "minimum": -50, "maximum": 50 },
+        "duracao": { "$ref": "#/definitions/duracao" }, "suavizacao": { "$ref": "#/definitions/suavizacao" }
+      }
+    },
+    "girar": {
+      "type": "object",
+      "required": ["tipo", "para", "duracao", "suavizacao"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {}, "para": { "$ref": "#/definitions/graus" },
+        "duracao": { "$ref": "#/definitions/duracao" }, "suavizacao": { "$ref": "#/definitions/suavizacao" }
+      }
+    },
+    "escalar": {
+      "type": "object",
+      "required": ["tipo", "para", "duracao", "suavizacao"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {}, "para": { "$ref": "#/definitions/escala" },
+        "duracao": { "$ref": "#/definitions/duracao" }, "suavizacao": { "$ref": "#/definitions/suavizacao" }
+      }
+    },
+    "esperar": {
+      "type": "object",
+      "required": ["tipo", "duracao"],
+      "additionalProperties": false,
+      "properties": { "tipo": {}, "duracao": { "$ref": "#/definitions/duracao" } }
+    },
+    "comprimir_esticar": {
+      "type": "object",
+      "required": ["tipo", "fator", "eixo", "duracao"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {}, "fator": { "type": "number", "minimum": 0.1, "maximum": 3 },
+        "eixo": { "enum": ["x", "y", "z"] }, "duracao": { "$ref": "#/definitions/duracao" }
+      }
+    },
+    "antecipacao": {
+      "type": "object",
+      "required": ["tipo", "quantidade", "duracao", "corpo"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {}, "quantidade": { "type": "number", "minimum": 0, "maximum": 1 },
+        "duracao": { "$ref": "#/definitions/duracao" }, "corpo": { "$ref": "#/definitions/sequencia" }
+      }
+    },
+    "continuidade": {
+      "type": "object",
+      "required": ["tipo", "quantidade", "oscilacoes", "duracao", "corpo"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {}, "quantidade": { "type": "number", "minimum": 0, "maximum": 1 },
+        "oscilacoes": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "duracao": { "$ref": "#/definitions/duracao" }, "corpo": { "$ref": "#/definitions/sequencia" }
+      }
+    },
+    "exagero": {
+      "type": "object",
+      "required": ["tipo", "fator", "corpo"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {}, "fator": { "type": "number", "minimum": 0.1, "maximum": 5 },
+        "corpo": { "$ref": "#/definitions/sequencia" }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "required": ["tipo", "fator", "corpo"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {}, "fator": { "type": "number", "minimum": 0.1, "maximum": 10 },
+        "corpo": { "$ref": "#/definitions/sequencia" }
+      }
+    },
+    "repetir": {
+      "type": "object",
+      "required": ["tipo", "vezes", "corpo"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {}, "vezes": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "corpo": { "$ref": "#/definitions/sequencia" }
+      }
+    },
+    "em_paralelo": {
+      "type": "object",
+      "required": ["tipo", "ramos"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {},
+        "ramos": { "type": "array", "minItems": 2, "items": { "$ref": "#/definitions/sequencia" } }
+      }
+    }
+  }
+}

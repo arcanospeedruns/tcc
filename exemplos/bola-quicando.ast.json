@@ -1,0 +1,68 @@
+{
+  "versao": 1,
+  "objetos": [
+    {
+      "id": "bola",
+      "forma": "esfera",
+      "cor": "#e74c3c",
+      "posicao": [-4, 0, 0],
+      "rotacao": [0, 0, 0],
+      "escala": [1, 1, 1],
+      "sequencia": [
+        { "tipo": "comprimir_esticar", "fator": 0.6, "eixo": "y", "duracao": 0.2 },
+        {
+          "tipo": "antecipacao",
+          "quantidade": 0.15,
+          "duracao": 0.3,
+          "corpo": [{ "tipo": "arco", "para": [0, 0, 0], "altura": 3, "duracao": 0.8, "suavizacao": "linear" }]
+        },
+        { "tipo": "comprimir_esticar", "fator": 0.5, "eixo": "y", "duracao": 0.2 },
+        {
+          "tipo": "continuidade",
+          "quantidade": 0.1,
+          "oscilacoes": 2,
+          "duracao": 0.5,
+          "corpo": [
+            {
+              "tipo": "exagero",
+              "fator": 1.5,
+              "corpo": [{ "tipo": "arco", "para": [4, 0, 0], "altura": 1.5, "duracao": 0.6, "suavizacao": "linear" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caixa",
+      "forma": "cubo",
+      "cor": "#3498db",
+      "posicao": [0, 0, -3],
+      "rotacao": [0, 0, 0],
+      "escala": [1, 1, 1],
+      "sequencia": [
+        {
+          "tipo": "timing",
+          "fator": 0.5,
+          "corpo": [
+            {
+              "tipo": "em_paralelo",
+              "ramos": [
+                [{ "tipo": "girar", "para": [0, 360, 0], "duracao": 2, "suavizacao": "entrada_saida" }],
+                [
+                  {
+                    "tipo": "repetir",
+                    "vezes": 2,
+                    "corpo": [
+                      { "tipo": "mover", "para": [0, 1, -3], "duracao": 0.5, "suavizacao": "saida" },
+                      { "tipo": "mover", "para": [0, 0, -3], "duracao": 0.5, "suavizacao": "entrada" }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
