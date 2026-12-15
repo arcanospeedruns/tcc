@@ -22,6 +22,20 @@ nome, azul-turquesa e salmão), tudo em
 `src/estilo.css`. Em tela estreita a barra lateral vai para cima e o palco
 fica antes dos blocos.
 
+### Salvar e abrir
+
+- **Salvar projeto** baixa um arquivo `.json` com os blocos (o mesmo formato
+  do Blockly usado em `exemplos/*.workspace.json`).
+- **Abrir projeto** carrega esse arquivo de volta. Se o arquivo não for um
+  JSON, não tiver blocos ou tiver blocos que o editor não conhece, aparece o
+  motivo na caixa vermelha e nada muda.
+- **Salvamento automático**: a cada mudança nos blocos o projeto é guardado no
+  navegador (`localStorage`) e volta sozinho ao reabrir o editor. Antes de
+  trocar os blocos por um exemplo ou arquivo, o editor pergunta.
+
+O código fica em `src/projeto.js` (ler/validar e guardar) e no fim de
+`src/main.js` (botões); os testes em `tests/projeto.test.js`.
+
 ## Arquitetura
 
 ```
@@ -59,7 +73,7 @@ princípios da animação já estão cobertos.
 
 ## Exemplos
 
-Ficam em `exemplos/` (lista "Carregar exemplo…" no editor). Cada um tem o
+Ficam em `exemplos/` (barra lateral do editor). Cada um tem o
 workspace do Blockly e o AST gerado; os testes conferem que os dois batem.
 
 | Exemplo | Princípio que mostra |
