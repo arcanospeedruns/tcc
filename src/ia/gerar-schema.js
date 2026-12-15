@@ -10,6 +10,14 @@
 
 const ID_SCHEMA = 'https://tcc-animacao/ia/workspace.schema.json';
 
+// Uma pilha de blocos encaixados: usada em "next" e nos inputs de comando.
+const PILHA = {
+  type: 'object',
+  properties: { block: { $ref: '#/definitions/blocoEncaixavel' } },
+  required: ['block'],
+  additionalProperties: false,
+};
+
 /** Converte um argumento field_* do Blockly em JSON Schema. */
 function schemaDoCampo(arg) {
   switch (arg.type) {
@@ -69,13 +77,7 @@ export function gerarSchemaWorkspace(definicoes) {
     const inputs = {};
     for (const arg of todosOsArgs(def)) {
       if (arg.type === 'input_statement') {
-        // Pilha de comandos dentro do bloco (ex.: corpo do "repetir").
-        inputs[arg.name] = {
-          type: 'object',
-          properties: { block: { $ref: '#/definitions/blocoEncaixavel' } },
-          required: ['block'],
-          additionalProperties: false,
-        };
+        inputs[arg.name] = PILHA; // ex.: corpo do "repetir"
       } else {
         const s = schemaDoCampo(arg);
         if (s && arg.name) {
@@ -98,14 +100,7 @@ export function gerarSchemaWorkspace(definicoes) {
     if (Object.keys(inputs).length) {
       props.inputs = { type: 'object', properties: inputs, additionalProperties: false };
     }
-    if (encaixaEmBaixo(def)) {
-      props.next = {
-        type: 'object',
-        properties: { block: { $ref: '#/definitions/blocoEncaixavel' } },
-        required: ['block'],
-        additionalProperties: false,
-      };
-    }
+    if (encaixaEmBaixo(def)) props.next = PILHA;
 
     const nome = `bloco_${def.type}`;
     defs[nome] = {
@@ -131,8 +126,7 @@ export function gerarSchemaWorkspace(definicoes) {
 
   defs.blocoTopo = uniao(tiposTopo);
   defs.bloco = uniao([...tiposTopo, ...tiposEncaixaveis]);
-  defs.blocoEncaixavel =
-    tiposEncaixaveis.length > 0 ? uniao(tiposEncaixaveis) : { not: {} };
+  defs.blocoEncaixavel = uniao(tiposEncaixaveis);
 
   return {
     $schema: 'http://json-schema.org/draft-07/schema#',

@@ -1,5 +1,5 @@
 import Ajv from 'ajv';
-import schema from '../../schema/ast.schema.json';
+import schema from '../../schema/ast.schema.json' with { type: 'json' };
 
 const ajv = new Ajv({ allErrors: true });
 const validarSchema = ajv.compile(schema);
