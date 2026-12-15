@@ -15,8 +15,10 @@ monte um script por objeto (cada um começa com "quando a bandeira for
 clicada") e clique na bandeira verde em cima do palco. O botão vermelho para
 a animação. Os blocos usam o renderer "zelos" do Blockly (o formato de blocos
 do Scratch) e as cores das categorias do Scratch 3; o resto da tela tem
-identidade própria (logo, barra roxa, laranja de destaque), tudo em
-`src/estilo.css`. Em tela estreita o palco fica em cima e os blocos embaixo.
+identidade própria (tema escuro, barra lateral com os exemplos, banner com o
+nome, laranja de destaque), tudo em
+`src/estilo.css`. Em tela estreita a barra lateral vai para cima e o palco
+fica antes dos blocos.
 
 ## Arquitetura
 

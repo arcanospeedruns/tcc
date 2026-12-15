@@ -8,37 +8,38 @@
     <link rel="stylesheet" href="/src/estilo.css" />
   </head>
   <body>
-    <header>
-      <div class="marca">
-        <img src="/logo.svg" alt="" width="34" height="34" />
-        <div>
-          <h1>Animablocos</h1>
-          <p>princípios da animação em blocos</p>
-        </div>
-      </div>
-      <label class="exemplos">
-        Exemplo
-        <select id="exemplos"><option value="">escolha um…</option></select>
-      </label>
-      <button id="btn-ast" class="botao-claro">Ver AST</button>
-    </header>
+    <!-- Barra lateral: marca, exemplos (botões criados em main.js) e Ver AST. -->
+    <nav>
+      <div class="marca"><img src="/logo.svg" alt="" width="28" height="28" /> Animablocos</div>
+      <p class="secao">Exemplos</p>
+      <div id="exemplos"></div>
+      <p class="secao">Ferramentas</p>
+      <button id="btn-ast"><span class="icone">{ }</span> Ver AST</button>
+      <p class="rodape">TCC · Ciência da Computação · PUC-SP</p>
+    </nav>
     <main>
-      <div id="editor"></div>
-      <section id="palco-area">
-        <div class="cartao">
-          <div id="controles">
-            <button id="btn-bandeira" title="Começar">
-              <svg viewBox="0 0 24 24"><path d="M5 2v20" stroke="#2f8f3a" stroke-width="2.5" /><path d="M6 3c5-3 8 3 13 0v10c-5 3-8-3-13 0z" fill="#4cbf56" stroke="#2f8f3a" /></svg>
-            </button>
-            <button id="btn-parar" title="Parar"><svg viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z" fill="#ec5959" stroke="#b84848" /></svg></button>
-            <span class="titulo">Palco</span>
-            <span class="medida">480 × 360</span>
-          </div>
-          <canvas id="palco"></canvas>
-        </div>
-        <pre id="saida-ast" class="cartao" hidden></pre>
-        <p class="dica">Monte um script por objeto e clique na <b>bandeira verde</b> para ver a animação.</p>
+      <section class="banner">
+        <h1>Animablocos</h1>
+        <p>Monte animações com os princípios da animação, bloco por bloco.</p>
       </section>
+      <div class="area">
+        <div id="editor" class="cartao"></div>
+        <section id="palco-area">
+          <div class="cartao">
+            <div id="controles">
+              <button id="btn-bandeira" title="Começar">
+                <svg viewBox="0 0 24 24"><path d="M5 2v20" stroke="#2f8f3a" stroke-width="2.5" /><path d="M6 3c5-3 8 3 13 0v10c-5 3-8-3-13 0z" fill="#4cbf56" stroke="#2f8f3a" /></svg>
+                Começar
+              </button>
+              <button id="btn-parar" title="Parar"><svg viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z" fill="#ec5959" stroke="#b84848" /></svg></button>
+              <span class="medida">Palco 480 × 360</span>
+            </div>
+            <canvas id="palco"></canvas>
+          </div>
+          <pre id="saida-ast" class="cartao" hidden></pre>
+          <p class="dica">Monte um script por objeto e clique em <b>Começar</b> (bandeira verde) para ver a animação.</p>
+        </section>
+      </div>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>
