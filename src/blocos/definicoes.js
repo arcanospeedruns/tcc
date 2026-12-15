@@ -23,10 +23,10 @@ const BANDEIRA = {
 };
 
 export const OPCOES_SUAVIZACAO = [
-  ['linear (velocidade constante)', 'linear'],
-  ['acelerando (ease in)', 'entrada'],
-  ['desacelerando (ease out)', 'saida'],
-  ['acelera e desacelera (ease in/out)', 'entrada_saida'],
+  ['linear', 'linear'],
+  ['acelerando', 'entrada'],
+  ['desacelerando', 'saida'],
+  ['acelera e desacelera', 'entrada_saida'],
 ];
 
 export const OPCOES_FORMA = [
@@ -172,9 +172,9 @@ export const definicoes = [
   },
   {
     type: 'anim_antecipacao',
-    message0: 'antecipação quantidade %1 em %2 s',
+    message0: 'antecipação quantidade %1 em %2 s, antes de:',
     args0: [num('QUANTIDADE', 0.2, { min: 0, max: 1, precision: 0.01 }), duracao(0.3)],
-    message1: 'antes de %1',
+    message1: '%1',
     args1: [corpo],
     ...instrucao,
     colour: CORES.principios,
@@ -182,13 +182,13 @@ export const definicoes = [
   },
   {
     type: 'anim_continuidade',
-    message0: 'continuidade quantidade %1 oscilações %2 em %3 s',
+    message0: 'continuidade quantidade %1 oscilações %2 em %3 s, depois de:',
     args0: [
       num('QUANTIDADE', 0.15, { min: 0, max: 1, precision: 0.01 }),
       num('OSCILACOES', 2, { min: 1, max: 10, precision: 1 }),
       duracao(0.5),
     ],
-    message1: 'depois de %1',
+    message1: '%1',
     args1: [corpo],
     ...instrucao,
     colour: CORES.principios,
@@ -228,11 +228,12 @@ export const definicoes = [
   },
   {
     type: 'anim_em_paralelo',
-    message0: 'ao mesmo tempo %1 e %2',
-    args0: [
-      { ...corpo, name: 'RAMO_1' },
-      { ...corpo, name: 'RAMO_2' },
-    ],
+    message0: 'ao mesmo tempo:',
+    message1: '%1',
+    args1: [{ ...corpo, name: 'RAMO_1' }],
+    message2: 'e:',
+    message3: '%1',
+    args3: [{ ...corpo, name: 'RAMO_2' }],
     ...instrucao,
     colour: CORES.controle,
     tooltip: 'Executa as duas sequências ao mesmo tempo. Termina quando a mais longa terminar. Útil para ação secundária.',
