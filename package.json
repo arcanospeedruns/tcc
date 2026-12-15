@@ -44,6 +44,6 @@
     "directories": {
       "output": "release"
     },
-    "artifactName": "Animablocos-${version}.${ext}"
+    "artifactName": "Animablocos.${ext}"
   }
 }
