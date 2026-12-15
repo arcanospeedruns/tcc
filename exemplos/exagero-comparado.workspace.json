@@ -1,0 +1,135 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "anim_objeto",
+        "x": 20,
+        "y": 20,
+        "fields": {
+          "ID": "normal",
+          "FORMA": "cubo",
+          "COR": "#3498db",
+          "POSICAO_X": -5,
+          "POSICAO_Y": 0,
+          "POSICAO_Z": 0
+        },
+        "inputs": {
+          "SEQUENCIA": {
+            "block": {
+              "type": "anim_comprimir_esticar",
+              "fields": {
+                "DURACAO": 0.3,
+                "FATOR": 0.7,
+                "EIXO": "y"
+              },
+              "next": {
+                "block": {
+                  "type": "anim_antecipacao",
+                  "fields": {
+                    "DURACAO": 0.3,
+                    "QUANTIDADE": 0.15
+                  },
+                  "inputs": {
+                    "CORPO": {
+                      "block": {
+                        "type": "anim_arco",
+                        "fields": {
+                          "PARA_X": -1,
+                          "PARA_Y": 0,
+                          "PARA_Z": 0,
+                          "ALTURA": 2,
+                          "DURACAO": 0.8,
+                          "SUAVIZACAO": "linear"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "anim_comprimir_esticar",
+                      "fields": {
+                        "DURACAO": 0.25,
+                        "FATOR": 0.7,
+                        "EIXO": "y"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "anim_objeto",
+        "x": 20,
+        "y": 365,
+        "fields": {
+          "ID": "exagerado",
+          "FORMA": "cubo",
+          "COR": "#e74c3c",
+          "POSICAO_X": 1,
+          "POSICAO_Y": 0,
+          "POSICAO_Z": 0
+        },
+        "inputs": {
+          "SEQUENCIA": {
+            "block": {
+              "type": "anim_exagero",
+              "fields": {
+                "FATOR": 2
+              },
+              "inputs": {
+                "CORPO": {
+                  "block": {
+                    "type": "anim_comprimir_esticar",
+                    "fields": {
+                      "DURACAO": 0.3,
+                      "FATOR": 0.7,
+                      "EIXO": "y"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "anim_antecipacao",
+                        "fields": {
+                          "DURACAO": 0.3,
+                          "QUANTIDADE": 0.15
+                        },
+                        "inputs": {
+                          "CORPO": {
+                            "block": {
+                              "type": "anim_arco",
+                              "fields": {
+                                "PARA_X": 5,
+                                "PARA_Y": 0,
+                                "PARA_Z": 0,
+                                "ALTURA": 2,
+                                "DURACAO": 0.8,
+                                "SUAVIZACAO": "linear"
+                              }
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "anim_comprimir_esticar",
+                            "fields": {
+                              "DURACAO": 0.25,
+                              "FATOR": 0.7,
+                              "EIXO": "y"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

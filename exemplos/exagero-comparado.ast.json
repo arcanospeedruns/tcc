@@ -1,0 +1,115 @@
+{
+  "versao": 1,
+  "objetos": [
+    {
+      "id": "normal",
+      "forma": "cubo",
+      "cor": "#3498db",
+      "posicao": [
+        -5,
+        0,
+        0
+      ],
+      "rotacao": [
+        0,
+        0,
+        0
+      ],
+      "escala": [
+        1,
+        1,
+        1
+      ],
+      "sequencia": [
+        {
+          "tipo": "comprimir_esticar",
+          "fator": 0.7,
+          "eixo": "y",
+          "duracao": 0.3
+        },
+        {
+          "tipo": "antecipacao",
+          "quantidade": 0.15,
+          "duracao": 0.3,
+          "corpo": [
+            {
+              "tipo": "arco",
+              "para": [
+                -1,
+                0,
+                0
+              ],
+              "altura": 2,
+              "duracao": 0.8,
+              "suavizacao": "linear"
+            }
+          ]
+        },
+        {
+          "tipo": "comprimir_esticar",
+          "fator": 0.7,
+          "eixo": "y",
+          "duracao": 0.25
+        }
+      ]
+    },
+    {
+      "id": "exagerado",
+      "forma": "cubo",
+      "cor": "#e74c3c",
+      "posicao": [
+        1,
+        0,
+        0
+      ],
+      "rotacao": [
+        0,
+        0,
+        0
+      ],
+      "escala": [
+        1,
+        1,
+        1
+      ],
+      "sequencia": [
+        {
+          "tipo": "exagero",
+          "fator": 2,
+          "corpo": [
+            {
+              "tipo": "comprimir_esticar",
+              "fator": 0.7,
+              "eixo": "y",
+              "duracao": 0.3
+            },
+            {
+              "tipo": "antecipacao",
+              "quantidade": 0.15,
+              "duracao": 0.3,
+              "corpo": [
+                {
+                  "tipo": "arco",
+                  "para": [
+                    5,
+                    0,
+                    0
+                  ],
+                  "altura": 2,
+                  "duracao": 0.8,
+                  "suavizacao": "linear"
+                }
+              ]
+            },
+            {
+              "tipo": "comprimir_esticar",
+              "fator": 0.7,
+              "eixo": "y",
+              "duracao": 0.25
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,18 @@ export const PRINCIPIOS = {
     blocos: ['antecipacao'],
     tecnica: 'Antes do corpo, recuo de quantidade × deslocamento no sentido oposto ao primeiro deslocamento do corpo (angular se for girar), com ease out.',
   },
+  encenacao: {
+    blocos: ['camera', 'olhar_para'],
+    tecnica: 'A câmera é um objeto animado com posição e alvo (para onde olha); a cada quadro o renderizador posiciona a câmera e aponta para o alvo.',
+  },
+  pose_a_pose: {
+    blocos: ['mover', 'arco', 'girar', 'escalar'],
+    tecnica: 'O bloco define a pose final; o interpretador gera os quadros intermediários pela curva de suavização (keyframes + interpolação).',
+  },
+  acao_direta: {
+    blocos: ['lancar'],
+    tecnica: 'Sem pose final: simulação passo a passo (1/60 s) com velocidade, gravidade e quique no chão; cada quadro sai do anterior.',
+  },
   timing_e_suavizacao: {
     blocos: ['mover', 'girar', 'escalar', 'esperar', 'timing'],
     tecnica: 'Duração em segundos; timing multiplica as durações do corpo; esperar segura o valor. Aceleração/desaceleração por curvas cúbicas (linear, entrada, saida, entrada_saida).',
@@ -29,6 +41,6 @@ export const PRINCIPIOS = {
   },
   exagero: {
     blocos: ['exagero'],
-    tecnica: 'Multiplica deslocamentos e ângulos (relativos ao início de cada instrução), alturas de arco e o quanto comprimir_esticar se afasta de 1. Durações não mudam.',
+    tecnica: 'Multiplica a intensidade dos princípios do corpo: altura dos arcos, quanto comprimir_esticar se afasta de 1 e a quantidade de antecipação e continuidade. Destinos e durações não mudam.',
   },
 };

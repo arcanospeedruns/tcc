@@ -10,17 +10,24 @@ export function criarCena(elemento) {
   scene.background = new THREE.Color(0x1e1e24);
 
   const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
-  camera.position.set(0, 3, 10);
-  camera.lookAt(0, 1, 0);
+  const cameraPadrao = () => {
+    camera.position.set(0, 4, 13);
+    camera.lookAt(0, 1, 0);
+  };
+  cameraPadrao();
 
   scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.5));
   const sol = new THREE.DirectionalLight(0xffffff, 2);
   sol.position.set(5, 10, 7);
   scene.add(sol);
-  scene.add(new THREE.GridHelper(20, 20, 0x555555, 0x333333));
+  // Chão meio metro abaixo de y = 0: objetos de tamanho 1 em y = 0 ficam apoiados nele.
+  const chao = new THREE.GridHelper(20, 20, 0x666666, 0x3a3a44);
+  chao.position.y = -0.5;
+  scene.add(chao);
 
   const relogio = new THREE.Clock();
   const mixers = new Set();
+  const cena = { THREE, scene, camera, renderer, mixers, seguir: null };
 
   function redimensionar() {
     const { clientWidth: w, clientHeight: h } = elemento;
@@ -34,8 +41,13 @@ export function criarCena(elemento) {
   renderer.setAnimationLoop(() => {
     const dt = relogio.getDelta();
     for (const m of mixers) m.update(dt);
+    // Encenação: o programa controla a câmera (interpretar() preenche "seguir").
+    if (cena.seguir) {
+      camera.position.copy(cena.seguir.posicao.position);
+      camera.lookAt(cena.seguir.alvo.position);
+    } else cameraPadrao();
     renderer.render(scene, camera);
   });
 
-  return { THREE, scene, camera, renderer, mixers };
+  return cena;
 }

@@ -1,0 +1,129 @@
+{
+  "versao": 1,
+  "objetos": [
+    {
+      "id": "personagem",
+      "forma": "cilindro",
+      "cor": "#9b59b6",
+      "posicao": [
+        -4,
+        0,
+        0
+      ],
+      "rotacao": [
+        0,
+        0,
+        0
+      ],
+      "escala": [
+        1,
+        1,
+        1
+      ],
+      "sequencia": [
+        {
+          "tipo": "comprimir_esticar",
+          "fator": 0.7,
+          "eixo": "y",
+          "duracao": 0.3
+        },
+        {
+          "tipo": "antecipacao",
+          "quantidade": 0.1,
+          "duracao": 0.3,
+          "corpo": [
+            {
+              "tipo": "arco",
+              "para": [
+                1,
+                0,
+                0
+              ],
+              "altura": 3,
+              "duracao": 0.8,
+              "suavizacao": "linear"
+            }
+          ]
+        },
+        {
+          "tipo": "comprimir_esticar",
+          "fator": 0.6,
+          "eixo": "y",
+          "duracao": 0.25
+        }
+      ]
+    },
+    {
+      "id": "chapeu",
+      "forma": "cone",
+      "cor": "#f1c40f",
+      "posicao": [
+        -4,
+        1,
+        0
+      ],
+      "rotacao": [
+        0,
+        0,
+        0
+      ],
+      "escala": [
+        1,
+        1,
+        1
+      ],
+      "sequencia": [
+        {
+          "tipo": "mover",
+          "para": [
+            -4,
+            0.85,
+            0
+          ],
+          "duracao": 0.15,
+          "suavizacao": "saida"
+        },
+        {
+          "tipo": "mover",
+          "para": [
+            -4,
+            1,
+            0
+          ],
+          "duracao": 0.15,
+          "suavizacao": "entrada"
+        },
+        {
+          "tipo": "esperar",
+          "duracao": 0.1
+        },
+        {
+          "tipo": "continuidade",
+          "quantidade": 0.06,
+          "oscilacoes": 2,
+          "duracao": 0.6,
+          "corpo": [
+            {
+              "tipo": "antecipacao",
+              "quantidade": 0.1,
+              "duracao": 0.3,
+              "corpo": [
+                {
+                  "tipo": "arco",
+                  "para": [
+                    1,
+                    1,
+                    0
+                  ],
+                  "altura": 3,
+                  "duracao": 0.8,
+                  "suavizacao": "linear"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

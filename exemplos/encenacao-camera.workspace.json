@@ -1,0 +1,229 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "anim_objeto",
+        "x": 20,
+        "y": 20,
+        "fields": {
+          "ID": "bola",
+          "FORMA": "esfera",
+          "COR": "#e74c3c",
+          "POSICAO_X": -5,
+          "POSICAO_Y": 0,
+          "POSICAO_Z": 0
+        },
+        "inputs": {
+          "SEQUENCIA": {
+            "block": {
+              "type": "anim_esperar",
+              "fields": {
+                "DURACAO": 1
+              },
+              "next": {
+                "block": {
+                  "type": "anim_arco",
+                  "fields": {
+                    "PARA_X": 0,
+                    "PARA_Y": 0,
+                    "PARA_Z": 0,
+                    "ALTURA": 3,
+                    "DURACAO": 1.2,
+                    "SUAVIZACAO": "linear"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "anim_arco",
+                      "fields": {
+                        "PARA_X": 4,
+                        "PARA_Y": 0,
+                        "PARA_Z": 0,
+                        "ALTURA": 2,
+                        "DURACAO": 1,
+                        "SUAVIZACAO": "linear"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "anim_objeto",
+        "x": 20,
+        "y": 320,
+        "fields": {
+          "ID": "caixa",
+          "FORMA": "cubo",
+          "COR": "#3498db",
+          "POSICAO_X": 5,
+          "POSICAO_Y": 0,
+          "POSICAO_Z": 0
+        },
+        "inputs": {
+          "SEQUENCIA": {
+            "block": {
+              "type": "anim_esperar",
+              "fields": {
+                "DURACAO": 3.2
+              },
+              "next": {
+                "block": {
+                  "type": "anim_comprimir_esticar",
+                  "fields": {
+                    "DURACAO": 0.3,
+                    "FATOR": 0.6,
+                    "EIXO": "x"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "anim_girar",
+                      "fields": {
+                        "PARA_X": 0,
+                        "PARA_Y": 0,
+                        "PARA_Z": -20,
+                        "DURACAO": 0.3,
+                        "SUAVIZACAO": "saida"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "anim_girar",
+                          "fields": {
+                            "PARA_X": 0,
+                            "PARA_Y": 0,
+                            "PARA_Z": 0,
+                            "DURACAO": 0.4,
+                            "SUAVIZACAO": "entrada_saida"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "anim_camera",
+        "x": 20,
+        "y": 665,
+        "fields": {
+          "POSICAO_X": 0,
+          "POSICAO_Y": 6,
+          "POSICAO_Z": 16,
+          "OLHAR_X": 0,
+          "OLHAR_Y": 1,
+          "OLHAR_Z": 0
+        },
+        "inputs": {
+          "SEQUENCIA": {
+            "block": {
+              "type": "anim_em_paralelo",
+              "inputs": {
+                "RAMO_1": {
+                  "block": {
+                    "type": "anim_mover",
+                    "fields": {
+                      "PARA_X": -2,
+                      "PARA_Y": 3,
+                      "PARA_Z": 9,
+                      "DURACAO": 1,
+                      "SUAVIZACAO": "entrada_saida"
+                    }
+                  }
+                },
+                "RAMO_2": {
+                  "block": {
+                    "type": "anim_olhar_para",
+                    "fields": {
+                      "PARA_X": -5,
+                      "PARA_Y": 0,
+                      "PARA_Z": 0,
+                      "DURACAO": 1,
+                      "SUAVIZACAO": "entrada_saida"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "anim_em_paralelo",
+                  "inputs": {
+                    "RAMO_1": {
+                      "block": {
+                        "type": "anim_mover",
+                        "fields": {
+                          "PARA_X": 2,
+                          "PARA_Y": 2.5,
+                          "PARA_Z": 8,
+                          "DURACAO": 2.2,
+                          "SUAVIZACAO": "entrada_saida"
+                        }
+                      }
+                    },
+                    "RAMO_2": {
+                      "block": {
+                        "type": "anim_olhar_para",
+                        "fields": {
+                          "PARA_X": 4.5,
+                          "PARA_Y": 0.5,
+                          "PARA_Z": 0,
+                          "DURACAO": 2.2,
+                          "SUAVIZACAO": "entrada_saida"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "anim_esperar",
+                      "fields": {
+                        "DURACAO": 0.4
+                      },
+                      "next": {
+                        "block": {
+                          "type": "anim_em_paralelo",
+                          "inputs": {
+                            "RAMO_1": {
+                              "block": {
+                                "type": "anim_mover",
+                                "fields": {
+                                  "PARA_X": 0,
+                                  "PARA_Y": 4,
+                                  "PARA_Z": 13,
+                                  "DURACAO": 1.2,
+                                  "SUAVIZACAO": "entrada_saida"
+                                }
+                              }
+                            },
+                            "RAMO_2": {
+                              "block": {
+                                "type": "anim_olhar_para",
+                                "fields": {
+                                  "PARA_X": 0,
+                                  "PARA_Y": 1,
+                                  "PARA_Z": 0,
+                                  "DURACAO": 1.2,
+                                  "SUAVIZACAO": "entrada_saida"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}
