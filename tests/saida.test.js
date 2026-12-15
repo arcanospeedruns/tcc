@@ -6,7 +6,7 @@ import { astParaTimeline, avaliarObjeto, ErroAST } from '../src/interpretador/in
 
 const programa = (sequencia, n = 1) => ({
   versao: 2,
-  objetos: Array.from({ length: n }, (_, i) => ({ id: `o${i}`, forma: 'circulo', cor: '#f00', posicao: [0, 0], sequencia })),
+  objetos: Array.from({ length: n }, (_, i) => ({ id: `o${i}`, forma: 'circulo', cor: '#ff0000', posicao: [0, 0], sequencia })),
 });
 const mover = { tipo: 'mover', para: [100, 0], duracao: 1 };
 const envolve = (tipo, fator, corpo) => ({ tipo, fator, corpo });
@@ -38,10 +38,10 @@ test('timing enorme não trava: passa do limite de duração', () => {
   falhaCom(programa([envolve('timing', 1e200, [envolve('timing', 1e200, [mover])])]), 'segundos');
 });
 
-test('repetir dentro de repetir não trava: passa do limite de instruções', () => {
+test('repetir dentro de repetir não trava: o validador barra antes (limite de passos)', () => {
   const rep = (corpo) => ({ tipo: 'repetir', vezes: 1000, corpo });
-  falhaCom(programa([rep([rep([{ ...mover, duracao: 0.001 }])])]), 'instruções');
-  falhaCom(programa([rep([rep([rep([{ tipo: 'esperar', duracao: 0 }])])])]), 'instruções'); // sem segmentos, 10^9 passos
+  falhaCom(programa([rep([rep([{ ...mover, duracao: 0.001 }])])]), 'grande demais');
+  falhaCom(programa([rep([rep([rep([{ tipo: 'esperar', duracao: 0 }])])])]), 'grande demais'); // sem segmentos, 10^9 passos
 });
 
 test('continuidade com corpo vazio não "quica" um movimento antigo', () => {
@@ -51,7 +51,7 @@ test('continuidade com corpo vazio não "quica" um movimento antigo', () => {
 });
 
 test('objeto chamado "__proto__" funciona como qualquer outro', () => {
-  const tl = astParaTimeline({ versao: 2, objetos: [{ id: '__proto__', forma: 'circulo', posicao: [5, 5], sequencia: [mover] }] });
+  const tl = astParaTimeline({ versao: 2, objetos: [{ id: '__proto__', forma: 'circulo', cor: '#ff0000', posicao: [5, 5], sequencia: [mover] }] });
   assert.deepEqual(Object.keys(tl.objetos), ['__proto__']);
   assert.deepEqual(avaliarObjeto(tl, '__proto__', 1).posicao, [100, 0]);
 });
@@ -81,7 +81,8 @@ async function palcoFalso() {
 
 test('palco: forma desconhecida não congela o palco', async () => {
   const { palco, quadro, quadros } = await palcoFalso();
-  palco.tocar({ versao: 2, objetos: [{ id: 'x', forma: 'estrela', cor: '#f00', posicao: [0, 0], sequencia: [mover] }] });
+  // O validador recusa a forma; o palco tem que continuar desenhando mesmo assim.
+  assert.throws(() => palco.tocar({ versao: 2, objetos: [{ id: 'x', forma: 'estrela', cor: '#ff0000', posicao: [0, 0], sequencia: [mover] }] }));
   quadro(0); quadro(500);
   assert.equal(quadros.length, 1, 'o próximo quadro continua agendado');
 });
