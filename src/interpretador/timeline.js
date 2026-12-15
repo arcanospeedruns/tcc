@@ -17,6 +17,10 @@ import { validarAST, ErroAST } from './validar.js';
 export const CHAO = -140; // y do centro de um objeto apoiado no chão (lancar quica aqui)
 const PASSO_DIRETA = 1 / 60; // ação direta: um passo de simulação a cada 1/60 s
 const MAX_REPETICOES = 1000;
+// Limites para um programa grande demais parar com uma mensagem, em vez de
+// congelar o navegador (repetir dentro de repetir, timing enorme em lancar...).
+const MAX_DURACAO = 3600; // segundos (1 hora de animação)
+const MAX_INSTRUCOES = 100000; // instruções executadas, somando todos os objetos
 
 const soma = (a, b) => a.map((v, i) => v + b[i]);
 const sub = (a, b) => a.map((v, i) => v - b[i]);
@@ -33,7 +37,8 @@ export function astParaTimeline(ast) {
   if (erros.length) throw new ErroAST(erros);
 
   const segmentos = [];
-  const objetos = {};
+  const objetos = Object.create(null); // sem protótipo: um objeto pode se chamar "__proto__"
+  const contagem = { instrucoes: 0 };
   let duracao = 0;
 
   // Encenação: a câmera é mais um "objeto" (id "camera"): a posição é o centro
@@ -44,7 +49,7 @@ export function astParaTimeline(ast) {
     const inicial = { posicao: [...obj.posicao], rotacao: [0], escala: [zoom, zoom] };
     objetos[obj.id] = { forma: obj.forma, cor: obj.cor, inicial };
     const estado = { ...copiaEstado(inicial), id: obj.id, ultimoMovimento: null };
-    const ctx = { tempo: 1, exagero: 1, emitir: (s) => segmentos.push(s) };
+    const ctx = { tempo: 1, exagero: 1, contagem, emitir: (s) => segmentos.push(s) };
     // Todos os objetos começam em t = 0.
     duracao = Math.max(duracao, executar(obj.sequencia, 0, estado, ctx));
   }
@@ -68,10 +73,14 @@ function destino(instr) {
 
 function executarInstrucao(instr, t, estado, ctx) {
   const d = (instr.duracao ?? 0) * ctx.tempo;
-  const seg = (propriedade, inicio, fim, de, para, curva, principio) => ctx.emitir({
-    objeto: estado.id, propriedade, inicio: arred(inicio), fim: arred(fim),
-    de: arredV(de), para: arredV(para), curva, principio,
-  });
+  const limite = (mensagem) => { throw new ErroAST([{ caminho: instr.tipo, mensagem }]); };
+  if (++ctx.contagem.instrucoes > MAX_INSTRUCOES) limite(`o programa executa mais de ${MAX_INSTRUCOES} instruções (repetir demais?)`);
+  if (!(t + d <= MAX_DURACAO)) limite(`a animação passa de ${MAX_DURACAO} segundos (timing ou duração grande demais?)`);
+  const seg = (propriedade, inicio, fim, de, para, curva, principio) => {
+    const s = { objeto: estado.id, propriedade, inicio: arred(inicio), fim: arred(fim), de: arredV(de), para: arredV(para), curva, principio };
+    if (!finito(s)) limite('um valor ficou grande demais para desenhar (exagero ou valores enormes?)');
+    ctx.emitir(s);
+  };
   const mudar = (prop, para, curva, principio) => {
     const de = estado[prop];
     seg(prop, t, t + d, de, para, curva, principio);
@@ -130,6 +139,7 @@ function executarInstrucao(instr, t, estado, ctx) {
     // ponto final por quantidade × distância do último deslocamento, oscilando
     // "oscilacoes" vezes com amplitude decrescente até parar no ponto final.
     case 'continuidade': {
+      estado.ultimoMovimento = null; // só conta o deslocamento feito DENTRO do corpo
       const tFim = executar(instr.corpo, t, estado, ctx);
       const mov = estado.ultimoMovimento;
       if (mov && d > 0) {
@@ -222,3 +232,5 @@ export function arred(x) {
   return Math.round(x * 1e6) / 1e6 + 0;
 }
 const arredV = (v) => v.map(arred);
+// Todo número do segmento (inclusive dentro da curva) é finito? Infinity/NaN não desenham.
+const finito = (v) => (typeof v === 'number' ? Number.isFinite(v) : typeof v !== 'object' || Object.values(v).every(finito));

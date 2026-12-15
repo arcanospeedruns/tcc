@@ -9,10 +9,13 @@ export class ErroConversao extends Error {}
 
 const vec = (f, prefixo) => [f[`${prefixo}_X`], f[`${prefixo}_Y`]];
 
+// Bloco desativado pelo usuário (botão direito > Desativar): não roda, como no Scratch.
+const ativo = (b) => b.enabled !== false && !b.disabledReasons?.length;
+
 /** Lê uma pilha de blocos ligados por "next" e converte cada um. */
 function sequencia(bloco) {
   const saida = [];
-  for (let b = bloco; b; b = b.next?.block) saida.push(converterInstrucao(b));
+  for (let b = bloco; b; b = b.next?.block) if (ativo(b)) saida.push(converterInstrucao(b));
   return saida;
 }
 
@@ -66,7 +69,7 @@ export const conversores = {
 };
 
 function converterInstrucao(bloco) {
-  const conversor = conversores[bloco.type];
+  const conversor = Object.hasOwn(conversores, bloco.type) && conversores[bloco.type];
   if (!conversor) throw new ErroConversao(`Bloco desconhecido: ${bloco.type}`);
   return conversor(bloco.fields ?? {}, bloco);
 }
@@ -90,7 +93,9 @@ function converterObjeto(b) {
  * fora de um objeto, são ignoradas (como no Scratch, bloco solto não roda).
  */
 export function workspaceParaAst(workspaceJson) {
-  const topo = workspaceJson?.blocks?.blocks ?? [];
+  const lista = workspaceJson?.blocks?.blocks ?? [];
+  if (!Array.isArray(lista)) throw new ErroConversao('Arquivo de projeto inválido: blocks.blocks deve ser uma lista');
+  const topo = lista.filter(ativo);
   const objetos = topo.filter((b) => b.type === 'anim_objeto').map(converterObjeto);
 
   objetos.forEach((o, i) => {

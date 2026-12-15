@@ -165,6 +165,11 @@ Dos 12 princípios da animação (Thomas e Johnston, *The Illusion of Life*, 198
   qual ação o princípio se aplica, e o AST não depende de ordem implícita.
 - Limites numéricos (ex.: duração entre 0,01 e 60 s) são iguais nos blocos e
   no schema; ajustar os dois juntos.
+- Cada objeto (e a câmera) pode gerar no máximo 100 mil passos depois de
+  abrir os `repetir` (repetir dentro de repetir multiplica; `lancar` conta 60
+  passos por segundo). Acima disso o validador recusa, para o navegador não
+  travar.
+- Blocos desativados no editor (botão direito > Desativar) não entram no AST.
 
 ## Mudanças no formato
 

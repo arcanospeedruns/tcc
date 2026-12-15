@@ -9,7 +9,7 @@ import {
 
 const programa = (sequencia, extra = {}) => ({
   versao: 2,
-  objetos: [{ id: 'bola', forma: 'circulo', posicao: [0, 0], sequencia, ...extra }],
+  objetos: [{ id: 'bola', forma: 'circulo', cor: '#e74c3c', posicao: [0, 0], sequencia, ...extra }],
 });
 const perto = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) <= eps, `${a} ≉ ${b}`);
 const pertoV = (a, b, eps) => a.forEach((v, i) => perto(v, b[i], eps));
@@ -145,8 +145,8 @@ test('vários objetos começam juntos em t=0', () => {
   const tl = astParaTimeline({
     versao: 2,
     objetos: [
-      { id: 'a', posicao: [0, 0], sequencia: [{ tipo: 'mover', para: [1, 0], duracao: 1 }] },
-      { id: 'b', posicao: [0, 0], sequencia: [{ tipo: 'mover', para: [0, 1], duracao: 3 }] },
+      { id: 'a', forma: 'circulo', cor: '#e74c3c', posicao: [0, 0], sequencia: [{ tipo: 'mover', para: [1, 0], duracao: 1 }] },
+      { id: 'b', forma: 'quadrado', cor: '#3498db', posicao: [0, 0], sequencia: [{ tipo: 'mover', para: [0, 1], duracao: 3 }] },
     ],
   });
   assert.equal(tl.duracao, 3);
