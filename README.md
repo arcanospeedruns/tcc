@@ -37,6 +37,7 @@ Blockly (editor de blocos) -> AST (JSON) -> interpretador -> palco 2D (Canvas)
 npm install
 npm run dev     # abre o editor em http://localhost:5173
 npm test        # testes
+npm run tipos   # checagem de tipos (JSDoc, sem compilar)
 ```
 
 ## Blocos
