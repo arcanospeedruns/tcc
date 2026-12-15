@@ -1,14 +1,11 @@
-// Ponto de entrada dos blocos. A implementação dos blocos dos princípios
-// da animação entra aqui (definições, toolbox e conversão workspace -> AST).
+import { definicoes } from './definicoes.js';
 
-export const definicoes = [];
+export { definicoes } from './definicoes.js';
+export { toolbox } from './toolbox.js';
+export { workspaceParaAst, ErroConversao, VERSAO_AST } from './workspace-para-ast.js';
+export { validarAst } from './validar.js';
 
-export const toolbox = { kind: 'categoryToolbox', contents: [] };
-
+/** Registra todos os blocos no Blockly recebido (navegador ou headless). */
 export function registrarBlocos(Blockly) {
   Blockly.common.defineBlocks(Blockly.common.createBlockDefinitionsFromJsonArray(definicoes));
-}
-
-export function workspaceParaAst() {
-  return { versao: '0.1', objetos: [] };
 }
