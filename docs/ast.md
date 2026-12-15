@@ -1,10 +1,9 @@
 # Formato do AST (versão 1)
 
-O AST é o contrato entre as três partes do projeto:
+O AST é o contrato entre os blocos e o interpretador:
 
 ```
 blocos (Blockly) --workspaceParaAst--> AST --interpretador--> animação
-IA (texto) ------------------------------^
 ```
 
 - Gerado por `src/blocos/workspace-para-ast.js` a partir do JSON do workspace
