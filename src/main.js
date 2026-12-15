@@ -39,17 +39,29 @@ document.getElementById('btn-ast').addEventListener('click', () => {
   mostrar((erros.length ? `AST inválido:\n${lista}\n\n` : '') + JSON.stringify(ast, null, 2), erros.length > 0);
 });
 
-const seletor = /** @type {HTMLSelectElement} */ (document.getElementById('exemplos'));
+// Nome de cada exemplo na tela (o arquivo não tem acentos); sem nome aqui, usa o do arquivo.
+const TITULOS = {
+  'encenacao-camera': 'Encenação com câmera',
+  'pose-a-pose-vs-acao-direta': 'Pose a pose × ação direta',
+  'pulo-com-chapeu': 'Pulo com chapéu',
+  'suavizacao-comparada': 'Suavização comparada',
+};
+
+// Um botão na barra lateral para cada exemplo; o escolhido fica marcado.
+const lista = document.getElementById('exemplos');
 for (const caminho of Object.keys(exemplos)) {
-  const nome = caminho.split('/').pop().replace('.workspace.json', '');
-  const texto = nome.replaceAll('-', ' ');
-  seletor.add(new Option(texto[0].toUpperCase() + texto.slice(1), caminho));
+  const arquivo = caminho.split('/').pop().replace('.workspace.json', '');
+  const nome = TITULOS[arquivo] ?? arquivo.replaceAll('-', ' ');
+  const botao = document.createElement('button');
+  botao.textContent = nome[0].toUpperCase() + nome.slice(1);
+  botao.addEventListener('click', () => {
+    Blockly.serialization.workspaces.load(exemplos[caminho], workspace);
+    workspace.cleanUp(); // organiza os scripts em coluna, sem sobreposição
+    lista.querySelector('.ativo')?.classList.remove('ativo');
+    botao.classList.add('ativo');
+  });
+  lista.append(botao);
 }
-seletor.addEventListener('change', () => {
-  if (!seletor.value) return;
-  Blockly.serialization.workspaces.load(exemplos[seletor.value], workspace);
-  workspace.cleanUp(); // organiza os scripts em coluna, sem sobreposição
-});
 
 // Como no Scratch: a bandeira verde (re)começa a animação e o botão vermelho para.
 document.getElementById('btn-parar').addEventListener('click', () => palco.parar());

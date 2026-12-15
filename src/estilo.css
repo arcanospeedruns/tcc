@@ -1,61 +1,76 @@
-/* Visual do Animablocos. Mesmo layout do Scratch (blocos à esquerda, palco
-   4:3 à direita com bandeira verde e parar), com cores próprias: roxo-escuro
-   na barra de cima e laranja de destaque (a cor do logo). */
+/* Visual do Animablocos: tema escuro, barra lateral, banner com o nome e
+   cartões arredondados. Blocos à esquerda e palco 4:3 à direita, como no
+   Scratch. As cores ficam nas variáveis abaixo (laranja = cor do logo). */
 :root {
-  --roxo: #2B2160;
-  --roxo-claro: #4B3BA8;
+  --fundo: #1B1A21;
+  --lateral: #232229;
+  --cartao: #2B2A33;
+  --borda: #3A3944;
+  --texto: #ECEAF4;
+  --apagado: #A19DB5;
   --laranja: #FF8A3D;
-  --fundo: #F1EFFA;
-  --borda: #DCD7F0;
-  --texto: #241E3D;
-  --erro: #D93A4A;
-  --sombra: 0 2px 10px rgba(43, 33, 96, 0.12);
-  --raio: 12px;
+  --roxo: #6C4CE0;
+  --erro: #FF6B78;
+  --sombra: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --raio: 10px;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
-body { display: flex; flex-direction: column; background: var(--fundo); color: var(--texto); font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+body { display: flex; background: var(--fundo); color: var(--texto); font-family: "Segoe UI Variable", "Segoe UI", system-ui, Roboto, Arial, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
 
-/* Barra de cima: logo + nome, exemplos e "Ver AST". */
-header { display: flex; gap: 1rem; align-items: center; padding: 0 1.25rem; height: 60px; background: linear-gradient(90deg, var(--roxo), var(--roxo-claro)); color: #fff; box-shadow: var(--sombra); z-index: 1; }
-.marca { display: flex; gap: 0.6rem; align-items: center; margin-right: auto; }
-.marca h1 { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
-.marca p { margin: 0; font-size: 0.75rem; opacity: 0.75; }
-.exemplos { display: flex; gap: 0.5rem; align-items: center; font-size: 0.85rem; opacity: 0.95; }
-header select, header button { font: inherit; font-size: 0.9rem; height: 36px; padding: 0 0.9rem; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #fff; cursor: pointer; transition: background 0.15s; }
-header select:hover, header button:hover { background: rgba(255, 255, 255, 0.24); }
-header option { color: var(--texto); }
+/* Barra lateral */
+nav { width: 220px; flex: none; display: flex; flex-direction: column; gap: 2px; padding: 16px 10px; background: var(--lateral); }
+.marca { display: flex; gap: 10px; align-items: center; padding: 0 8px 12px; font-weight: 700; }
+.secao { margin: 14px 10px 4px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--apagado); }
+nav button { position: relative; display: flex; gap: 10px; align-items: center; width: 100%; padding: 9px 12px; border: 0; border-radius: 6px; background: transparent; text-align: left; font-size: 0.92rem; }
+nav button:hover { background: rgba(255, 255, 255, 0.06); }
+nav button.ativo { background: rgba(255, 255, 255, 0.09); }
+nav button.ativo::before { content: ""; position: absolute; left: 0; top: 25%; height: 50%; width: 3px; border-radius: 3px; background: var(--laranja); }
+.icone { width: 20px; text-align: center; color: var(--apagado); font-size: 0.8rem; }
+.rodape { margin: auto 10px 0; font-size: 0.72rem; color: var(--apagado); }
 
-/* Área principal: editor de blocos e coluna do palco. */
-main { flex: 1; display: flex; gap: 0.75rem; padding: 0.75rem; min-height: 0; }
-#editor { flex: 1; min-width: 0; border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); background: #fff; }
-#palco-area { width: 496px; display: flex; flex-direction: column; gap: 0.75rem; overflow: auto; }
-.cartao { background: #fff; border-radius: var(--raio); box-shadow: var(--sombra); padding: 8px; }
+/* Conteúdo: banner em cima, blocos e palco embaixo */
+main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 16px; }
+.banner { position: relative; overflow: hidden; padding: 18px 26px; border-radius: var(--raio); box-shadow: var(--sombra); background: linear-gradient(110deg, #3B2A8C, var(--roxo) 55%, var(--laranja)); }
+.banner::after { /* bola "achatada" decorativa: comprimir e esticar */
+  content: ""; position: absolute; right: 60px; bottom: -14px; width: 120px; height: 80px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); box-shadow: -150px -30px 0 -20px rgba(255, 255, 255, 0.12), -260px -50px 0 -32px rgba(255, 255, 255, 0.08); }
+.banner h1 { margin: 0; font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
+.banner p { margin: 4px 0 0; opacity: 0.9; }
+.area { flex: 1; min-height: 0; display: flex; gap: 14px; }
+.cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra); }
+#editor { flex: 1; min-width: 0; overflow: hidden; }
+#palco-area { width: 500px; display: flex; flex-direction: column; gap: 14px; overflow: auto; }
+#palco-area > .cartao:first-child { padding: 10px; }
 
-#controles { display: flex; gap: 0.25rem; align-items: center; padding: 0 0 8px; }
-#controles button { width: 40px; height: 36px; padding: 6px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; transition: background 0.15s, transform 0.1s; }
-#controles button:hover { background: var(--fundo); }
-#controles button:active { transform: scale(0.92); }
-.titulo { margin-left: 0.5rem; font-weight: 700; }
-.medida { margin-left: auto; font-size: 0.75rem; color: #8A84A8; }
-#palco { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; border: 1px solid var(--borda); }
+#controles { display: flex; gap: 8px; align-items: center; padding-bottom: 10px; }
+#controles button { display: flex; gap: 6px; align-items: center; height: 34px; padding: 0 12px; border: 1px solid var(--borda); border-radius: 6px; background: rgba(255, 255, 255, 0.05); transition: background 0.15s, transform 0.1s; }
+#controles button:hover { background: rgba(255, 255, 255, 0.12); }
+#controles button:active { transform: scale(0.95); }
+#controles svg { width: 18px; height: 18px; }
+.medida { margin-left: auto; font-size: 0.8rem; color: var(--apagado); }
+#palco { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; }
 
-/* AST ou mensagem de erro, embaixo do palco. */
-#saida-ast { margin: 0; padding: 0.75rem 1rem; max-height: 40vh; overflow: auto; font-size: 0.8rem; }
-#saida-ast.erro { color: var(--erro); background: #FFF1F2; border-left: 5px solid var(--erro); white-space: pre-wrap; }
-.dica { margin: 0; padding: 0 0.25rem; font-size: 0.85rem; color: #6E6890; }
+/* AST ou mensagem de erro, embaixo do palco */
+#saida-ast { margin: 0; padding: 12px 14px; max-height: 40vh; overflow: auto; font-size: 0.8rem; }
+#saida-ast.erro { color: var(--erro); border-left: 4px solid var(--erro); white-space: pre-wrap; }
+.dica { margin: 0; font-size: 0.85rem; color: var(--apagado); }
 
-/* Categorias da paleta do Blockly: linhas arredondadas com a faixa da cor. */
+/* Categorias da paleta do Blockly */
 .blocklyToolbox { padding-top: 8px; }
-.blocklyToolboxCategory { margin: 4px 8px 4px 0; padding: 6px 12px !important; border-radius: 0 8px 8px 0; border-left-width: 6px !important; }
+.blocklyToolboxCategory { margin: 4px 8px 4px 0; padding: 6px 12px !important; border-radius: 0 6px 6px 0; border-left-width: 5px !important; }
 .blocklyToolboxCategoryIcon { display: none !important; }
-.blocklyToolboxCategoryLabel { font-family: inherit; font-size: 0.9rem; font-weight: 600; }
+.blocklyToolboxCategoryLabel { font-family: inherit; font-size: 0.9rem; color: var(--texto); }
 
-/* Tela estreita (notebook pequeno, tablet): palco em cima, blocos embaixo. */
+/* Tela estreita: barra lateral vira barra de cima, palco antes dos blocos */
 @media (max-width: 900px) {
   html, body { height: auto; }
-  main { flex: none; flex-direction: column-reverse; }
+  body { flex-direction: column; }
+  nav { width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  nav button { width: auto; }
+  #exemplos { display: flex; flex-wrap: wrap; flex: 1; }
+  .secao, .rodape { display: none; }
+  .area { flex-direction: column-reverse; }
   #editor { flex: none; height: 70vh; }
-  #palco-area { width: 100%; max-width: 496px; margin: 0 auto; overflow: visible; }
-  .marca p { display: none; }
+  #palco-area { width: 100%; max-width: 500px; margin: 0 auto; overflow: visible; }
 }
