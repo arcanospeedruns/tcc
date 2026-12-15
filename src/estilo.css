@@ -1,6 +1,6 @@
 /* Visual do Animablocos: tema escuro, barra lateral, banner com o nome e
    cartões arredondados. Blocos à esquerda e palco 4:3 à direita, como no
-   Scratch. As cores ficam nas variáveis abaixo (laranja = cor do logo). */
+   Scratch. As cores ficam nas variáveis abaixo (azul-turquesa da Miku #39C5BB e salmão, as mesmas do logo). */
 :root {
   --fundo: #1B1A21;
   --lateral: #232229;
@@ -8,8 +8,8 @@
   --borda: #3A3944;
   --texto: #ECEAF4;
   --apagado: #A19DB5;
-  --laranja: #FF8A3D;
-  --roxo: #6C4CE0;
+  --azul: #39C5BB;
+  --salmao: #FF8C7A;
   --erro: #FF6B78;
   --sombra: 0 4px 16px rgba(0, 0, 0, 0.35);
   --raio: 10px;
@@ -26,13 +26,13 @@ nav { width: 220px; flex: none; display: flex; flex-direction: column; gap: 2px;
 nav button { position: relative; display: flex; gap: 10px; align-items: center; width: 100%; padding: 9px 12px; border: 0; border-radius: 6px; background: transparent; text-align: left; font-size: 0.92rem; }
 nav button:hover { background: rgba(255, 255, 255, 0.06); }
 nav button.ativo { background: rgba(255, 255, 255, 0.09); }
-nav button.ativo::before { content: ""; position: absolute; left: 0; top: 25%; height: 50%; width: 3px; border-radius: 3px; background: var(--laranja); }
+nav button.ativo::before { content: ""; position: absolute; left: 0; top: 25%; height: 50%; width: 3px; border-radius: 3px; background: var(--salmao); }
 .icone { width: 20px; text-align: center; color: var(--apagado); font-size: 0.8rem; }
 .rodape { margin: auto 10px 0; font-size: 0.72rem; color: var(--apagado); }
 
 /* Conteúdo: banner em cima, blocos e palco embaixo */
 main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 16px; }
-.banner { padding: 18px 26px; border-radius: var(--raio); box-shadow: var(--sombra); background: linear-gradient(110deg, #3B2A8C, var(--roxo) 55%, var(--laranja)); }
+.banner { padding: 18px 26px; border-radius: var(--raio); box-shadow: var(--sombra); background: linear-gradient(110deg, #137A7F, var(--azul) 50%, var(--salmao)); }
 .banner h1 { margin: 0; font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
 .banner p { margin: 4px 0 0; opacity: 0.9; }
 .area { flex: 1; min-height: 0; display: flex; gap: 14px; }
