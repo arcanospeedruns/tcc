@@ -5,6 +5,31 @@
       {
         "type": "anim_objeto",
         "x": 20,
+        "y": -120,
+        "fields": {
+          "ID": "chao",
+          "FORMA": "quadrado",
+          "COR": "#7f8c8d",
+          "POSICAO_X": -10,
+          "POSICAO_Y": 18
+        },
+        "inputs": {
+          "SEQUENCIA": {
+            "block": {
+              "type": "anim_escalar",
+              "fields": {
+                "PARA_X": 10,
+                "PARA_Y": 0.1,
+                "DURACAO": 0.01,
+                "SUAVIZACAO": "linear"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "anim_objeto",
+        "x": 20,
         "y": 20,
         "fields": {
           "ID": "pose-a-pose",
