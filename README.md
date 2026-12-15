@@ -8,6 +8,8 @@ em animação 2D num palco de 480×360, como o do Scratch, desenhado com Canvas 
 
 TCC de Ciência da Computação, PUC-SP.
 
+**Usar no navegador:** https://arcanospeedruns.github.io/tcc/
+
 ## Como usar
 
 Funciona como o Scratch: arraste os blocos da paleta para a área de scripts,
@@ -40,7 +42,14 @@ npm install
 npm run dev     # abre o editor em http://localhost:5173
 npm test        # testes
 npm run tipos   # checagem de tipos (JSDoc, sem compilar)
+npm run build   # gera o site em dist/
 ```
+
+## Site
+
+A cada push na `main`, `.github/workflows/site.yml` roda `npm run build` e
+publica a pasta `dist/` no GitHub Pages. O Vite usa caminhos relativos
+(`base: './'` em `vite.config.js`), então o site funciona dentro de `/tcc/`.
 
 ## Blocos
 
