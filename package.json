@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "description": "Animablocos: linguagem visual de blocos (baseada no Blockly) para animação 2D com os princípios da animação.",
+  "license": "MIT",
+  "author": "Carlos Gabriel Gouveia, João Guilherme Costa Couto e Rafael de Mello Turaça",
   "scripts": {
     "postinstall": "node -e \"require('fs').cpSync('node_modules/blockly/media', 'public/blockly-media', { recursive: true })\"",
     "dev": "vite",

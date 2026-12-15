@@ -107,3 +107,7 @@ workspace do Blockly e o AST gerado; os testes conferem que os dois batem.
 
 Os ícones do Blockly são copiados para `public/blockly-media` no `npm install`,
 então o editor funciona sem internet.
+
+## Licença
+
+MIT. Veja o arquivo [LICENSE](LICENSE).
