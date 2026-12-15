@@ -4,4 +4,6 @@ dist/
 *.log
 .env
 public/blockly-media/
+resultados/
+__pycache__/
 release/
