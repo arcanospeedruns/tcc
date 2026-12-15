@@ -6,3 +6,4 @@ dist/
 public/blockly-media/
 resultados/
 __pycache__/
+release/
