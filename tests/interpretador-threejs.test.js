@@ -37,3 +37,14 @@ test('AnimationMixer leva o mesh aos valores esperados', () => {
   assert.ok(Math.abs(bola.scale.y - 1) < 1e-6);
   assert.ok(Math.abs(bola.position.x - 2) < 1e-6);
 });
+
+test('câmera vira dois marcadores animados (posição e alvo), sem mesh', () => {
+  const comCamera = { ...ast, camera: { posicao: [0, 3, 10], olhar: [0, 0, 0], sequencia: [
+    { tipo: 'olhar_para', para: [2, 0, 0], duracao: 1 },
+  ] } };
+  const { grupo, clip, mixer } = montarAnimacao(THREE, comCamera);
+  assert.ok(clip.tracks.some((t) => t.name === 'camera_alvo.position'));
+  assert.equal(grupo.getObjectByName('camera').type, 'Object3D');
+  mixer.update(1);
+  assert.deepEqual(grupo.getObjectByName('camera_alvo').position.toArray().map((v) => Math.round(v * 1e6) / 1e6), [2, 0, 0]);
+});

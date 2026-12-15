@@ -3,11 +3,23 @@
 // fixos (field_number / field_dropdown / field_input): nesta primeira versão
 // não há expressões nem variáveis, só valores literais.
 
+// Cores das categorias no padrão do Scratch 3 (eventos amarelo, movimento azul,
+// controle laranja, aparência roxo). Princípios da animação: rosa, como "Meus blocos".
 export const CORES = {
-  principios: 20,
-  movimento: 210,
-  controle: 120,
-  objetos: 290,
+  principios: '#FF6680',
+  camera: '#9966FF',
+  movimento: '#4C97FF',
+  controle: '#FFAB19',
+  objetos: '#FFBF00',
+};
+
+// Bandeira verde do Scratch: os scripts começam quando ela é clicada.
+const BANDEIRA = {
+  type: 'field_image',
+  src: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 2v20" stroke="#45993d" stroke-width="2.5"/><path d="M6 3c5-3 8 3 13 0v10c-5 3-8-3-13 0z" fill="#4cbf56" stroke="#45993d"/></svg>'),
+  width: 24,
+  height: 24,
+  alt: 'bandeira verde',
 };
 
 export const OPCOES_SUAVIZACAO = [
@@ -62,8 +74,9 @@ export const definicoes = [
   // ---------------------------------------------------------------- objetos
   {
     type: 'anim_objeto',
-    message0: 'objeto %1 forma %2 cor %3',
+    message0: 'quando %1 for clicado, objeto %2 forma %3 cor %4',
     args0: [
+      BANDEIRA,
       { type: 'field_input', name: 'ID', text: 'bola' },
       { type: 'field_dropdown', name: 'FORMA', options: OPCOES_FORMA },
       { type: 'field_dropdown', name: 'COR', options: OPCOES_COR },
@@ -74,6 +87,18 @@ export const definicoes = [
     args2: [{ ...corpo, name: 'SEQUENCIA' }],
     colour: CORES.objetos,
     tooltip: 'Cria um objeto na cena. Os blocos de dentro são a animação dele, executados em ordem.',
+  },
+
+  {
+    type: 'anim_camera',
+    message0: 'quando %1 for clicado, câmera em x %2 y %3 z %4',
+    args0: [BANDEIRA, ...coord('POSICAO', [0, 4, 13])],
+    message1: 'olhando para x %1 y %2 z %3',
+    args1: coord('OLHAR', [0, 1, 0]),
+    message2: '%1',
+    args2: [{ ...corpo, name: 'SEQUENCIA' }],
+    colour: CORES.camera,
+    tooltip: 'Princípio "encenação": controla a câmera para guiar o olhar do público. Dentro dela use mover, arco, esperar, olhar para, timing, repetir e ao mesmo tempo.',
   },
 
   // -------------------------------------------------------------- movimento
@@ -116,6 +141,25 @@ export const definicoes = [
     ...instrucao,
     colour: CORES.movimento,
     tooltip: 'Pausa: o objeto fica parado pelo tempo dado.',
+  },
+
+  {
+    type: 'anim_lancar',
+    message0: 'lançar com velocidade x %1 y %2 z %3',
+    args0: coord('VELOCIDADE', [2, 6, 0]),
+    message1: 'gravidade %1 quique %2 por %3 s',
+    args1: [num('GRAVIDADE', 9.8, { min: 0, max: 50 }), num('QUIQUE', 0.6, { min: 0, max: 1, precision: 0.01 }), duracao(2)],
+    ...instrucao,
+    colour: CORES.principios,
+    tooltip: 'Princípio "animação direta": não há pose final; cada quadro é calculado a partir do anterior (velocidade e gravidade). O objeto quica no chão (quique 0 = não quica, 1 = quica sem perder altura).',
+  },
+  {
+    type: 'anim_olhar_para',
+    message0: 'câmera olhar para x %1 y %2 z %3 em %4 s %5',
+    args0: [...coord('PARA', [0, 1, 0]), duracao(1), suavizacao()],
+    ...instrucao,
+    colour: CORES.camera,
+    tooltip: 'Princípio "encenação": vira a câmera para o ponto dado (só funciona dentro do bloco câmera).',
   },
 
   // ------------------------------------------------------------- princípios

@@ -107,8 +107,8 @@ test('timing multiplica as durações e exagero multiplica as intensidades', () 
     { tipo: 'arco', para: [2, 0, 0], altura: 1, duracao: 1 },
     { tipo: 'comprimir_esticar', fator: 0.8, duracao: 1 },
   ] }]));
-  pertoV(avaliarObjeto(exag, 'bola', 0.5).posicao, [2, 2, 0]); // deslocamento e altura dobrados
-  pertoV(avaliarObjeto(exag, 'bola', 1).posicao, [4, 0, 0]);
+  pertoV(avaliarObjeto(exag, 'bola', 0.5).posicao, [1, 2, 0]); // altura dobrada
+  pertoV(avaliarObjeto(exag, 'bola', 1).posicao, [2, 0, 0]); // o destino não muda
   perto(avaliarObjeto(exag, 'bola', 1.5).escala[1], 0.6); // 1 + (0.8 - 1) × 2
   assert.equal(exag.duracao, 2);
 });
@@ -202,8 +202,45 @@ test('exemplo bola-quicando (fixture de docs/ast.md) roda e termina nos destinos
   const tl = astParaTimeline(ast);
   // bola: 0.2 + (0.3 + 0.8) + 0.2 + (0.6 + 0.5) = 2.6 s; caixa: timing 0.5 × 2 s = 1 s
   assert.equal(tl.duracao, 2.6);
-  // exagero 1.5 no último arco: 0 + 1.5 × (4 - 0) = 6 (docs/ast.md: o deslocamento é exagerado)
-  pertoV(avaliarObjeto(tl, 'bola', 2.6).posicao, [6, 0, 0]);
+  // exagero 1.5 no último arco aumenta a altura, mas o destino continua x = 4
+  pertoV(avaliarObjeto(tl, 'bola', 2.6).posicao, [4, 0, 0]);
   pertoV(avaliarObjeto(tl, 'caixa', 1).rotacao, [0, 360, 0]);
   pertoV(avaliarObjeto(tl, 'caixa', 1).posicao, [0, 0, -3]);
+});
+
+test('exagero aumenta antecipação e continuidade, sem mudar o destino', () => {
+  const corpo = [{ tipo: 'mover', para: [2, 0, 0], duracao: 1 }];
+  const normal = astParaTimeline(programa([{ tipo: 'antecipacao', quantidade: 0.1, duracao: 0.5, corpo }]));
+  const exag = astParaTimeline(programa([{ tipo: 'exagero', fator: 2, corpo: [{ tipo: 'antecipacao', quantidade: 0.1, duracao: 0.5, corpo }] }]));
+  pertoV(avaliarObjeto(normal, 'bola', 0.5).posicao, [-0.2, 0, 0]);
+  pertoV(avaliarObjeto(exag, 'bola', 0.5).posicao, [-0.4, 0, 0]);
+  pertoV(avaliarObjeto(exag, 'bola', 1.5).posicao, [2, 0, 0]);
+});
+
+test('lancar (ação direta) simula quadro a quadro, quica no chão e para em y >= 0', () => {
+  const tl = astParaTimeline(programa([{ tipo: 'lancar', velocidade: [2, 5, 0], gravidade: 10, quique: 0.5, duracao: 2 }]));
+  const seg = tl.segmentos[0];
+  assert.equal(seg.principio, 'acao_direta');
+  assert.equal(seg.curva.pontos.length, 121); // 2 s a 60 passos por segundo, mais o ponto inicial
+  assert.ok(seg.curva.pontos.every((p) => p[1] >= 0));
+  // sobe primeiro (sem pose final definida, depende só de velocidade e gravidade)
+  perto(avaliarObjeto(tl, 'bola', 0.5).posicao[1], seg.curva.pontos[30][1]);
+  assert.ok(seg.curva.pontos[30][1] > 1);
+  perto(avaliarObjeto(tl, 'bola', 2).posicao[0], 4); // x anda com velocidade constante
+});
+
+test('câmera (encenação): move e olha para pontos; só aceita instruções de câmera', () => {
+  const ast = { ...programa([]), camera: { posicao: [0, 3, 10], olhar: [0, 0, 0], sequencia: [
+    { tipo: 'em_paralelo', ramos: [
+      [{ tipo: 'mover', para: [0, 2, 5], duracao: 1 }],
+      [{ tipo: 'olhar_para', para: [3, 0, 0], duracao: 1, suavizacao: 'entrada_saida' }],
+    ] },
+  ] } };
+  const tl = astParaTimeline(ast);
+  pertoV(avaliarObjeto(tl, 'camera', 1).posicao, [0, 2, 5]);
+  pertoV(avaliarObjeto(tl, 'camera', 1).alvo, [3, 0, 0]);
+  assert.equal(tl.segmentos.find((s) => s.propriedade === 'alvo').principio, 'encenacao');
+  const ruim = { ...ast, camera: { ...ast.camera, sequencia: [{ tipo: 'comprimir_esticar', fator: 0.5, duracao: 1 }] } };
+  assert.match(validarAST(ruim)[0].mensagem, /na câmera/);
+  assert.match(validarAST(programa([{ tipo: 'olhar_para', para: [0, 0, 0], duracao: 1 }]))[0].mensagem, /só na câmera/);
 });

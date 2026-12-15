@@ -5,6 +5,7 @@
 //   posicao -> VectorKeyframeTrack     "<id>.position"
 //   escala  -> VectorKeyframeTrack     "<id>.scale"
 //   rotacao -> QuaternionKeyframeTrack "<id>.quaternion" (graus -> quaternion)
+//   alvo    -> VectorKeyframeTrack     "<id>_alvo.position" (só a câmera)
 // O THREE é recebido por parâmetro para o núcleo continuar sem dependências.
 
 import { astParaTimeline } from '../timeline.js';
@@ -15,7 +16,7 @@ const NOMES = { posicao: 'position', escala: 'scale', rotacao: 'quaternion' };
 /** Cria um AnimationClip único com as trilhas de todos os objetos. */
 export function criarClip(THREE, timeline, trilhas, nome = 'programa') {
   const tracks = trilhas.map((t) => {
-    const nomeTrack = `${t.objeto}.${NOMES[t.propriedade]}`;
+    const nomeTrack = t.propriedade === 'alvo' ? `${t.objeto}_alvo.position` : `${t.objeto}.${NOMES[t.propriedade]}`;
     if (t.propriedade === 'rotacao') {
       return new THREE.QuaternionKeyframeTrack(nomeTrack, t.tempos, quaternions(THREE, t.valores));
     }
@@ -48,11 +49,24 @@ const GEOMETRIAS = {
   cilindro: (T) => new T.CylinderGeometry(0.5, 0.5, 1, 32),
 };
 
-/** Cria os meshes da AST (nome do mesh = id do objeto, usado pelas trilhas). */
+/**
+ * Cria os meshes da AST (nome do mesh = id do objeto, usado pelas trilhas).
+ * A câmera vira dois Object3D invisíveis, "camera" e "camera_alvo"; quem
+ * desenha a cena copia a posição deles para a câmera real (ver src/cena.js).
+ */
 export function criarObjetos(THREE, timeline) {
   const grupo = new THREE.Group();
   grupo.name = 'objetos-animacao';
   for (const [id, o] of Object.entries(timeline.objetos)) {
+    if (o.forma === 'camera') {
+      for (const [nome, pos] of [[id, o.inicial.posicao], [`${id}_alvo`, o.inicial.alvo]]) {
+        const marcador = new THREE.Object3D();
+        marcador.name = nome;
+        marcador.position.fromArray(pos);
+        grupo.add(marcador);
+      }
+      continue;
+    }
     const geo = (GEOMETRIAS[o.forma] ?? GEOMETRIAS.cubo)(THREE);
     const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: o.cor ?? '#4488ff' }));
     mesh.name = id;
