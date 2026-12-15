@@ -13,8 +13,10 @@ TCC de Ciência da Computação, PUC-SP.
 Funciona como o Scratch: arraste os blocos da paleta para a área de scripts,
 monte um script por objeto (cada um começa com "quando a bandeira for
 clicada") e clique na bandeira verde em cima do palco. O botão vermelho para
-a animação. O visual usa o renderer "zelos" do Blockly (o formato de blocos do
-Scratch) e as cores das categorias do Scratch 3.
+a animação. Os blocos usam o renderer "zelos" do Blockly (o formato de blocos
+do Scratch) e as cores das categorias do Scratch 3; o resto da tela tem
+identidade própria (logo, barra roxa, laranja de destaque), tudo em
+`src/estilo.css`. Em tela estreita o palco fica em cima e os blocos embaixo.
 
 ## Arquitetura
 
