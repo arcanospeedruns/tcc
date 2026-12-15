@@ -11,7 +11,9 @@ export class ErroAST extends Error {
   }
 }
 
-const SUAVIZACOES = ['linear', 'entrada', 'saida', 'entrada_saida'];
+import { SUAVIZACOES as CURVAS } from './suavizacao.js';
+
+const SUAVIZACOES = Object.keys(CURVAS);
 const EIXOS = ['x', 'y', 'z'];
 const COM_CORPO = ['antecipacao', 'continuidade', 'exagero', 'timing', 'repetir'];
 
@@ -62,9 +64,9 @@ export function validarAST(ast) {
     if (typeof obj.id !== 'string' || !obj.id) erro(`${c}.id`, 'deve ser um texto não vazio');
     else if (ids.has(obj.id)) erro(`${c}.id`, `id repetido: "${obj.id}"`);
     else ids.add(obj.id);
-    if (obj.posicao !== undefined && !REGRAS.vec3[0](obj.posicao)) erro(`${c}.posicao`, REGRAS.vec3[1]);
-    if (obj.rotacao !== undefined && !REGRAS.vec3[0](obj.rotacao)) erro(`${c}.rotacao`, REGRAS.vec3[1]);
-    if (obj.escala !== undefined && !REGRAS.vec3Positivo[0](obj.escala)) erro(`${c}.escala`, REGRAS.vec3Positivo[1]);
+    for (const [nome, regra] of [['posicao', 'vec3'], ['rotacao', 'vec3'], ['escala', 'vec3Positivo']]) {
+      if (obj[nome] !== undefined && !REGRAS[regra][0](obj[nome])) erro(`${c}.${nome}`, REGRAS[regra][1]);
+    }
     if (obj.sequencia !== undefined && !Array.isArray(obj.sequencia)) erro(`${c}.sequencia`, 'deve ser uma lista');
     else validarPassos(obj.sequencia ?? [], `${c}.sequencia`, erro);
   });

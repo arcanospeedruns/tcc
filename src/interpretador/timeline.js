@@ -19,6 +19,7 @@ const soma = (a, b) => a.map((v, i) => v + b[i]);
 const sub = (a, b) => a.map((v, i) => v - b[i]);
 const mult = (a, k) => a.map((v) => v * k);
 const copia = (a) => a.slice();
+const copiaEstado = (e) => ({ ...e, posicao: copia(e.posicao), rotacao: copia(e.rotacao), escala: copia(e.escala) });
 
 /**
  * Converte a AST em timeline.
@@ -44,7 +45,7 @@ export function astParaTimeline(ast) {
     objetos[obj.id] = {
       forma: obj.forma,
       cor: obj.cor,
-      inicial: { posicao: copia(estado.posicao), rotacao: copia(estado.rotacao), escala: copia(estado.escala) },
+      inicial: copiaEstado({ posicao: estado.posicao, rotacao: estado.rotacao, escala: estado.escala }),
     };
     const ctx = { tempo: 1, exagero: 1, emitir: (s) => segmentos.push(s) };
     // Todos os objetos começam em t = 0.
@@ -81,7 +82,7 @@ function executarInstrucao(instr, t, estado, ctx) {
       // docs/ast.md: exagero vale para deslocamentos e ângulos, não para escalar.
       const exagera = instr.tipo !== 'escalar' && ctx.exagero !== 1;
       const para = exagera ? exagerar(de, instr.para) : copia(instr.para);
-      seg(prop, t, t + d, de, para, suav(instr), exagera ? 'exagero' : 'timing_e_suavizacao');
+      seg(prop, t, t + d, de, para, { tipo: 'suavizacao', nome: instr.suavizacao ?? 'linear' }, exagera ? 'exagero' : 'timing_e_suavizacao');
       estado[prop] = para;
       estado.ultimoMovimento = { propriedade: prop, delta: sub(para, de) };
       return t + d;
@@ -174,7 +175,7 @@ function executarInstrucao(instr, t, estado, ctx) {
     case 'em_paralelo': {
       const ramos = instr.ramos.map((ramo) => {
         const segs = [];
-        const est = { ...estado, posicao: copia(estado.posicao), rotacao: copia(estado.rotacao), escala: copia(estado.escala) };
+        const est = copiaEstado(estado);
         const fim = executar(ramo, t, est, { ...ctx, emitir: (s) => segs.push(s) });
         return { segs, est, fim, props: new Set(segs.map((s) => s.propriedade)) };
       });
@@ -194,45 +195,21 @@ function executarInstrucao(instr, t, estado, ctx) {
   }
 }
 
-// Primeiro deslocamento dentro do corpo (atravessando envoltórios), para a
-// antecipação saber o sentido e o tamanho do recuo. Considera o exagero.
+// Primeiro deslocamento dentro do corpo (atravessando envoltórios e ramos),
+// para a antecipação saber o sentido e o tamanho do recuo. Considera o exagero.
+// Em em_paralelo vale o primeiro ramo que tiver deslocamento.
 function primeiraAcao(sequencia, estado, exagero) {
   for (const p of sequencia) {
-    switch (p.tipo) {
-      case 'mover':
-      case 'arco':
-        return { propriedade: 'posicao', delta: mult(sub(p.para, estado.posicao), exagero) };
-      case 'girar':
-        return { propriedade: 'rotacao', delta: mult(sub(p.para, estado.rotacao), exagero) };
-      case 'exagero': {
-        const r = primeiraAcao(p.corpo, estado, exagero * p.fator);
-        if (r) return r;
-        continue;
-      }
-      case 'timing':
-      case 'continuidade':
-      case 'antecipacao':
-      case 'repetir': {
-        const r = primeiraAcao(p.corpo, estado, exagero);
-        if (r) return r;
-        continue;
-      }
-      case 'em_paralelo':
-        // SUPOSIÇÃO: vale o primeiro ramo que tiver deslocamento.
-        for (const ramo of p.ramos) {
-          const r = primeiraAcao(ramo, estado, exagero);
-          if (r) return r;
-        }
-        continue;
-      default: // esperar, escalar, comprimir_esticar: não são deslocamentos
-        continue;
+    if (p.tipo === 'mover' || p.tipo === 'arco') return { propriedade: 'posicao', delta: mult(sub(p.para, estado.posicao), exagero) };
+    if (p.tipo === 'girar') return { propriedade: 'rotacao', delta: mult(sub(p.para, estado.rotacao), exagero) };
+    // esperar, escalar e comprimir_esticar não têm corpo nem ramos: são pulados
+    const fator = p.tipo === 'exagero' ? exagero * p.fator : exagero;
+    for (const corpo of p.ramos ?? (p.corpo ? [p.corpo] : [])) {
+      const r = primeiraAcao(corpo, estado, fator);
+      if (r) return r;
     }
   }
   return null;
-}
-
-function suav(instr) {
-  return { tipo: 'suavizacao', nome: instr.suavizacao ?? 'linear' };
 }
 
 // Deforma a escala no eixo dado mantendo o volume:
