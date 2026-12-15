@@ -34,7 +34,7 @@ nav button.ativo::before { content: ""; position: absolute; left: 0; top: 25%; h
 main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 16px; }
 .banner { padding: 18px 26px; border-radius: var(--raio); box-shadow: var(--sombra); background: linear-gradient(110deg, #137A7F, var(--azul) 50%, var(--salmao)); }
 .banner h1 { margin: 0; font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
-.banner p { margin: 4px 0 0; opacity: 0.9; }
+.banner p { margin: 4px 0 0; max-width: 70ch; opacity: 0.9; }
 .area { flex: 1; min-height: 0; display: flex; gap: 14px; }
 .cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra); }
 .editor-area { position: relative; flex: 1; min-width: 0; display: flex; }
