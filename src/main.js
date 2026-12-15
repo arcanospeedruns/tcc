@@ -1,0 +1,26 @@
+import * as Blockly from 'blockly/core';
+import 'blockly/blocks';
+import * as Ptbr from 'blockly/msg/pt-br';
+import { criarCena } from './cena.js';
+import { registrarBlocos, toolbox, workspaceParaAst } from './blocos/index.js';
+import { interpretar } from './interpretador/index.js';
+
+Blockly.setLocale(Ptbr);
+registrarBlocos(Blockly);
+
+const workspace = Blockly.inject('editor', { toolbox, trashcan: true, zoom: { controls: true } });
+const cena = criarCena(document.getElementById('cena'));
+
+function astAtual() {
+  return workspaceParaAst(Blockly.serialization.workspaces.save(workspace));
+}
+
+document.getElementById('btn-ast').addEventListener('click', () => {
+  const saida = document.getElementById('saida-ast');
+  saida.hidden = false;
+  saida.textContent = JSON.stringify(astAtual(), null, 2);
+});
+
+document.getElementById('btn-executar').addEventListener('click', () => {
+  interpretar(astAtual(), cena);
+});
