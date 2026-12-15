@@ -34,39 +34,26 @@ export function criarValidador(definicoes, opcoes = {}) {
 
 /** Transforma os erros do Ajv em frases curtas, que voltam para a IA. */
 export function formatarErros(erros = []) {
-  const vistos = new Set();
-  const saida = [];
-  for (const e of erros) {
-    const onde = e.instancePath || '(raiz)';
-    let msg;
-    switch (e.keyword) {
-      case 'additionalProperties':
-        msg = `propriedade não permitida "${e.params.additionalProperty}"`;
-        break;
-      case 'required':
-        msg = `falta a propriedade obrigatória "${e.params.missingProperty}"`;
-        break;
-      case 'enum':
-        msg = `valor inválido; use um de: ${e.params.allowedValues.join(', ')}`;
-        break;
-      case 'discriminator':
-        msg =
-          e.params.error === 'mapping'
-            ? 'tipo de bloco inexistente ou que não pode ficar nesta posição'
-            : `campo "type" ausente ou inválido`;
-        break;
-      case 'minimum':
-      case 'maximum':
-        msg = `número fora da faixa (${e.message})`;
-        break;
-      default:
-        msg = e.message;
-    }
-    const linha = `${onde}: ${msg}`;
-    if (!vistos.has(linha)) {
-      vistos.add(linha);
-      saida.push(linha);
-    }
+  const linhas = erros.map((e) => `${e.instancePath || '(raiz)'}: ${mensagem(e)}`);
+  return [...new Set(linhas)]; // sem linhas repetidas
+}
+
+function mensagem(e) {
+  switch (e.keyword) {
+    case 'additionalProperties':
+      return `propriedade não permitida "${e.params.additionalProperty}"`;
+    case 'required':
+      return `falta a propriedade obrigatória "${e.params.missingProperty}"`;
+    case 'enum':
+      return `valor inválido; use um de: ${e.params.allowedValues.join(', ')}`;
+    case 'discriminator':
+      return e.params.error === 'mapping'
+        ? 'tipo de bloco inexistente ou que não pode ficar nesta posição'
+        : 'campo "type" ausente ou inválido';
+    case 'minimum':
+    case 'maximum':
+      return `número fora da faixa (${e.message})`;
+    default:
+      return e.message;
   }
-  return saida;
 }
