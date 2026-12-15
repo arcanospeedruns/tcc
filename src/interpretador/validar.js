@@ -15,6 +15,10 @@ import { SUAVIZACOES as CURVAS } from './suavizacao.js';
 
 const SUAVIZACOES = Object.keys(CURVAS);
 const EIXOS = ['x', 'y'];
+const FORMAS = ['circulo', 'quadrado', 'triangulo'];
+// Limite de passos depois de abrir os "repetir" (repetir dentro de repetir
+// multiplica: 4 blocos "repetir 100" seriam 100 milhões e travariam o navegador).
+const MAX_PASSOS = 100000;
 const COM_CORPO = ['antecipacao', 'continuidade', 'exagero', 'timing', 'repetir'];
 // Encenação: a câmera só se move, dá zoom e espera (deformar a câmera não faz sentido).
 const SO_CAMERA = ['zoom'];
@@ -56,7 +60,7 @@ export function validarAST(ast) {
   const erro = (caminho, mensagem) => erros.push({ caminho, mensagem });
 
   if (!ast || typeof ast !== 'object') return [{ caminho: '(raiz)', mensagem: 'a AST deve ser um objeto' }];
-  if (ast.versao === undefined) erro('versao', 'campo obrigatório');
+  if (ast.versao !== 2) erro('versao', 'deve ser 2 (formato atual, ver docs/ast.md)');
   if (!Array.isArray(ast.objetos)) {
     erro('objetos', 'deve ser uma lista');
     return erros;
@@ -76,6 +80,8 @@ export function validarAST(ast) {
     if (typeof obj.id !== 'string' || !obj.id) erro(`${c}.id`, 'deve ser um texto não vazio');
     else if (ids.has(obj.id) || obj.id === 'camera') erro(`${c}.id`, `id repetido ou reservado: "${obj.id}"`);
     else ids.add(obj.id);
+    if (!FORMAS.includes(obj.forma)) erro(`${c}.forma`, `deve ser um de: ${FORMAS.join(', ')}`);
+    if (!/^#[0-9a-fA-F]{6}$/.test(obj.cor)) erro(`${c}.cor`, 'deve ser uma cor como "#e74c3c"');
     validarRoteiro(obj, c, (t) => !SO_CAMERA.includes(t));
   });
 
@@ -85,14 +91,34 @@ export function validarAST(ast) {
     if (!REGRAS.positivo[0](cam.zoom)) erro('camera.zoom', REGRAS.positivo[1]);
     validarRoteiro(cam, 'camera', (t) => NA_CAMERA.includes(t));
   }
+  if (erros.length) return erros; // só conta os passos se a estrutura estiver certa
+
+  [...ast.objetos, ...(cam ? [cam] : [])].forEach((obj, i) => {
+    const n = contarPassos(obj.sequencia);
+    if (n > MAX_PASSOS) erro(i < ast.objetos.length ? `objetos[${i}].sequencia` : 'camera.sequencia',
+      `animação grande demais (${n} passos, o limite é ${MAX_PASSOS}): use menos repetições`);
+  });
   return erros;
+}
+
+// Quantos passos a sequência gera: repetir multiplica o corpo e
+// "lançar" simula 60 passos por segundo.
+function contarPassos(passos) {
+  let n = 0;
+  for (const p of passos) {
+    n += p.tipo === 'lancar' ? Math.ceil(p.duracao * 60) : 1;
+    if (p.tipo === 'repetir') n += p.vezes * contarPassos(p.corpo);
+    else if (p.corpo) n += contarPassos(p.corpo);
+    else if (p.ramos) for (const r of p.ramos) n += contarPassos(r);
+  }
+  return n;
 }
 
 function validarPassos(passos, caminho, erro, permitido) {
   passos.forEach((p, i) => {
     const c = `${caminho}[${i}]`;
     if (!p || typeof p !== 'object') return erro(c, 'deve ser um objeto');
-    const campos = PASSOS[p.tipo];
+    const campos = Object.hasOwn(PASSOS, p.tipo) && PASSOS[p.tipo]; // hasOwn: "toString" não é um tipo
     if (!campos) return erro(`${c}.tipo`, `tipo de instrução desconhecido: "${p.tipo}"`);
     if (!permitido(p.tipo)) return erro(`${c}.tipo`, `"${p.tipo}" não pode ser usado ${caminho.startsWith('camera') ? 'na câmera' : 'num objeto (só na câmera)'}`);
     for (const [nome, regra, obrigatorio] of campos) {
