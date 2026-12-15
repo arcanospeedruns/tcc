@@ -3,7 +3,7 @@ import { CORES } from './definicoes.js';
 const categoria = (name, cor, tipos) => ({
   kind: 'category',
   name,
-  colour: String(cor),
+  colour: cor,
   contents: tipos.map((type) => ({ kind: 'block', type })),
 });
 

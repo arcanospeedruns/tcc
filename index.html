@@ -11,12 +11,19 @@
     <header>
       <h1>TCC Animação</h1>
       <select id="exemplos"><option value="">Carregar exemplo…</option></select>
-      <button id="btn-executar">Executar</button>
       <button id="btn-ast">Ver AST</button>
     </header>
     <main>
       <div id="editor"></div>
-      <div id="cena"></div>
+      <section id="palco-area">
+        <div id="controles">
+          <button id="btn-bandeira" title="Começar">
+            <svg viewBox="0 0 24 24"><path d="M5 2v20" stroke="#45993d" stroke-width="2.5" /><path d="M6 3c5-3 8 3 13 0v10c-5 3-8-3-13 0z" fill="#4cbf56" stroke="#45993d" /></svg>
+          </button>
+          <button id="btn-parar" title="Parar"><svg viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z" fill="#ec5959" stroke="#b84848" /></svg></button>
+        </div>
+        <div id="cena"></div>
+      </section>
     </main>
     <pre id="saida-ast" hidden></pre>
     <script type="module" src="/src/main.js"></script>

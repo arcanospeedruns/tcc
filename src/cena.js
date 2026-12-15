@@ -7,7 +7,7 @@ export function criarCena(elemento) {
   elemento.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x1e1e24);
+  scene.background = new THREE.Color(0xffffff); // palco branco, como no Scratch
 
   const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
   const cameraPadrao = () => {
@@ -21,7 +21,7 @@ export function criarCena(elemento) {
   sol.position.set(5, 10, 7);
   scene.add(sol);
   // Chão meio metro abaixo de y = 0: objetos de tamanho 1 em y = 0 ficam apoiados nele.
-  const chao = new THREE.GridHelper(20, 20, 0x666666, 0x3a3a44);
+  const chao = new THREE.GridHelper(20, 20, 0xb8c4d6, 0xdde4ee);
   chao.position.y = -0.5;
   scene.add(chao);
 

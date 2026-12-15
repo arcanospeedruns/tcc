@@ -3,12 +3,23 @@
 // fixos (field_number / field_dropdown / field_input): nesta primeira versão
 // não há expressões nem variáveis, só valores literais.
 
+// Cores das categorias no padrão do Scratch 3 (eventos amarelo, movimento azul,
+// controle laranja, aparência roxo). Princípios da animação: rosa, como "Meus blocos".
 export const CORES = {
-  principios: 20,
-  camera: 330,
-  movimento: 210,
-  controle: 120,
-  objetos: 290,
+  principios: '#FF6680',
+  camera: '#9966FF',
+  movimento: '#4C97FF',
+  controle: '#FFAB19',
+  objetos: '#FFBF00',
+};
+
+// Bandeira verde do Scratch: os scripts começam quando ela é clicada.
+const BANDEIRA = {
+  type: 'field_image',
+  src: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 2v20" stroke="#45993d" stroke-width="2.5"/><path d="M6 3c5-3 8 3 13 0v10c-5 3-8-3-13 0z" fill="#4cbf56" stroke="#45993d"/></svg>'),
+  width: 24,
+  height: 24,
+  alt: 'bandeira verde',
 };
 
 export const OPCOES_SUAVIZACAO = [
@@ -63,8 +74,9 @@ export const definicoes = [
   // ---------------------------------------------------------------- objetos
   {
     type: 'anim_objeto',
-    message0: 'objeto %1 forma %2 cor %3',
+    message0: 'quando %1 for clicado, objeto %2 forma %3 cor %4',
     args0: [
+      BANDEIRA,
       { type: 'field_input', name: 'ID', text: 'bola' },
       { type: 'field_dropdown', name: 'FORMA', options: OPCOES_FORMA },
       { type: 'field_dropdown', name: 'COR', options: OPCOES_COR },
@@ -79,8 +91,8 @@ export const definicoes = [
 
   {
     type: 'anim_camera',
-    message0: 'câmera em x %1 y %2 z %3',
-    args0: coord('POSICAO', [0, 4, 13]),
+    message0: 'quando %1 for clicado, câmera em x %2 y %3 z %4',
+    args0: [BANDEIRA, ...coord('POSICAO', [0, 4, 13])],
     message1: 'olhando para x %1 y %2 z %3',
     args1: coord('OLHAR', [0, 1, 0]),
     message2: '%1',
