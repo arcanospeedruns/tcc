@@ -5,6 +5,7 @@
 
 export const CORES = {
   principios: 20,
+  camera: 330,
   movimento: 210,
   controle: 120,
   objetos: 290,
@@ -76,6 +77,18 @@ export const definicoes = [
     tooltip: 'Cria um objeto na cena. Os blocos de dentro são a animação dele, executados em ordem.',
   },
 
+  {
+    type: 'anim_camera',
+    message0: 'câmera em x %1 y %2 z %3',
+    args0: coord('POSICAO', [0, 4, 13]),
+    message1: 'olhando para x %1 y %2 z %3',
+    args1: coord('OLHAR', [0, 1, 0]),
+    message2: '%1',
+    args2: [{ ...corpo, name: 'SEQUENCIA' }],
+    colour: CORES.camera,
+    tooltip: 'Princípio "encenação": controla a câmera para guiar o olhar do público. Dentro dela use mover, arco, esperar, olhar para, timing, repetir e ao mesmo tempo.',
+  },
+
   // -------------------------------------------------------------- movimento
   {
     type: 'anim_mover',
@@ -116,6 +129,25 @@ export const definicoes = [
     ...instrucao,
     colour: CORES.movimento,
     tooltip: 'Pausa: o objeto fica parado pelo tempo dado.',
+  },
+
+  {
+    type: 'anim_lancar',
+    message0: 'lançar com velocidade x %1 y %2 z %3',
+    args0: coord('VELOCIDADE', [2, 6, 0]),
+    message1: 'gravidade %1 quique %2 por %3 s',
+    args1: [num('GRAVIDADE', 9.8, { min: 0, max: 50 }), num('QUIQUE', 0.6, { min: 0, max: 1, precision: 0.01 }), duracao(2)],
+    ...instrucao,
+    colour: CORES.principios,
+    tooltip: 'Princípio "animação direta": não há pose final; cada quadro é calculado a partir do anterior (velocidade e gravidade). O objeto quica no chão (quique 0 = não quica, 1 = quica sem perder altura).',
+  },
+  {
+    type: 'anim_olhar_para',
+    message0: 'câmera olhar para x %1 y %2 z %3 em %4 s %5',
+    args0: [...coord('PARA', [0, 1, 0]), duracao(1), suavizacao()],
+    ...instrucao,
+    colour: CORES.camera,
+    tooltip: 'Princípio "encenação": vira a câmera para o ponto dado (só funciona dentro do bloco câmera).',
   },
 
   // ------------------------------------------------------------- princípios

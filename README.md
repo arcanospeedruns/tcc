@@ -33,5 +33,21 @@ npm test        # testes
 
 Os blocos ficam em `src/blocos`. Cada bloco corresponde a uma instrução do
 AST, descrito em [`docs/ast.md`](docs/ast.md), que também lista quais
-princípios da animação já estão cobertos. Há um exemplo em `exemplos/`
-(botão "Carregar exemplo" no editor).
+princípios da animação já estão cobertos.
+
+## Exemplos
+
+Ficam em `exemplos/` (lista "Carregar exemplo…" no editor). Cada um tem o
+workspace do Blockly e o AST gerado; os testes conferem que os dois batem.
+
+| Exemplo | Princípio que mostra |
+|---|---|
+| bola quicando | vários juntos: comprimir e esticar, antecipação, arcos, continuidade, exagero, timing, ação secundária |
+| suavização comparada | aceleração e desaceleração: 4 bolas, uma por curva |
+| pulo com chapéu | antecipação, comprimir e esticar e continuidade (o chapéu passa do ponto e volta) |
+| exagero comparado | exagero: o mesmo pulo com e sem exagero, terminando no mesmo lugar |
+| pose a pose vs ação direta | pose a pose (arcos definidos) contra ação direta (lançar com gravidade) |
+| encenação câmera | encenação: a câmera acompanha a bola e mostra a reação da caixa |
+
+Os ícones do Blockly são copiados para `public/blockly-media` no `npm install`,
+então o editor funciona sem internet.

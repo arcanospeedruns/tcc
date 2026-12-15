@@ -1,0 +1,101 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "anim_objeto",
+        "x": 20,
+        "y": 20,
+        "fields": {
+          "ID": "pose-a-pose",
+          "FORMA": "esfera",
+          "COR": "#e74c3c",
+          "POSICAO_X": -5,
+          "POSICAO_Y": 0,
+          "POSICAO_Z": 0
+        },
+        "inputs": {
+          "SEQUENCIA": {
+            "block": {
+              "type": "anim_arco",
+              "fields": {
+                "PARA_X": -1,
+                "PARA_Y": 0,
+                "PARA_Z": 0,
+                "ALTURA": 3,
+                "DURACAO": 0.8,
+                "SUAVIZACAO": "linear"
+              },
+              "next": {
+                "block": {
+                  "type": "anim_arco",
+                  "fields": {
+                    "PARA_X": 1.5,
+                    "PARA_Y": 0,
+                    "PARA_Z": 0,
+                    "ALTURA": 1.5,
+                    "DURACAO": 0.55,
+                    "SUAVIZACAO": "linear"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "anim_arco",
+                      "fields": {
+                        "PARA_X": 3.5,
+                        "PARA_Y": 0,
+                        "PARA_Z": 0,
+                        "ALTURA": 0.6,
+                        "DURACAO": 0.35,
+                        "SUAVIZACAO": "linear"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "anim_mover",
+                          "fields": {
+                            "PARA_X": 4.5,
+                            "PARA_Y": 0,
+                            "PARA_Z": 0,
+                            "DURACAO": 0.4,
+                            "SUAVIZACAO": "saida"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "anim_objeto",
+        "x": 20,
+        "y": 365,
+        "fields": {
+          "ID": "acao-direta",
+          "FORMA": "esfera",
+          "COR": "#3498db",
+          "POSICAO_X": -5,
+          "POSICAO_Y": 0,
+          "POSICAO_Z": -3
+        },
+        "inputs": {
+          "SEQUENCIA": {
+            "block": {
+              "type": "anim_lancar",
+              "fields": {
+                "VELOCIDADE_X": 3,
+                "VELOCIDADE_Y": 7,
+                "VELOCIDADE_Z": 0,
+                "DURACAO": 3,
+                "GRAVIDADE": 9.8,
+                "QUIQUE": 0.55
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

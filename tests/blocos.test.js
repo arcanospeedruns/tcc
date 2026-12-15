@@ -2,11 +2,15 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import * as Blockly from 'blockly';
 import { definicoes, toolbox, registrarBlocos, workspaceParaAst, validarAst, ErroConversao } from '../src/blocos/index.js';
 import { conversores } from '../src/blocos/workspace-para-ast.js';
+import { readdirSync, readFileSync } from 'node:fs';
+import { validarAST } from '../src/interpretador/validar.js';
 import exemploWorkspace from '../exemplos/bola-quicando.workspace.json';
 import exemploAst from '../exemplos/bola-quicando.ast.json';
 
 const tiposDefinidos = definicoes.map((d) => d.type);
 const tiposNaToolbox = toolbox.contents.flatMap((c) => c.contents.map((b) => b.type));
+const TOPO = ['anim_objeto', 'anim_camera']; // blocos que ficam soltos no workspace
+const tiposInstrucao = tiposDefinidos.filter((t) => !TOPO.includes(t));
 
 beforeAll(() => registrarBlocos(Blockly));
 
@@ -20,8 +24,7 @@ describe('definições dos blocos', () => {
   });
 
   it('todo bloco de instrução tem conversor para o AST, e vice-versa', () => {
-    const instrucoes = tiposDefinidos.filter((t) => t !== 'anim_objeto');
-    expect(Object.keys(conversores).sort()).toEqual(instrucoes.sort());
+    expect(Object.keys(conversores).sort()).toEqual([...tiposInstrucao].sort());
   });
 
   it('todo bloco tem tooltip', () => {
@@ -38,7 +41,7 @@ describe('definições dos blocos', () => {
     const ws = new Blockly.Workspace();
     const objeto = ws.newBlock('anim_objeto');
     let anterior = null;
-    for (const tipo of tiposDefinidos.filter((t) => t !== 'anim_objeto')) {
+    for (const tipo of tiposInstrucao) {
       const b = ws.newBlock(tipo);
       const conexao = anterior ? anterior.nextConnection : objeto.getInput('SEQUENCIA').connection;
       conexao.connect(b.previousConnection);
@@ -46,7 +49,7 @@ describe('definições dos blocos', () => {
     }
     const ast = workspaceParaAst(Blockly.serialization.workspaces.save(ws));
     expect(validarAst(ast)).toEqual({ valido: true, erros: [] });
-    expect(ast.objetos[0].sequencia).toHaveLength(tiposDefinidos.length - 1);
+    expect(ast.objetos[0].sequencia).toHaveLength(tiposInstrucao.length);
     ws.dispose();
   });
 });
@@ -118,5 +121,21 @@ describe('schema do AST', () => {
 
   it('rejeita versão diferente de 1', () => {
     expect(validarAst({ versao: 2, objetos: [] }).valido).toBe(false);
+  });
+});
+
+describe('exemplos/ (todos)', () => {
+  const nomes = readdirSync(new URL('../exemplos/', import.meta.url)).filter((f) => f.endsWith('.workspace.json')).map((f) => f.replace('.workspace.json', ''));
+  const ler = (arquivo) => JSON.parse(readFileSync(new URL(`../exemplos/${arquivo}`, import.meta.url), 'utf8'));
+
+  it.each(nomes)('%s: workspace -> AST igual ao .ast.json, válido no schema e no interpretador', (nome) => {
+    const ast = workspaceParaAst(ler(`${nome}.workspace.json`));
+    expect(ast).toEqual(ler(`${nome}.ast.json`));
+    expect(validarAst(ast)).toEqual({ valido: true, erros: [] });
+    expect(validarAST(ast)).toEqual([]);
+    const ws = new Blockly.Workspace();
+    Blockly.serialization.workspaces.load(ler(`${nome}.workspace.json`), ws);
+    expect(workspaceParaAst(Blockly.serialization.workspaces.save(ws))).toEqual(ast);
+    ws.dispose();
   });
 });

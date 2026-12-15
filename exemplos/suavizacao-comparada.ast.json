@@ -1,0 +1,149 @@
+{
+  "versao": 1,
+  "objetos": [
+    {
+      "id": "linear",
+      "forma": "esfera",
+      "cor": "#ecf0f1",
+      "posicao": [
+        -4,
+        4.5,
+        0
+      ],
+      "rotacao": [
+        0,
+        0,
+        0
+      ],
+      "escala": [
+        1,
+        1,
+        1
+      ],
+      "sequencia": [
+        {
+          "tipo": "esperar",
+          "duracao": 0.5
+        },
+        {
+          "tipo": "mover",
+          "para": [
+            4,
+            4.5,
+            0
+          ],
+          "duracao": 2,
+          "suavizacao": "linear"
+        }
+      ]
+    },
+    {
+      "id": "entrada",
+      "forma": "esfera",
+      "cor": "#3498db",
+      "posicao": [
+        -4,
+        3,
+        0
+      ],
+      "rotacao": [
+        0,
+        0,
+        0
+      ],
+      "escala": [
+        1,
+        1,
+        1
+      ],
+      "sequencia": [
+        {
+          "tipo": "esperar",
+          "duracao": 0.5
+        },
+        {
+          "tipo": "mover",
+          "para": [
+            4,
+            3,
+            0
+          ],
+          "duracao": 2,
+          "suavizacao": "entrada"
+        }
+      ]
+    },
+    {
+      "id": "saida",
+      "forma": "esfera",
+      "cor": "#2ecc71",
+      "posicao": [
+        -4,
+        1.5,
+        0
+      ],
+      "rotacao": [
+        0,
+        0,
+        0
+      ],
+      "escala": [
+        1,
+        1,
+        1
+      ],
+      "sequencia": [
+        {
+          "tipo": "esperar",
+          "duracao": 0.5
+        },
+        {
+          "tipo": "mover",
+          "para": [
+            4,
+            1.5,
+            0
+          ],
+          "duracao": 2,
+          "suavizacao": "saida"
+        }
+      ]
+    },
+    {
+      "id": "entrada-saida",
+      "forma": "esfera",
+      "cor": "#e67e22",
+      "posicao": [
+        -4,
+        0,
+        0
+      ],
+      "rotacao": [
+        0,
+        0,
+        0
+      ],
+      "escala": [
+        1,
+        1,
+        1
+      ],
+      "sequencia": [
+        {
+          "tipo": "esperar",
+          "duracao": 0.5
+        },
+        {
+          "tipo": "mover",
+          "para": [
+            4,
+            0,
+            0
+          ],
+          "duracao": 2,
+          "suavizacao": "entrada_saida"
+        }
+      ]
+    }
+  ]
+}

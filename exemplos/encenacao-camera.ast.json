@@ -1,0 +1,210 @@
+{
+  "versao": 1,
+  "objetos": [
+    {
+      "id": "bola",
+      "forma": "esfera",
+      "cor": "#e74c3c",
+      "posicao": [
+        -5,
+        0,
+        0
+      ],
+      "rotacao": [
+        0,
+        0,
+        0
+      ],
+      "escala": [
+        1,
+        1,
+        1
+      ],
+      "sequencia": [
+        {
+          "tipo": "esperar",
+          "duracao": 1
+        },
+        {
+          "tipo": "arco",
+          "para": [
+            0,
+            0,
+            0
+          ],
+          "altura": 3,
+          "duracao": 1.2,
+          "suavizacao": "linear"
+        },
+        {
+          "tipo": "arco",
+          "para": [
+            4,
+            0,
+            0
+          ],
+          "altura": 2,
+          "duracao": 1,
+          "suavizacao": "linear"
+        }
+      ]
+    },
+    {
+      "id": "caixa",
+      "forma": "cubo",
+      "cor": "#3498db",
+      "posicao": [
+        5,
+        0,
+        0
+      ],
+      "rotacao": [
+        0,
+        0,
+        0
+      ],
+      "escala": [
+        1,
+        1,
+        1
+      ],
+      "sequencia": [
+        {
+          "tipo": "esperar",
+          "duracao": 3.2
+        },
+        {
+          "tipo": "comprimir_esticar",
+          "fator": 0.6,
+          "eixo": "x",
+          "duracao": 0.3
+        },
+        {
+          "tipo": "girar",
+          "para": [
+            0,
+            0,
+            -20
+          ],
+          "duracao": 0.3,
+          "suavizacao": "saida"
+        },
+        {
+          "tipo": "girar",
+          "para": [
+            0,
+            0,
+            0
+          ],
+          "duracao": 0.4,
+          "suavizacao": "entrada_saida"
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "posicao": [
+      0,
+      6,
+      16
+    ],
+    "olhar": [
+      0,
+      1,
+      0
+    ],
+    "sequencia": [
+      {
+        "tipo": "em_paralelo",
+        "ramos": [
+          [
+            {
+              "tipo": "mover",
+              "para": [
+                -2,
+                3,
+                9
+              ],
+              "duracao": 1,
+              "suavizacao": "entrada_saida"
+            }
+          ],
+          [
+            {
+              "tipo": "olhar_para",
+              "para": [
+                -5,
+                0,
+                0
+              ],
+              "duracao": 1,
+              "suavizacao": "entrada_saida"
+            }
+          ]
+        ]
+      },
+      {
+        "tipo": "em_paralelo",
+        "ramos": [
+          [
+            {
+              "tipo": "mover",
+              "para": [
+                2,
+                2.5,
+                8
+              ],
+              "duracao": 2.2,
+              "suavizacao": "entrada_saida"
+            }
+          ],
+          [
+            {
+              "tipo": "olhar_para",
+              "para": [
+                4.5,
+                0.5,
+                0
+              ],
+              "duracao": 2.2,
+              "suavizacao": "entrada_saida"
+            }
+          ]
+        ]
+      },
+      {
+        "tipo": "esperar",
+        "duracao": 0.4
+      },
+      {
+        "tipo": "em_paralelo",
+        "ramos": [
+          [
+            {
+              "tipo": "mover",
+              "para": [
+                0,
+                4,
+                13
+              ],
+              "duracao": 1.2,
+              "suavizacao": "entrada_saida"
+            }
+          ],
+          [
+            {
+              "tipo": "olhar_para",
+              "para": [
+                0,
+                1,
+                0
+              ],
+              "duracao": 1.2,
+              "suavizacao": "entrada_saida"
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}
