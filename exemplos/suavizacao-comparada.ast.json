@@ -1,24 +1,13 @@
 {
-  "versao": 1,
+  "versao": 2,
   "objetos": [
     {
       "id": "linear",
-      "forma": "esfera",
-      "cor": "#ecf0f1",
+      "forma": "circulo",
+      "cor": "#7f8c8d",
       "posicao": [
-        -4,
-        4.5,
-        0
-      ],
-      "rotacao": [
-        0,
-        0,
-        0
-      ],
-      "escala": [
-        1,
-        1,
-        1
+        -180,
+        120
       ],
       "sequencia": [
         {
@@ -28,9 +17,8 @@
         {
           "tipo": "mover",
           "para": [
-            4,
-            4.5,
-            0
+            180,
+            120
           ],
           "duracao": 2,
           "suavizacao": "linear"
@@ -39,22 +27,11 @@
     },
     {
       "id": "entrada",
-      "forma": "esfera",
+      "forma": "circulo",
       "cor": "#3498db",
       "posicao": [
-        -4,
-        3,
-        0
-      ],
-      "rotacao": [
-        0,
-        0,
-        0
-      ],
-      "escala": [
-        1,
-        1,
-        1
+        -180,
+        40
       ],
       "sequencia": [
         {
@@ -64,9 +41,8 @@
         {
           "tipo": "mover",
           "para": [
-            4,
-            3,
-            0
+            180,
+            40
           ],
           "duracao": 2,
           "suavizacao": "entrada"
@@ -75,22 +51,11 @@
     },
     {
       "id": "saida",
-      "forma": "esfera",
+      "forma": "circulo",
       "cor": "#2ecc71",
       "posicao": [
-        -4,
-        1.5,
-        0
-      ],
-      "rotacao": [
-        0,
-        0,
-        0
-      ],
-      "escala": [
-        1,
-        1,
-        1
+        -180,
+        -40
       ],
       "sequencia": [
         {
@@ -100,9 +65,8 @@
         {
           "tipo": "mover",
           "para": [
-            4,
-            1.5,
-            0
+            180,
+            -40
           ],
           "duracao": 2,
           "suavizacao": "saida"
@@ -111,22 +75,11 @@
     },
     {
       "id": "entrada-saida",
-      "forma": "esfera",
+      "forma": "circulo",
       "cor": "#e67e22",
       "posicao": [
-        -4,
-        0,
-        0
-      ],
-      "rotacao": [
-        0,
-        0,
-        0
-      ],
-      "escala": [
-        1,
-        1,
-        1
+        -180,
+        -120
       ],
       "sequencia": [
         {
@@ -136,9 +89,8 @@
         {
           "tipo": "mover",
           "para": [
-            4,
-            0,
-            0
+            180,
+            -120
           ],
           "duracao": 2,
           "suavizacao": "entrada_saida"

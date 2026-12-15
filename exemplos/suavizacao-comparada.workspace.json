@@ -8,11 +8,10 @@
         "y": 20,
         "fields": {
           "ID": "linear",
-          "FORMA": "esfera",
-          "COR": "#ecf0f1",
-          "POSICAO_X": -4,
-          "POSICAO_Y": 4.5,
-          "POSICAO_Z": 0
+          "FORMA": "circulo",
+          "COR": "#7f8c8d",
+          "POSICAO_X": -180,
+          "POSICAO_Y": 120
         },
         "inputs": {
           "SEQUENCIA": {
@@ -25,9 +24,8 @@
                 "block": {
                   "type": "anim_mover",
                   "fields": {
-                    "PARA_X": 4,
-                    "PARA_Y": 4.5,
-                    "PARA_Z": 0,
+                    "PARA_X": 180,
+                    "PARA_Y": 120,
                     "DURACAO": 2,
                     "SUAVIZACAO": "linear"
                   }
@@ -40,14 +38,13 @@
       {
         "type": "anim_objeto",
         "x": 20,
-        "y": 275,
+        "y": 340,
         "fields": {
           "ID": "entrada",
-          "FORMA": "esfera",
+          "FORMA": "circulo",
           "COR": "#3498db",
-          "POSICAO_X": -4,
-          "POSICAO_Y": 3,
-          "POSICAO_Z": 0
+          "POSICAO_X": -180,
+          "POSICAO_Y": 40
         },
         "inputs": {
           "SEQUENCIA": {
@@ -60,9 +57,8 @@
                 "block": {
                   "type": "anim_mover",
                   "fields": {
-                    "PARA_X": 4,
-                    "PARA_Y": 3,
-                    "PARA_Z": 0,
+                    "PARA_X": 180,
+                    "PARA_Y": 40,
                     "DURACAO": 2,
                     "SUAVIZACAO": "entrada"
                   }
@@ -75,14 +71,13 @@
       {
         "type": "anim_objeto",
         "x": 20,
-        "y": 530,
+        "y": 660,
         "fields": {
           "ID": "saida",
-          "FORMA": "esfera",
+          "FORMA": "circulo",
           "COR": "#2ecc71",
-          "POSICAO_X": -4,
-          "POSICAO_Y": 1.5,
-          "POSICAO_Z": 0
+          "POSICAO_X": -180,
+          "POSICAO_Y": -40
         },
         "inputs": {
           "SEQUENCIA": {
@@ -95,9 +90,8 @@
                 "block": {
                   "type": "anim_mover",
                   "fields": {
-                    "PARA_X": 4,
-                    "PARA_Y": 1.5,
-                    "PARA_Z": 0,
+                    "PARA_X": 180,
+                    "PARA_Y": -40,
                     "DURACAO": 2,
                     "SUAVIZACAO": "saida"
                   }
@@ -110,14 +104,13 @@
       {
         "type": "anim_objeto",
         "x": 20,
-        "y": 785,
+        "y": 980,
         "fields": {
           "ID": "entrada-saida",
-          "FORMA": "esfera",
+          "FORMA": "circulo",
           "COR": "#e67e22",
-          "POSICAO_X": -4,
-          "POSICAO_Y": 0,
-          "POSICAO_Z": 0
+          "POSICAO_X": -180,
+          "POSICAO_Y": -120
         },
         "inputs": {
           "SEQUENCIA": {
@@ -130,9 +123,8 @@
                 "block": {
                   "type": "anim_mover",
                   "fields": {
-                    "PARA_X": 4,
-                    "PARA_Y": 0,
-                    "PARA_Z": 0,
+                    "PARA_X": 180,
+                    "PARA_Y": -120,
                     "DURACAO": 2,
                     "SUAVIZACAO": "entrada_saida"
                   }

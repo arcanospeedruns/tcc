@@ -11,7 +11,7 @@ export const toolbox = {
   kind: 'categoryToolbox',
   contents: [
     categoria('Objetos', CORES.objetos, ['anim_objeto']),
-    categoria('Câmera', CORES.camera, ['anim_camera', 'anim_olhar_para']),
+    categoria('Câmera', CORES.camera, ['anim_camera', 'anim_zoom']),
     categoria('Movimento', CORES.movimento, ['anim_mover', 'anim_girar', 'anim_escalar', 'anim_esperar']),
     categoria('Princípios da animação', CORES.principios, [
       'anim_arco',

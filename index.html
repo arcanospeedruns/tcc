@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
-    <title>TCC Animação</title>
+    <title>Animablocos</title>
     <link rel="stylesheet" href="/src/estilo.css" />
   </head>
   <body>
     <header>
-      <h1>TCC Animação</h1>
+      <h1>Animablocos</h1>
       <select id="exemplos"><option value="">Carregar exemplo…</option></select>
       <button id="btn-ast">Ver AST</button>
     </header>
@@ -22,7 +22,7 @@
           </button>
           <button id="btn-parar" title="Parar"><svg viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z" fill="#ec5959" stroke="#b84848" /></svg></button>
         </div>
-        <div id="cena"></div>
+        <canvas id="palco"></canvas>
       </section>
     </main>
     <pre id="saida-ast" hidden></pre>

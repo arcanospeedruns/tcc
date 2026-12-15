@@ -1,24 +1,13 @@
 {
-  "versao": 1,
+  "versao": 2,
   "objetos": [
     {
       "id": "normal",
-      "forma": "cubo",
+      "forma": "quadrado",
       "cor": "#3498db",
       "posicao": [
-        -5,
-        0,
-        0
-      ],
-      "rotacao": [
-        0,
-        0,
-        0
-      ],
-      "escala": [
-        1,
-        1,
-        1
+        -200,
+        -140
       ],
       "sequencia": [
         {
@@ -35,11 +24,10 @@
             {
               "tipo": "arco",
               "para": [
-                -1,
-                0,
-                0
+                -40,
+                -140
               ],
-              "altura": 2,
+              "altura": 80,
               "duracao": 0.8,
               "suavizacao": "linear"
             }
@@ -55,22 +43,11 @@
     },
     {
       "id": "exagerado",
-      "forma": "cubo",
+      "forma": "quadrado",
       "cor": "#e74c3c",
       "posicao": [
-        1,
-        0,
-        0
-      ],
-      "rotacao": [
-        0,
-        0,
-        0
-      ],
-      "escala": [
-        1,
-        1,
-        1
+        40,
+        -140
       ],
       "sequencia": [
         {
@@ -91,11 +68,10 @@
                 {
                   "tipo": "arco",
                   "para": [
-                    5,
-                    0,
-                    0
+                    200,
+                    -140
                   ],
-                  "altura": 2,
+                  "altura": 80,
                   "duracao": 0.8,
                   "suavizacao": "linear"
                 }

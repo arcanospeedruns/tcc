@@ -1,9 +1,8 @@
 import * as Blockly from 'blockly/core';
 import 'blockly/blocks';
 import * as Ptbr from 'blockly/msg/pt-br';
-import { criarCena } from './cena.js';
+import { criarPalco } from './palco.js';
 import { registrarBlocos, toolbox, criarTema, workspaceParaAst, validarAst } from './blocos/index.js';
-import { interpretar } from './interpretador/index.js';
 // Todos os exemplos de exemplos/*.workspace.json, pelo nome do arquivo.
 const exemplos = import.meta.glob('../exemplos/*.workspace.json', { eager: true, import: 'default' });
 
@@ -19,7 +18,7 @@ const workspace = Blockly.inject('editor', {
   zoom: { controls: true, startScale: 0.75 },
   media: 'blockly-media/',
 });
-const cena = criarCena(document.getElementById('cena'));
+const palco = criarPalco(document.getElementById('palco'));
 
 function astAtual() {
   return workspaceParaAst(Blockly.serialization.workspaces.save(workspace));
@@ -49,12 +48,10 @@ seletor.addEventListener('change', () => {
 });
 
 // Como no Scratch: a bandeira verde (re)começa a animação e o botão vermelho para.
-document.getElementById('btn-parar').addEventListener('click', () => {
-  if (cena.animacaoAtual) cena.animacaoAtual.acao.paused = true;
-});
+document.getElementById('btn-parar').addEventListener('click', () => palco.parar());
 document.getElementById('btn-bandeira').addEventListener('click', () => {
   try {
-    interpretar(astAtual(), cena);
+    palco.tocar(astAtual());
     saida.hidden = true;
   } catch (e) {
     mostrar(e.message); // erros do interpretador, em português, com o caminho no AST

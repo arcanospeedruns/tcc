@@ -1,65 +1,50 @@
 {
-  "versao": 1,
+  "versao": 2,
   "objetos": [
     {
       "id": "pose-a-pose",
-      "forma": "esfera",
+      "forma": "circulo",
       "cor": "#e74c3c",
       "posicao": [
-        -5,
-        0,
-        0
-      ],
-      "rotacao": [
-        0,
-        0,
-        0
-      ],
-      "escala": [
-        1,
-        1,
-        1
+        -200,
+        40
       ],
       "sequencia": [
         {
           "tipo": "arco",
           "para": [
-            -1,
-            0,
-            0
+            -40,
+            40
           ],
-          "altura": 3,
+          "altura": 120,
           "duracao": 0.8,
           "suavizacao": "linear"
         },
         {
           "tipo": "arco",
           "para": [
-            1.5,
-            0,
-            0
+            60,
+            40
           ],
-          "altura": 1.5,
+          "altura": 60,
           "duracao": 0.55,
           "suavizacao": "linear"
         },
         {
           "tipo": "arco",
           "para": [
-            3.5,
-            0,
-            0
+            140,
+            40
           ],
-          "altura": 0.6,
+          "altura": 24,
           "duracao": 0.35,
           "suavizacao": "linear"
         },
         {
           "tipo": "mover",
           "para": [
-            4.5,
-            0,
-            0
+            180,
+            40
           ],
           "duracao": 0.4,
           "suavizacao": "saida"
@@ -68,32 +53,20 @@
     },
     {
       "id": "acao-direta",
-      "forma": "esfera",
+      "forma": "circulo",
       "cor": "#3498db",
       "posicao": [
-        -5,
-        0,
-        -3
-      ],
-      "rotacao": [
-        0,
-        0,
-        0
-      ],
-      "escala": [
-        1,
-        1,
-        1
+        -200,
+        -140
       ],
       "sequencia": [
         {
           "tipo": "lancar",
           "velocidade": [
-            3,
-            7,
-            0
+            130,
+            550
           ],
-          "gravidade": 9.8,
+          "gravidade": 980,
           "quique": 0.55,
           "duracao": 3
         }

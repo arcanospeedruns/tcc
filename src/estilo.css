@@ -13,5 +13,5 @@ main { flex: 1; display: flex; gap: 0.5rem; padding: 0.5rem; min-height: 0; }
 #controles { display: flex; gap: 0.25rem; }
 #controles button { width: 36px; height: 32px; padding: 4px; border: 0; border-radius: 4px; background: transparent; cursor: pointer; }
 #controles button:hover { background: #D9E3F2; }
-#cena { width: 480px; aspect-ratio: 4 / 3; border: 1px solid #D9E3F2; border-radius: 8px; overflow: hidden; background: #fff; }
+#palco { width: 480px; height: 360px; border: 1px solid #D9E3F2; border-radius: 8px; background: #fff; }
 #saida-ast { max-height: 30vh; overflow: auto; margin: 0; padding: 0.5rem 1rem; background: #fff; border-top: 1px solid #D9E3F2; }
