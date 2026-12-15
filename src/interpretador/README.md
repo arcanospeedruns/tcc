@@ -48,7 +48,7 @@ const { posicao, rotacao, escala } = avaliarObjeto(timeline, 'bola', 1.5); // es
 
 - Curvas de suavização cúbicas e exagero que não muda destinos (decididos; motivos em `docs/ast.md`).
 - `lancar` simula a 60 passos por segundo; o chão é y = −140.
-- `repetir` é limitado a 1000 vezes.
+- `repetir` é limitado a 1000 vezes. Um programa que passe de 1 hora de animação ou de 100 000 instruções executadas, ou que gere um valor infinito (ex.: exagero dentro de exagero), para com uma mensagem em vez de travar o navegador.
 
 ## Testes
 
