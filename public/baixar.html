@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- Página de download do executável. Os links apontam para a última release do GitHub. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="logo-pixel.svg" />
+    <title>Baixar o Animablocos</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1B1A21; color: #ECEAF4; font-family: "Segoe UI", system-ui, Roboto, Arial, sans-serif; }
+      main { max-width: 640px; padding: 24px; text-align: center; }
+      h1 { display: flex; gap: 12px; align-items: center; justify-content: center; margin: 0 0 8px; }
+      p { color: #A19DB5; line-height: 1.5; }
+      .botoes { display: grid; gap: 12px; margin: 28px 0; }
+      .botoes a { display: block; padding: 14px; border-radius: 10px; color: #1B1A21; font-weight: 600; text-decoration: none; background: linear-gradient(110deg, #39C5BB, #FF8C7A); }
+      .botoes a:hover { filter: brightness(1.1); }
+      small { display: block; margin-top: 4px; font-weight: 400; }
+      a { color: #39C5BB; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1><img src="logo-pixel.svg" alt="" width="40" height="40" /> Baixar o Animablocos</h1>
+      <p>O mesmo editor do site, num programa que abre sem internet.</p>
+      <div class="botoes">
+        <a href="https://github.com/arcanospeedruns/tcc/releases/latest/download/Animablocos.exe">Windows<small>Animablocos.exe · não precisa instalar, é só abrir</small></a>
+        <a href="https://github.com/arcanospeedruns/tcc/releases/latest/download/Animablocos.dmg">Mac<small>Animablocos.dmg · Macs com chip Apple</small></a>
+        <a href="https://github.com/arcanospeedruns/tcc/releases/latest/download/Animablocos.AppImage">Linux<small>Animablocos.AppImage</small></a>
+      </div>
+      <p>O app não é assinado. No Windows, se aparecer "O Windows protegeu o computador", clique em
+        "Mais informações" e depois em "Executar assim mesmo". No Mac, se disser que o app está danificado,
+        rode <code>xattr -cr /Applications/Animablocos.app</code> no Terminal.</p>
+      <p><a href="./">Voltar para o editor</a> · <a href="https://github.com/arcanospeedruns/tcc/releases">Todas as versões</a></p>
+    </main>
+  </body>
+</html>
