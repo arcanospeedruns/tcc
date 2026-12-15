@@ -2,6 +2,26 @@
   "versao": 2,
   "objetos": [
     {
+      "id": "chao",
+      "forma": "quadrado",
+      "cor": "#7f8c8d",
+      "posicao": [
+        -10,
+        18
+      ],
+      "sequencia": [
+        {
+          "tipo": "escalar",
+          "para": [
+            10,
+            0.1
+          ],
+          "duracao": 0.01,
+          "suavizacao": "linear"
+        }
+      ]
+    },
+    {
       "id": "pose-a-pose",
       "forma": "circulo",
       "cor": "#e74c3c",
