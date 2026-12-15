@@ -33,7 +33,7 @@ export function criarPalco(canvas) {
     c.translate(LARGURA / 2, ALTURA / 2);
     c.scale(cam.escala[0], cam.escala[1]);
     c.translate(-cam.posicao[0], cam.posicao[1]); // y do palco cresce para cima; o do canvas, para baixo
-    c.fillStyle = '#e9eef5'; // chão
+    c.fillStyle = '#E6E2F7'; // chão
     c.fillRect(-2000, -(CHAO - TAMANHO / 2), 4000, 2000);
     for (const [id, obj] of Object.entries(timeline?.objetos ?? {})) {
       if (id === 'camera') continue;
