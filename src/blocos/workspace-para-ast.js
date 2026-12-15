@@ -1,13 +1,13 @@
 // Converte o JSON do workspace do Blockly
 // (Blockly.serialization.workspaces.save) no AST de docs/ast.md.
-// É uma função pura: não depende do Blockly nem do Three.js, então roda no
+// É uma função pura: não depende do Blockly nem do desenho, então roda no
 // navegador, no Node e nos testes.
 
-export const VERSAO_AST = 1;
+export const VERSAO_AST = 2;
 
 export class ErroConversao extends Error {}
 
-const vec = (f, prefixo) => [f[`${prefixo}_X`], f[`${prefixo}_Y`], f[`${prefixo}_Z`]];
+const vec = (f, prefixo) => [f[`${prefixo}_X`], f[`${prefixo}_Y`]];
 
 /** Lê uma pilha de blocos ligados por "next" e converte cada um. */
 function sequencia(bloco) {
@@ -18,8 +18,10 @@ function sequencia(bloco) {
 
 const entrada = (b, nome) => sequencia(b.inputs?.[nome]?.block);
 
-// mover, girar e escalar têm os mesmos campos
-const transformacao = (tipo) => (f) => ({ tipo, para: vec(f, 'PARA'), duracao: f.DURACAO, suavizacao: f.SUAVIZACAO });
+// mover, escalar, girar e zoom têm os mesmos campos; em girar e zoom "para" é um número só
+const transformacao = (tipo, numero = false) => (f) => ({
+  tipo, para: numero ? f.PARA : vec(f, 'PARA'), duracao: f.DURACAO, suavizacao: f.SUAVIZACAO,
+});
 
 // Um conversor por tipo de bloco. Os testes conferem que todo bloco
 // definido em definicoes.js tem conversor aqui, e vice-versa.
@@ -32,7 +34,7 @@ export const conversores = {
     duracao: f.DURACAO,
     suavizacao: f.SUAVIZACAO,
   }),
-  anim_girar: transformacao('girar'),
+  anim_girar: transformacao('girar', true),
   anim_escalar: transformacao('escalar'),
   anim_esperar: (f) => ({ tipo: 'esperar', duracao: f.DURACAO }),
   anim_lancar: (f) => ({
@@ -42,7 +44,7 @@ export const conversores = {
     quique: f.QUIQUE,
     duracao: f.DURACAO,
   }),
-  anim_olhar_para: (f) => ({ tipo: 'olhar_para', para: vec(f, 'PARA'), duracao: f.DURACAO, suavizacao: f.SUAVIZACAO }),
+  anim_zoom: transformacao('zoom', true),
   anim_comprimir_esticar: (f) => ({ tipo: 'comprimir_esticar', fator: f.FATOR, eixo: f.EIXO, duracao: f.DURACAO }),
   anim_antecipacao: (f, b) => ({
     tipo: 'antecipacao',
@@ -76,8 +78,6 @@ function converterObjeto(b) {
     forma: f.FORMA,
     cor: f.COR,
     posicao: vec(f, 'POSICAO'),
-    rotacao: [0, 0, 0],
-    escala: [1, 1, 1],
     sequencia: entrada(b, 'SEQUENCIA'),
   };
 }
@@ -100,6 +100,6 @@ export function workspaceParaAst(workspaceJson) {
   if (cameras.length > 1) throw new ErroConversao('Só pode haver um bloco câmera');
   if (!cameras.length) return { versao: VERSAO_AST, objetos };
   const f = cameras[0].fields ?? {};
-  const camera = { posicao: vec(f, 'POSICAO'), olhar: vec(f, 'OLHAR'), sequencia: entrada(cameras[0], 'SEQUENCIA') };
+  const camera = { posicao: vec(f, 'POSICAO'), zoom: f.ZOOM, sequencia: entrada(cameras[0], 'SEQUENCIA') };
   return { versao: VERSAO_AST, objetos, camera };
 }

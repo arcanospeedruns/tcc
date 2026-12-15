@@ -1,10 +1,11 @@
-# tcc-animacao
+# Animablocos
 
 Linguagem de programação visual para animação, baseada no Blockly. O usuário
 monta a animação arrastando blocos que representam os princípios da animação
 (comprimir e esticar, antecipação, aceleração e desaceleração, arcos, timing,
 continuidade do movimento etc.). Um interpretador próprio transforma os blocos
-em animação 3D com Three.js.
+em animação 2D num palco igual ao do Scratch, desenhado com Canvas 2D (já vem
+no navegador, sem biblioteca).
 
 TCC de Ciência da Computação, PUC-SP.
 
@@ -19,13 +20,14 @@ Scratch) e as cores das categorias do Scratch 3.
 ## Arquitetura
 
 ```
-Blockly (editor de blocos) -> AST (JSON) -> interpretador -> Three.js
+Blockly (editor de blocos) -> AST (JSON) -> interpretador -> palco 2D (Canvas)
 ```
 
 | Pasta | Conteúdo |
 |---|---|
 | `src/blocos` | Definições dos blocos, toolbox, conversão workspace -> AST |
-| `src/interpretador` | AST -> animação no Three.js |
+| `src/interpretador` | AST -> timeline -> estado de cada objeto no tempo t |
+| `src/palco.js` | Desenha o palco 480×360 a cada quadro |
 | `docs` | Documentação, incluindo o formato do AST |
 
 ## Como rodar

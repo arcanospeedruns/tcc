@@ -1,9 +1,9 @@
 {
-  "name": "tcc-animacao",
+  "name": "animablocos",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Linguagem visual de blocos para animação, baseada no Blockly, com saída em Three.js.",
+  "description": "Animablocos: linguagem visual de blocos (baseada no Blockly) para animação 2D com os princípios da animação.",
   "scripts": {
     "postinstall": "node -e \"require('fs').cpSync('node_modules/blockly/media', 'public/blockly-media', { recursive: true })\"",
     "dev": "vite",
@@ -12,8 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "blockly": "^13.5.1",
-    "three": "^0.187.0"
+    "blockly": "^13.5.1"
   },
   "devDependencies": {
     "ajv": "^8.20.0",

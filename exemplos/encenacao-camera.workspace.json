@@ -8,11 +8,10 @@
         "y": 20,
         "fields": {
           "ID": "bola",
-          "FORMA": "esfera",
+          "FORMA": "circulo",
           "COR": "#e74c3c",
-          "POSICAO_X": -5,
-          "POSICAO_Y": 0,
-          "POSICAO_Z": 0
+          "POSICAO_X": -200,
+          "POSICAO_Y": -140
         },
         "inputs": {
           "SEQUENCIA": {
@@ -26,9 +25,8 @@
                   "type": "anim_arco",
                   "fields": {
                     "PARA_X": 0,
-                    "PARA_Y": 0,
-                    "PARA_Z": 0,
-                    "ALTURA": 3,
+                    "PARA_Y": -140,
+                    "ALTURA": 120,
                     "DURACAO": 1.2,
                     "SUAVIZACAO": "linear"
                   },
@@ -36,10 +34,9 @@
                     "block": {
                       "type": "anim_arco",
                       "fields": {
-                        "PARA_X": 4,
-                        "PARA_Y": 0,
-                        "PARA_Z": 0,
-                        "ALTURA": 2,
+                        "PARA_X": 160,
+                        "PARA_Y": -140,
+                        "ALTURA": 80,
                         "DURACAO": 1,
                         "SUAVIZACAO": "linear"
                       }
@@ -54,14 +51,13 @@
       {
         "type": "anim_objeto",
         "x": 20,
-        "y": 320,
+        "y": 390,
         "fields": {
           "ID": "caixa",
-          "FORMA": "cubo",
+          "FORMA": "quadrado",
           "COR": "#3498db",
-          "POSICAO_X": 5,
-          "POSICAO_Y": 0,
-          "POSICAO_Z": 0
+          "POSICAO_X": 200,
+          "POSICAO_Y": -140
         },
         "inputs": {
           "SEQUENCIA": {
@@ -82,9 +78,7 @@
                     "block": {
                       "type": "anim_girar",
                       "fields": {
-                        "PARA_X": 0,
-                        "PARA_Y": 0,
-                        "PARA_Z": -20,
+                        "PARA": 20,
                         "DURACAO": 0.3,
                         "SUAVIZACAO": "saida"
                       },
@@ -92,9 +86,7 @@
                         "block": {
                           "type": "anim_girar",
                           "fields": {
-                            "PARA_X": 0,
-                            "PARA_Y": 0,
-                            "PARA_Z": 0,
+                            "PARA": 0,
                             "DURACAO": 0.4,
                             "SUAVIZACAO": "entrada_saida"
                           }
@@ -111,14 +103,11 @@
       {
         "type": "anim_camera",
         "x": 20,
-        "y": 665,
+        "y": 810,
         "fields": {
           "POSICAO_X": 0,
-          "POSICAO_Y": 6,
-          "POSICAO_Z": 16,
-          "OLHAR_X": 0,
-          "OLHAR_Y": 1,
-          "OLHAR_Z": 0
+          "POSICAO_Y": 0,
+          "ZOOM": 1
         },
         "inputs": {
           "SEQUENCIA": {
@@ -129,9 +118,8 @@
                   "block": {
                     "type": "anim_mover",
                     "fields": {
-                      "PARA_X": -2,
-                      "PARA_Y": 3,
-                      "PARA_Z": 9,
+                      "PARA_X": -160,
+                      "PARA_Y": -80,
                       "DURACAO": 1,
                       "SUAVIZACAO": "entrada_saida"
                     }
@@ -139,11 +127,9 @@
                 },
                 "RAMO_2": {
                   "block": {
-                    "type": "anim_olhar_para",
+                    "type": "anim_zoom",
                     "fields": {
-                      "PARA_X": -5,
-                      "PARA_Y": 0,
-                      "PARA_Z": 0,
+                      "PARA": 2,
                       "DURACAO": 1,
                       "SUAVIZACAO": "entrada_saida"
                     }
@@ -152,32 +138,12 @@
               },
               "next": {
                 "block": {
-                  "type": "anim_em_paralelo",
-                  "inputs": {
-                    "RAMO_1": {
-                      "block": {
-                        "type": "anim_mover",
-                        "fields": {
-                          "PARA_X": 2,
-                          "PARA_Y": 2.5,
-                          "PARA_Z": 8,
-                          "DURACAO": 2.2,
-                          "SUAVIZACAO": "entrada_saida"
-                        }
-                      }
-                    },
-                    "RAMO_2": {
-                      "block": {
-                        "type": "anim_olhar_para",
-                        "fields": {
-                          "PARA_X": 4.5,
-                          "PARA_Y": 0.5,
-                          "PARA_Z": 0,
-                          "DURACAO": 2.2,
-                          "SUAVIZACAO": "entrada_saida"
-                        }
-                      }
-                    }
+                  "type": "anim_mover",
+                  "fields": {
+                    "PARA_X": 160,
+                    "PARA_Y": -100,
+                    "DURACAO": 2.2,
+                    "SUAVIZACAO": "entrada_saida"
                   },
                   "next": {
                     "block": {
@@ -194,8 +160,7 @@
                                 "type": "anim_mover",
                                 "fields": {
                                   "PARA_X": 0,
-                                  "PARA_Y": 4,
-                                  "PARA_Z": 13,
+                                  "PARA_Y": 0,
                                   "DURACAO": 1.2,
                                   "SUAVIZACAO": "entrada_saida"
                                 }
@@ -203,11 +168,9 @@
                             },
                             "RAMO_2": {
                               "block": {
-                                "type": "anim_olhar_para",
+                                "type": "anim_zoom",
                                 "fields": {
-                                  "PARA_X": 0,
-                                  "PARA_Y": 1,
-                                  "PARA_Z": 0,
+                                  "PARA": 1,
                                   "DURACAO": 1.2,
                                   "SUAVIZACAO": "entrada_saida"
                                 }

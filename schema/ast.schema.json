@@ -1,60 +1,53 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://tcc-animacao/schema/ast.schema.json",
-  "title": "AST da linguagem de animação (versão 1)",
+  "$id": "https://animablocos/schema/ast.schema.json",
+  "title": "AST do Animablocos (versão 2, 2D)",
   "description": "Formato produzido a partir dos blocos e consumido pelo interpretador. Ver docs/ast.md.",
   "type": "object",
   "required": ["versao", "objetos"],
   "additionalProperties": false,
   "properties": {
-    "versao": { "const": 1 },
+    "versao": { "const": 2 },
     "objetos": { "type": "array", "items": { "$ref": "#/definitions/objeto" } },
     "camera": { "$ref": "#/definitions/camera" }
   },
   "definitions": {
     "vetor": {
       "type": "array",
-      "items": { "type": "number", "minimum": -50, "maximum": 50 },
-      "minItems": 3,
-      "maxItems": 3
-    },
-    "graus": {
-      "type": "array",
-      "items": { "type": "number", "minimum": -3600, "maximum": 3600 },
-      "minItems": 3,
-      "maxItems": 3
+      "items": { "type": "number", "minimum": -1000, "maximum": 1000 },
+      "minItems": 2,
+      "maxItems": 2
     },
     "escala": {
       "type": "array",
       "items": { "type": "number", "minimum": 0.01, "maximum": 20 },
-      "minItems": 3,
-      "maxItems": 3
+      "minItems": 2,
+      "maxItems": 2
     },
+    "zoom": { "type": "number", "minimum": 0.1, "maximum": 10 },
     "duracao": { "type": "number", "minimum": 0.01, "maximum": 60 },
     "suavizacao": { "enum": ["linear", "entrada", "saida", "entrada_saida"] },
     "sequencia": { "type": "array", "items": { "$ref": "#/definitions/instrucao" } },
     "objeto": {
       "type": "object",
-      "required": ["id", "forma", "cor", "posicao", "rotacao", "escala", "sequencia"],
+      "required": ["id", "forma", "cor", "posicao", "sequencia"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "minLength": 1, "maxLength": 40 },
-        "forma": { "enum": ["esfera", "cubo", "cilindro", "cone"] },
+        "id": { "type": "string", "minLength": 1, "maxLength": 40, "not": { "const": "camera" } },
+        "forma": { "enum": ["circulo", "quadrado", "triangulo"] },
         "cor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
         "posicao": { "$ref": "#/definitions/vetor" },
-        "rotacao": { "$ref": "#/definitions/graus" },
-        "escala": { "$ref": "#/definitions/escala" },
         "sequencia": { "$ref": "#/definitions/sequencia" }
       }
     },
     "camera": {
-      "description": "Encenação. Instruções permitidas: mover, arco, esperar, olhar_para, timing, repetir, em_paralelo (checado pelo interpretador).",
+      "description": "Encenação. Instruções permitidas: mover, arco, esperar, zoom, timing, repetir, em_paralelo (checado pelo interpretador).",
       "type": "object",
-      "required": ["posicao", "olhar", "sequencia"],
+      "required": ["posicao", "zoom", "sequencia"],
       "additionalProperties": false,
       "properties": {
         "posicao": { "$ref": "#/definitions/vetor" },
-        "olhar": { "$ref": "#/definitions/vetor" },
+        "zoom": { "$ref": "#/definitions/zoom" },
         "sequencia": { "$ref": "#/definitions/sequencia" }
       }
     },
@@ -64,7 +57,7 @@
       "properties": {
         "tipo": {
           "enum": [
-            "mover", "arco", "girar", "escalar", "esperar", "lancar", "olhar_para",
+            "mover", "arco", "girar", "escalar", "esperar", "lancar", "zoom",
             "comprimir_esticar", "antecipacao", "continuidade", "exagero", "timing",
             "repetir", "em_paralelo"
           ]
@@ -77,7 +70,7 @@
         { "if": { "properties": { "tipo": { "const": "escalar" } } }, "then": { "$ref": "#/definitions/escalar" } },
         { "if": { "properties": { "tipo": { "const": "esperar" } } }, "then": { "$ref": "#/definitions/esperar" } },
         { "if": { "properties": { "tipo": { "const": "lancar" } } }, "then": { "$ref": "#/definitions/lancar" } },
-        { "if": { "properties": { "tipo": { "const": "olhar_para" } } }, "then": { "$ref": "#/definitions/olhar_para" } },
+        { "if": { "properties": { "tipo": { "const": "zoom" } } }, "then": { "$ref": "#/definitions/zoom_instrucao" } },
         { "if": { "properties": { "tipo": { "const": "comprimir_esticar" } } }, "then": { "$ref": "#/definitions/comprimir_esticar" } },
         { "if": { "properties": { "tipo": { "const": "antecipacao" } } }, "then": { "$ref": "#/definitions/antecipacao" } },
         { "if": { "properties": { "tipo": { "const": "continuidade" } } }, "then": { "$ref": "#/definitions/continuidade" } },
@@ -102,7 +95,7 @@
       "additionalProperties": false,
       "properties": {
         "tipo": {}, "para": { "$ref": "#/definitions/vetor" },
-        "altura": { "type": "number", "minimum": -50, "maximum": 50 },
+        "altura": { "type": "number", "minimum": -1000, "maximum": 1000 },
         "duracao": { "$ref": "#/definitions/duracao" }, "suavizacao": { "$ref": "#/definitions/suavizacao" }
       }
     },
@@ -111,7 +104,7 @@
       "required": ["tipo", "para", "duracao", "suavizacao"],
       "additionalProperties": false,
       "properties": {
-        "tipo": {}, "para": { "$ref": "#/definitions/graus" },
+        "tipo": {}, "para": { "type": "number", "minimum": -3600, "maximum": 3600 },
         "duracao": { "$ref": "#/definitions/duracao" }, "suavizacao": { "$ref": "#/definitions/suavizacao" }
       }
     },
@@ -136,17 +129,17 @@
       "additionalProperties": false,
       "properties": {
         "tipo": {}, "velocidade": { "$ref": "#/definitions/vetor" },
-        "gravidade": { "type": "number", "minimum": 0, "maximum": 50 },
+        "gravidade": { "type": "number", "minimum": 0, "maximum": 5000 },
         "quique": { "type": "number", "minimum": 0, "maximum": 1 },
         "duracao": { "$ref": "#/definitions/duracao" }
       }
     },
-    "olhar_para": {
+    "zoom_instrucao": {
       "type": "object",
       "required": ["tipo", "para", "duracao", "suavizacao"],
       "additionalProperties": false,
       "properties": {
-        "tipo": {}, "para": { "$ref": "#/definitions/vetor" },
+        "tipo": {}, "para": { "$ref": "#/definitions/zoom" },
         "duracao": { "$ref": "#/definitions/duracao" }, "suavizacao": { "$ref": "#/definitions/suavizacao" }
       }
     },
@@ -156,7 +149,7 @@
       "additionalProperties": false,
       "properties": {
         "tipo": {}, "fator": { "type": "number", "minimum": 0.1, "maximum": 3 },
-        "eixo": { "enum": ["x", "y", "z"] }, "duracao": { "$ref": "#/definitions/duracao" }
+        "eixo": { "enum": ["x", "y"] }, "duracao": { "$ref": "#/definitions/duracao" }
       }
     },
     "antecipacao": {
