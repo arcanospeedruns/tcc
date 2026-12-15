@@ -1,0 +1,43 @@
+# Gera o executável do Animablocos para Windows, Mac e Linux.
+# Roda quando uma release é publicada no GitHub e anexa os arquivos nela.
+# Em pull requests que mexem no executável, só gera para conferir.
+# Também dá para rodar à mão (aba Actions > executavel > Run workflow): aí os arquivos ficam nos "Artifacts" da execução.
+name: executavel
+on:
+  release:
+    types: [published]
+  pull_request:
+    paths: [electron/**, package.json, .github/workflows/executavel.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  executavel:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run executavel
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false # sem certificado de assinatura
+      - uses: actions/upload-artifact@v4
+        with:
+          name: animablocos-${{ matrix.os }}
+          path: |
+            release/*.exe
+            release/*.dmg
+            release/*.AppImage
+      - if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/*.exe
+            release/*.dmg
+            release/*.AppImage
