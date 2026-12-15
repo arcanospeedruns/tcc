@@ -46,12 +46,24 @@ export function avaliarSegmento(seg, u) {
   }
 }
 
+// Segmentos de cada objeto, separados uma vez por timeline (e não a cada quadro).
+const cache = new WeakMap();
+function segmentosDe(timeline, objeto) {
+  if (!cache.has(timeline)) cache.set(timeline, Object.groupBy(timeline.segmentos, (s) => s.objeto));
+  return cache.get(timeline)[objeto] ?? [];
+}
+
 /** Estado { posicao, rotacao, escala } de um objeto no instante t (segundos). */
 export function avaliarObjeto(timeline, objeto, t) {
-  const ini = timeline.objetos[objeto].inicial;
-  const estado = { posicao: ini.posicao, rotacao: ini.rotacao, escala: ini.escala };
-  for (const s of timeline.segmentos) {
-    if (s.objeto !== objeto || s.inicio > t) continue;
+  const estado = { ...timeline.objetos[objeto].inicial };
+  // Em cada propriedade vale o último segmento que já começou. Percorre de trás
+  // para frente e calcula só esse, em vez de calcular todos os anteriores.
+  const feitas = new Set();
+  const segs = segmentosDe(timeline, objeto);
+  for (let i = segs.length - 1; i >= 0 && feitas.size < 3; i--) {
+    const s = segs[i];
+    if (s.inicio > t || feitas.has(s.propriedade)) continue;
+    feitas.add(s.propriedade);
     const dur = s.fim - s.inicio;
     estado[s.propriedade] = avaliarSegmento(s, dur <= 0 || t >= s.fim ? 1 : (t - s.inicio) / dur);
   }
