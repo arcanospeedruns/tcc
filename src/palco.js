@@ -24,6 +24,7 @@ export function criarPalco(canvas) {
   let parado = 0; // tempo da animação (s) em que o botão parar foi clicado, ou null
 
   function desenhar(agora) {
+    requestAnimationFrame(desenhar); // pede o próximo quadro antes: um erro aqui não congela o palco
     const t = parado ?? (agora - inicio) / 1000;
     c.setTransform(escalaTela, 0, 0, escalaTela, 0, 0);
     c.fillStyle = '#fff';
@@ -43,12 +44,11 @@ export function criarPalco(canvas) {
       c.rotate((rotacao[0] * Math.PI) / 180); // graus, sentido horário (como o "girar" do Scratch)
       c.scale(escala[0], escala[1]);
       c.beginPath();
-      FORMAS[obj.forma](c);
+      (FORMAS[obj.forma] ?? FORMAS.circulo)(c); // forma desconhecida vira círculo
       c.fillStyle = obj.cor;
       c.fill();
       c.restore();
     }
-    requestAnimationFrame(desenhar);
   }
   requestAnimationFrame(desenhar);
 
