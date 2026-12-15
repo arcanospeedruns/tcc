@@ -28,7 +28,9 @@ nav button:hover { background: rgba(255, 255, 255, 0.06); }
 nav button.ativo { background: rgba(255, 255, 255, 0.09); }
 nav button.ativo::before { content: ""; position: absolute; left: 0; top: 25%; height: 50%; width: 3px; border-radius: 3px; background: var(--salmao); }
 .icone { width: 20px; text-align: center; color: var(--apagado); font-size: 0.8rem; }
-.rodape { margin: auto 10px 0; font-size: 0.72rem; color: var(--apagado); }
+#link-baixar { display: flex; gap: 10px; align-items: center; margin-top: auto; padding: 9px 12px; border-radius: 6px; color: var(--texto); text-decoration: none; font-size: 0.92rem; background: rgba(57, 197, 187, 0.14); }
+#link-baixar:hover { background: rgba(57, 197, 187, 0.24); }
+.rodape { margin: 8px 10px 0; font-size: 0.72rem; color: var(--apagado); }
 
 /* Conteúdo: banner em cima, blocos e palco embaixo */
 main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 16px; }

@@ -77,9 +77,9 @@ npm run executavel  # gera o arquivo do seu sistema na pasta release/
 
 Ao publicar uma release no GitHub, o workflow `.github/workflows/executavel.yml` gera e anexa nela:
 
-- Windows: `Animablocos-0.1.0.exe` (portátil, não precisa instalar);
-- Mac: `Animablocos-0.1.0.dmg` (Macs com chip Apple);
-- Linux: `Animablocos-0.1.0.AppImage`.
+- Windows: `Animablocos.exe` (portátil, não precisa instalar);
+- Mac: `Animablocos.dmg` (Macs com chip Apple);
+- Linux: `Animablocos.AppImage`.
 
 Os arquivos não são assinados. No Windows, se aparecer "O Windows protegeu o computador", clique em
 "Mais informações" e "Executar assim mesmo". No Mac, se disser que o app está danificado, rode
