@@ -14,24 +14,24 @@ export class ErroAST extends Error {
 import { SUAVIZACOES as CURVAS } from './suavizacao.js';
 
 const SUAVIZACOES = Object.keys(CURVAS);
-const EIXOS = ['x', 'y', 'z'];
+const EIXOS = ['x', 'y'];
 const COM_CORPO = ['antecipacao', 'continuidade', 'exagero', 'timing', 'repetir'];
-// Encenação: a câmera só se move, olha e espera (deformar a câmera não faz sentido).
-const SO_CAMERA = ['olhar_para'];
-const NA_CAMERA = ['mover', 'arco', 'esperar', 'olhar_para', 'timing', 'repetir', 'em_paralelo'];
+// Encenação: a câmera só se move, dá zoom e espera (deformar a câmera não faz sentido).
+const SO_CAMERA = ['zoom'];
+const NA_CAMERA = ['mover', 'arco', 'esperar', 'zoom', 'timing', 'repetir', 'em_paralelo'];
 
 // Campos de cada tipo de instrução: [nome, regra, obrigatório]
 const PASSOS = {
-  mover: [['para', 'vec3', true], ['duracao', 'positivo', true], ['suavizacao', 'suavizacao', false]],
-  arco: [['para', 'vec3', true], ['altura', 'numero', true], ['duracao', 'positivo', true], ['suavizacao', 'suavizacao', false]],
-  girar: [['para', 'vec3', true], ['duracao', 'positivo', true], ['suavizacao', 'suavizacao', false]],
-  escalar: [['para', 'vec3Positivo', true], ['duracao', 'positivo', true], ['suavizacao', 'suavizacao', false]],
+  mover: [['para', 'vec2', true], ['duracao', 'positivo', true], ['suavizacao', 'suavizacao', false]],
+  arco: [['para', 'vec2', true], ['altura', 'numero', true], ['duracao', 'positivo', true], ['suavizacao', 'suavizacao', false]],
+  girar: [['para', 'numero', true], ['duracao', 'positivo', true], ['suavizacao', 'suavizacao', false]],
+  escalar: [['para', 'vec2Positivo', true], ['duracao', 'positivo', true], ['suavizacao', 'suavizacao', false]],
   esperar: [['duracao', 'naoNegativo', true]],
-  lancar: [['velocidade', 'vec3', true], ['gravidade', 'naoNegativo', true], ['quique', 'fracao', true], ['duracao', 'positivo', true]],
-  olhar_para: [['para', 'vec3', true], ['duracao', 'positivo', true], ['suavizacao', 'suavizacao', false]],
+  lancar: [['velocidade', 'vec2', true], ['gravidade', 'naoNegativo', true], ['quique', 'fracao', true], ['duracao', 'positivo', true]],
+  zoom: [['para', 'positivo', true], ['duracao', 'positivo', true], ['suavizacao', 'suavizacao', false]],
   comprimir_esticar: [['fator', 'positivo', true], ['eixo', 'eixo', false], ['duracao', 'positivo', true]],
   antecipacao: [['quantidade', 'fracao', true], ['duracao', 'positivo', true]],
-  continuidade: [['quantidade', 'fracao', true], ['oscilacoes', 'inteiroPositivo', false], ['duracao', 'naoNegativo', true]],
+  continuidade: [['quantidade', 'fracao', true], ['oscilacoes', 'inteiroPositivo', true], ['duracao', 'naoNegativo', true]],
   exagero: [['fator', 'positivo', true]],
   timing: [['fator', 'positivo', true]],
   em_paralelo: [],
@@ -45,9 +45,9 @@ const REGRAS = {
   naoNegativo: [(v) => num(v) && v >= 0, 'deve ser um número maior ou igual a 0'],
   fracao: [(v) => num(v) && v >= 0 && v <= 1, 'deve ser um número entre 0 e 1'],
   inteiroPositivo: [(v) => Number.isInteger(v) && v >= 1, 'deve ser um inteiro maior ou igual a 1'],
-  vec3: [(v) => Array.isArray(v) && v.length === 3 && v.every(num), 'deve ser [x, y, z]'],
-  vec3Positivo: [(v) => Array.isArray(v) && v.length === 3 && v.every((x) => num(x) && x > 0), 'deve ser [x, y, z] com valores maiores que 0'],
-  eixo: [(v) => EIXOS.includes(v), 'deve ser "x", "y" ou "z"'],
+  vec2: [(v) => Array.isArray(v) && v.length === 2 && v.every(num), 'deve ser [x, y]'],
+  vec2Positivo: [(v) => Array.isArray(v) && v.length === 2 && v.every((x) => num(x) && x > 0), 'deve ser [x, y] com valores maiores que 0'],
+  eixo: [(v) => EIXOS.includes(v), 'deve ser "x" ou "y"'],
   suavizacao: [(v) => SUAVIZACOES.includes(v), `deve ser um de: ${SUAVIZACOES.join(', ')}`],
 };
 
@@ -62,26 +62,28 @@ export function validarAST(ast) {
     return erros;
   }
 
+  // Objetos e câmera têm posição inicial [x, y] e uma sequência de instruções.
+  const validarRoteiro = (obj, c, permitido) => {
+    if (!REGRAS.vec2[0](obj.posicao)) erro(`${c}.posicao`, REGRAS.vec2[1]);
+    if (!Array.isArray(obj.sequencia)) erro(`${c}.sequencia`, 'deve ser uma lista');
+    else validarPassos(obj.sequencia, `${c}.sequencia`, erro, permitido);
+  };
+
   const ids = new Set();
   ast.objetos.forEach((obj, i) => {
     const c = `objetos[${i}]`;
     if (!obj || typeof obj !== 'object') return erro(c, 'deve ser um objeto');
     if (typeof obj.id !== 'string' || !obj.id) erro(`${c}.id`, 'deve ser um texto não vazio');
-    else if (ids.has(obj.id)) erro(`${c}.id`, `id repetido: "${obj.id}"`);
+    else if (ids.has(obj.id) || obj.id === 'camera') erro(`${c}.id`, `id repetido ou reservado: "${obj.id}"`);
     else ids.add(obj.id);
-    for (const [nome, regra] of [['posicao', 'vec3'], ['rotacao', 'vec3'], ['escala', 'vec3Positivo']]) {
-      if (obj[nome] !== undefined && !REGRAS[regra][0](obj[nome])) erro(`${c}.${nome}`, REGRAS[regra][1]);
-    }
-    if (obj.sequencia !== undefined && !Array.isArray(obj.sequencia)) erro(`${c}.sequencia`, 'deve ser uma lista');
-    else validarPassos(obj.sequencia ?? [], `${c}.sequencia`, erro, (t) => !SO_CAMERA.includes(t));
+    validarRoteiro(obj, c, (t) => !SO_CAMERA.includes(t));
   });
 
   const cam = ast.camera;
   if (cam !== undefined) {
     if (!cam || typeof cam !== 'object') return [...erros, { caminho: 'camera', mensagem: 'deve ser um objeto' }];
-    for (const nome of ['posicao', 'olhar']) if (!REGRAS.vec3[0](cam[nome])) erro(`camera.${nome}`, REGRAS.vec3[1]);
-    if (!Array.isArray(cam.sequencia)) erro('camera.sequencia', 'deve ser uma lista');
-    else validarPassos(cam.sequencia, 'camera.sequencia', erro, (t) => NA_CAMERA.includes(t));
+    if (!REGRAS.positivo[0](cam.zoom)) erro('camera.zoom', REGRAS.positivo[1]);
+    validarRoteiro(cam, 'camera', (t) => NA_CAMERA.includes(t));
   }
   return erros;
 }
