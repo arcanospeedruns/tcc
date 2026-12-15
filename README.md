@@ -42,6 +42,26 @@ npm test        # testes
 npm run tipos   # checagem de tipos (JSDoc, sem compilar)
 ```
 
+## Executável
+
+O executável é o mesmo site dentro de uma janela do [Electron](https://www.electronjs.org/).
+O arquivo `electron/main.cjs` (10 linhas) abre a janela e carrega o `dist/index.html` gerado pelo Vite.
+
+```bash
+npm run app         # abre o Animablocos numa janela (sem gerar instalador)
+npm run executavel  # gera o arquivo do seu sistema na pasta release/
+```
+
+Ao publicar uma release no GitHub, o workflow `.github/workflows/executavel.yml` gera e anexa nela:
+
+- Windows: `Animablocos-0.1.0.exe` (portátil, não precisa instalar);
+- Mac: `Animablocos-0.1.0.dmg` (Macs com chip Apple);
+- Linux: `Animablocos-0.1.0.AppImage`.
+
+Os arquivos não são assinados. No Windows, se aparecer "O Windows protegeu o computador", clique em
+"Mais informações" e "Executar assim mesmo". No Mac, se disser que o app está danificado, rode
+`xattr -cr /Applications/Animablocos.app` no Terminal.
+
 ## Blocos
 
 Os blocos ficam em `src/blocos`. Cada bloco corresponde a uma instrução do
