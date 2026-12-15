@@ -10,15 +10,40 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "tipos": "tsc -p jsconfig.json"
-  },
-  "dependencies": {
-    "blockly": "^13.5.1"
+    "tipos": "tsc -p jsconfig.json",
+    "app": "vite build && electron .",
+    "executavel": "vite build && electron-builder"
   },
   "devDependencies": {
     "ajv": "^8.20.0",
+    "blockly": "^13.5.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
     "typescript": "^5.9.3",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "br.pucsp.animablocos",
+    "productName": "Animablocos",
+    "files": [
+      "dist/**",
+      "electron/**"
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "publish": null,
+    "directories": {
+      "output": "release"
+    },
+    "artifactName": "Animablocos-${version}.${ext}"
   }
 }
