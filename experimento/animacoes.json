@@ -1,0 +1,12 @@
+[
+  {"id": "a01", "pedido": "Uma bola cai do alto, bate no chão e quica três vezes, cada quique mais baixo que o anterior."},
+  {"id": "a02", "pedido": "Um cubo se agacha um pouco (antecipação) e depois pula para cima e volta ao chão."},
+  {"id": "a03", "pedido": "Uma esfera vai da esquerda para a direita começando devagar e terminando devagar."},
+  {"id": "a04", "pedido": "Uma bola é arremessada e faz um arco até cair três metros à frente."},
+  {"id": "a05", "pedido": "Um cubo anda para a frente e, ao parar de repente, inclina um pouco para frente antes de voltar (continuidade do movimento)."},
+  {"id": "a06", "pedido": "Uma gelatina (cubo) é esmagada ao cair no chão e estica ao subir de novo."},
+  {"id": "a07", "pedido": "Uma bola sobe rápido e desce devagar, repetindo isso cinco vezes."},
+  {"id": "a08", "pedido": "Um objeto gira 360 graus em dois segundos acelerando no início e desacelerando no fim."},
+  {"id": "a09", "pedido": "Um cubo espera um segundo, depois se move em zigue-zague passando por três pontos."},
+  {"id": "a10", "pedido": "Uma bola pesada cai rápido e quase não quica; uma bola leve cai devagar e quica bastante."}
+]
