@@ -1,6 +1,6 @@
 // Converte o JSON do workspace do Blockly
 // (Blockly.serialization.workspaces.save) no AST de docs/ast.md.
-// É uma função pura: não depende do Blockly nem do desenho, então roda no
+// É uma função pura, então roda no
 // navegador, no Node e nos testes.
 
 export const VERSAO_AST = 2;

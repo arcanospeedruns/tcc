@@ -10,8 +10,8 @@ blocos (Blockly) --workspaceParaAst--> AST --interpretador--> animação
   (`Blockly.serialization.workspaces.save`).
 - Validado por `schema/ast.schema.json` (`validarAst` em `src/blocos/validar.js`).
 - Consumido pelo interpretador (`src/interpretador`).
-- Desenhado no palco 2D (`src/palco.js`, Canvas 2D). O AST não depende do
-  Blockly nem do desenho: o núcleo da linguagem é este formato.
+- Desenhado no palco 2D (`src/palco.js`, Canvas 2D). O núcleo da linguagem é
+  este formato.
 
 Exemplo completo: [`exemplos/bola-quicando.ast.json`](../exemplos/bola-quicando.ast.json)
 (gerado de [`exemplos/bola-quicando.workspace.json`](../exemplos/bola-quicando.workspace.json)).
@@ -158,9 +158,8 @@ Dos 12 princípios da animação (Thomas e Johnston, *The Illusion of Life*, 198
   exagero é sobre a intensidade da ação e da pose, não sobre o lugar onde o
   personagem termina. Os destinos são as poses do "pose a pose"; o exagero
   age no caminho entre elas.
-- Versão 2 (2D): vetores `[x, y]` em pixels, `girar` com um ângulo só,
-  formas 2D, câmera com `zoom` no lugar de `olhar`/`olhar_para`. ASTs da
-  versão 1 (3D) não são aceitos.
+- Versão 2: vetores `[x, y]` em pixels, `girar` com um ângulo, formas 2D e
+  câmera com centro e `zoom`.
 - `antecipacao` e `continuidade` são blocos que envolvem a ação, em vez de
   valerem "para o próximo/último movimento". Motivo: no Blockly fica visível a
   qual ação o princípio se aplica, e o AST não depende de ordem implícita.

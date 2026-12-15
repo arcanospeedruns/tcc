@@ -4,8 +4,7 @@ Linguagem de programação visual para animação, baseada no Blockly. O usuári
 monta a animação arrastando blocos que representam os princípios da animação
 (comprimir e esticar, antecipação, aceleração e desaceleração, arcos, timing,
 continuidade do movimento etc.). Um interpretador próprio transforma os blocos
-em animação 2D num palco igual ao do Scratch, desenhado com Canvas 2D (já vem
-no navegador, sem biblioteca).
+em animação 2D num palco de 480×360, como o do Scratch, desenhado com Canvas 2D.
 
 TCC de Ciência da Computação, PUC-SP.
 

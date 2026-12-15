@@ -1,5 +1,5 @@
 // Interpretador: AST (docs/ast.md) -> timeline -> estado de cada objeto no tempo t.
-// Não desenha nada: quem desenha é o palco (src/palco.js), com Canvas 2D.
+// O palco (src/palco.js) desenha o resultado com Canvas 2D.
 
 export { astParaTimeline, CHAO } from './timeline.js';
 export { avaliarObjeto } from './avaliar.js';
