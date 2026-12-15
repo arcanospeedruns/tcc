@@ -18,7 +18,6 @@ Blockly (editor de blocos) -> AST (JSON) -> interpretador -> Three.js
 |---|---|
 | `src/blocos` | Definições dos blocos, toolbox, conversão workspace -> AST |
 | `src/interpretador` | AST -> animação no Three.js |
-| `src/ia` | Texto -> blocos (JSON validado por schema) |
 | `docs` | Documentação, incluindo o formato do AST |
 
 ## Como rodar
