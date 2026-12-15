@@ -11,6 +11,10 @@
     <!-- Barra lateral: marca, exemplos (botões criados em main.js) e Ver AST. -->
     <nav>
       <div class="marca"><img src="/logo-pixel.svg" alt="" width="28" height="28" /> Animablocos</div>
+      <p class="secao">Projeto</p>
+      <button id="btn-salvar" title="Baixar os blocos num arquivo .json"><span class="icone">⭳</span> Salvar projeto</button>
+      <button id="btn-abrir" title="Abrir um arquivo .json salvo antes"><span class="icone">⭱</span> Abrir projeto</button>
+      <input id="arquivo" type="file" accept=".json,application/json" hidden />
       <p class="secao">Exemplos</p>
       <div id="exemplos"></div>
       <p class="secao">Ferramentas</p>
