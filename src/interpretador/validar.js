@@ -43,6 +43,7 @@ const PASSOS = {
 };
 
 const num = (v) => typeof v === 'number' && Number.isFinite(v);
+/** @type {Record<string, [(v: any) => boolean, string]>} regra -> [teste, mensagem de erro] */
 const REGRAS = {
   numero: [num, 'deve ser um número'],
   positivo: [(v) => num(v) && v > 0, 'deve ser um número maior que 0'],

@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import * as Blockly from 'blockly';
-import { definicoes, toolbox, registrarBlocos, workspaceParaAst, validarAst, ErroConversao } from '../src/blocos/index.js';
+import { definicoes, toolbox, registrarBlocos, workspaceParaAst, ErroConversao } from '../src/blocos/index.js';
+import { validarAst } from './validar-schema.js';
 import { conversores } from '../src/blocos/workspace-para-ast.js';
 import { readdirSync, readFileSync } from 'node:fs';
 import { validarAST } from '../src/interpretador/validar.js';

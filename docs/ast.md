@@ -8,7 +8,7 @@ blocos (Blockly) --workspaceParaAst--> AST --interpretador--> animação
 
 - Gerado por `src/blocos/workspace-para-ast.js` a partir do JSON do workspace
   (`Blockly.serialization.workspaces.save`).
-- Validado por `schema/ast.schema.json` (`validarAst` em `src/blocos/validar.js`).
+- Validado no editor e no interpretador por `src/interpretador/validar.js`; o schema formal `schema/ast.schema.json` é conferido nos testes (`tests/validar-schema.js`).
 - Consumido pelo interpretador (`src/interpretador`).
 - Desenhado no palco 2D (`src/palco.js`, Canvas 2D). O núcleo da linguagem é
   este formato.
