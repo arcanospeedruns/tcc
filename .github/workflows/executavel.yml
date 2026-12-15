@@ -1,0 +1,28 @@
+# Gera o executável (Windows, Mac e Linux) e anexa numa Release
+# quando uma tag v* é criada (ex.: v0.1.0).
+name: executavel
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  gerar:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run executavel
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/*.exe
+            release/*.dmg
+            release/*.AppImage

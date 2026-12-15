@@ -8,6 +8,10 @@ em animação 2D num palco de 480×360, como o do Scratch, desenhado com Canvas 
 
 TCC de Ciência da Computação, PUC-SP.
 
+- **Usar no navegador:** https://arcanospeedruns.github.io/tcc/
+- **Baixar o programa** (Windows, Mac, Linux): página
+  [Releases](https://github.com/arcanospeedruns/tcc/releases)
+
 ## Como usar
 
 Funciona como o Scratch: arraste os blocos da paleta para a área de scripts,
@@ -40,6 +44,26 @@ npm install
 npm run dev     # abre o editor em http://localhost:5173
 npm test        # testes
 npm run tipos   # checagem de tipos (JSDoc, sem compilar)
+npm run build   # gera o site em dist/
+```
+
+## Site e executável
+
+O site e o executável são o **mesmo** código: o Vite gera `dist/` com
+caminhos relativos (`base: './'` em `vite.config.js`).
+
+- **Site:** a cada push na `main`, `.github/workflows/site.yml` roda
+  `npm run build` e publica `dist/` no GitHub Pages.
+- **Executável:** `electron/main.cjs` (10 linhas) abre `dist/index.html` numa
+  janela do Electron, um navegador embutido. O `electron-builder` empacota
+  (configuração na chave `build` do `package.json`; ícone em
+  `build/icon.png`). Ao criar uma tag `v*` (ex.: `v0.1.0`),
+  `.github/workflows/executavel.yml` gera o `.exe` portátil (Windows), o
+  `.dmg` (Mac) e o `.AppImage` (Linux) e os anexa na Release.
+
+```bash
+npm run app          # abre a versão de computador (depois de npm run build)
+npm run executavel   # gera o executável do seu sistema em release/
 ```
 
 ## Blocos
