@@ -23,5 +23,8 @@ export function interpretar(ast, cena) {
   cena.scene.add(animacao.grupo);
   cena.mixers.add(animacao.mixer);
   cena.animacaoAtual = animacao;
+  // Encenação: se o programa tem câmera, a cena passa a segui-la.
+  const cam = animacao.grupo.getObjectByName('camera');
+  cena.seguir = cam ? { posicao: cam, alvo: animacao.grupo.getObjectByName('camera_alvo') } : null;
   return animacao;
 }

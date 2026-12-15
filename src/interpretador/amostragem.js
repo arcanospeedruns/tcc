@@ -38,6 +38,12 @@ export function avaliarSegmento(seg, u) {
       const k = (j % 2 === 0 ? 1 : -1) * (1 - j / meias) * Math.sin(Math.PI * (x - j));
       return seg.para.map((v, i) => v + c.amplitude[i] * (u >= 1 ? 0 : k));
     }
+    case 'pontos': {
+      // Ação direta: posições já calculadas passo a passo; interpola entre vizinhas.
+      const x = u * (c.pontos.length - 1);
+      const i = Math.min(Math.floor(x), c.pontos.length - 2);
+      return lerp(c.pontos[i], c.pontos[i + 1], x - i);
+    }
     default:
       throw new Error(`curva desconhecida: ${c.tipo}`);
   }
@@ -46,7 +52,7 @@ export function avaliarSegmento(seg, u) {
 /** Estado de um objeto no instante t (útil para backends sem keyframes). */
 export function avaliarObjeto(timeline, objeto, t) {
   const ini = timeline.objetos[objeto].inicial;
-  const estado = { posicao: ini.posicao.slice(), rotacao: ini.rotacao.slice(), escala: ini.escala.slice() };
+  const estado = { posicao: ini.posicao.slice(), rotacao: ini.rotacao.slice(), escala: ini.escala.slice(), alvo: ini.alvo.slice() };
   for (const s of timeline.segmentos) {
     if (s.objeto !== objeto || s.inicio > t) continue;
     const dur = s.fim - s.inicio;

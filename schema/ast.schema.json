@@ -8,7 +8,8 @@
   "additionalProperties": false,
   "properties": {
     "versao": { "const": 1 },
-    "objetos": { "type": "array", "items": { "$ref": "#/definitions/objeto" } }
+    "objetos": { "type": "array", "items": { "$ref": "#/definitions/objeto" } },
+    "camera": { "$ref": "#/definitions/camera" }
   },
   "definitions": {
     "vetor": {
@@ -46,13 +47,24 @@
         "sequencia": { "$ref": "#/definitions/sequencia" }
       }
     },
+    "camera": {
+      "description": "Encenação. Instruções permitidas: mover, arco, esperar, olhar_para, timing, repetir, em_paralelo (checado pelo interpretador).",
+      "type": "object",
+      "required": ["posicao", "olhar", "sequencia"],
+      "additionalProperties": false,
+      "properties": {
+        "posicao": { "$ref": "#/definitions/vetor" },
+        "olhar": { "$ref": "#/definitions/vetor" },
+        "sequencia": { "$ref": "#/definitions/sequencia" }
+      }
+    },
     "instrucao": {
       "type": "object",
       "required": ["tipo"],
       "properties": {
         "tipo": {
           "enum": [
-            "mover", "arco", "girar", "escalar", "esperar",
+            "mover", "arco", "girar", "escalar", "esperar", "lancar", "olhar_para",
             "comprimir_esticar", "antecipacao", "continuidade", "exagero", "timing",
             "repetir", "em_paralelo"
           ]
@@ -64,6 +76,8 @@
         { "if": { "properties": { "tipo": { "const": "girar" } } }, "then": { "$ref": "#/definitions/girar" } },
         { "if": { "properties": { "tipo": { "const": "escalar" } } }, "then": { "$ref": "#/definitions/escalar" } },
         { "if": { "properties": { "tipo": { "const": "esperar" } } }, "then": { "$ref": "#/definitions/esperar" } },
+        { "if": { "properties": { "tipo": { "const": "lancar" } } }, "then": { "$ref": "#/definitions/lancar" } },
+        { "if": { "properties": { "tipo": { "const": "olhar_para" } } }, "then": { "$ref": "#/definitions/olhar_para" } },
         { "if": { "properties": { "tipo": { "const": "comprimir_esticar" } } }, "then": { "$ref": "#/definitions/comprimir_esticar" } },
         { "if": { "properties": { "tipo": { "const": "antecipacao" } } }, "then": { "$ref": "#/definitions/antecipacao" } },
         { "if": { "properties": { "tipo": { "const": "continuidade" } } }, "then": { "$ref": "#/definitions/continuidade" } },
@@ -115,6 +129,26 @@
       "required": ["tipo", "duracao"],
       "additionalProperties": false,
       "properties": { "tipo": {}, "duracao": { "$ref": "#/definitions/duracao" } }
+    },
+    "lancar": {
+      "type": "object",
+      "required": ["tipo", "velocidade", "gravidade", "quique", "duracao"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {}, "velocidade": { "$ref": "#/definitions/vetor" },
+        "gravidade": { "type": "number", "minimum": 0, "maximum": 50 },
+        "quique": { "type": "number", "minimum": 0, "maximum": 1 },
+        "duracao": { "$ref": "#/definitions/duracao" }
+      }
+    },
+    "olhar_para": {
+      "type": "object",
+      "required": ["tipo", "para", "duracao", "suavizacao"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {}, "para": { "$ref": "#/definitions/vetor" },
+        "duracao": { "$ref": "#/definitions/duracao" }, "suavizacao": { "$ref": "#/definitions/suavizacao" }
+      }
     },
     "comprimir_esticar": {
       "type": "object",

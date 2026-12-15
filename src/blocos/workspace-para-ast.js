@@ -35,6 +35,14 @@ export const conversores = {
   anim_girar: transformacao('girar'),
   anim_escalar: transformacao('escalar'),
   anim_esperar: (f) => ({ tipo: 'esperar', duracao: f.DURACAO }),
+  anim_lancar: (f) => ({
+    tipo: 'lancar',
+    velocidade: vec(f, 'VELOCIDADE'),
+    gravidade: f.GRAVIDADE,
+    quique: f.QUIQUE,
+    duracao: f.DURACAO,
+  }),
+  anim_olhar_para: (f) => ({ tipo: 'olhar_para', para: vec(f, 'PARA'), duracao: f.DURACAO, suavizacao: f.SUAVIZACAO }),
   anim_comprimir_esticar: (f) => ({ tipo: 'comprimir_esticar', fator: f.FATOR, eixo: f.EIXO, duracao: f.DURACAO }),
   anim_antecipacao: (f, b) => ({
     tipo: 'antecipacao',
@@ -88,5 +96,10 @@ export function workspaceParaAst(workspaceJson) {
   objetos.forEach((o, i) => {
     if (objetos.findIndex((p) => p.id === o.id) !== i) throw new ErroConversao(`Dois objetos com o mesmo nome: "${o.id}"`);
   });
-  return { versao: VERSAO_AST, objetos };
+  const cameras = topo.filter((b) => b.type === 'anim_camera');
+  if (cameras.length > 1) throw new ErroConversao('Só pode haver um bloco câmera');
+  if (!cameras.length) return { versao: VERSAO_AST, objetos };
+  const f = cameras[0].fields ?? {};
+  const camera = { posicao: vec(f, 'POSICAO'), olhar: vec(f, 'OLHAR'), sequencia: entrada(cameras[0], 'SEQUENCIA') };
+  return { versao: VERSAO_AST, objetos, camera };
 }

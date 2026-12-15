@@ -1,0 +1,103 @@
+{
+  "versao": 1,
+  "objetos": [
+    {
+      "id": "pose-a-pose",
+      "forma": "esfera",
+      "cor": "#e74c3c",
+      "posicao": [
+        -5,
+        0,
+        0
+      ],
+      "rotacao": [
+        0,
+        0,
+        0
+      ],
+      "escala": [
+        1,
+        1,
+        1
+      ],
+      "sequencia": [
+        {
+          "tipo": "arco",
+          "para": [
+            -1,
+            0,
+            0
+          ],
+          "altura": 3,
+          "duracao": 0.8,
+          "suavizacao": "linear"
+        },
+        {
+          "tipo": "arco",
+          "para": [
+            1.5,
+            0,
+            0
+          ],
+          "altura": 1.5,
+          "duracao": 0.55,
+          "suavizacao": "linear"
+        },
+        {
+          "tipo": "arco",
+          "para": [
+            3.5,
+            0,
+            0
+          ],
+          "altura": 0.6,
+          "duracao": 0.35,
+          "suavizacao": "linear"
+        },
+        {
+          "tipo": "mover",
+          "para": [
+            4.5,
+            0,
+            0
+          ],
+          "duracao": 0.4,
+          "suavizacao": "saida"
+        }
+      ]
+    },
+    {
+      "id": "acao-direta",
+      "forma": "esfera",
+      "cor": "#3498db",
+      "posicao": [
+        -5,
+        0,
+        -3
+      ],
+      "rotacao": [
+        0,
+        0,
+        0
+      ],
+      "escala": [
+        1,
+        1,
+        1
+      ],
+      "sequencia": [
+        {
+          "tipo": "lancar",
+          "velocidade": [
+            3,
+            7,
+            0
+          ],
+          "gravidade": 9.8,
+          "quique": 0.55,
+          "duracao": 3
+        }
+      ]
+    }
+  ]
+}
