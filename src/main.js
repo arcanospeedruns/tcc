@@ -15,10 +15,15 @@ const workspace = Blockly.inject('editor', {
   toolbox,
   renderer: 'zelos', // formato de blocos do Scratch, incluído no Blockly
   theme: criarTema(Blockly),
-  trashcan: true,
-  zoom: { controls: true, startScale: 0.75 },
+  trashcan: false, // para apagar, arraste o bloco de volta para a paleta
+  zoom: { controls: false, wheel: true, startScale: 0.75 }, // botões de zoom próprios, no index.html
   media: 'blockly-media/',
 });
+// Barra de zoom flutuante sobre a área de blocos.
+document.getElementById('zoom-menos').addEventListener('click', () => workspace.zoomCenter(-1));
+document.getElementById('zoom-mais').addEventListener('click', () => workspace.zoomCenter(1));
+document.getElementById('zoom-centro').addEventListener('click', () => workspace.scrollCenter());
+
 const palco = criarPalco(document.getElementById('palco'));
 
 function astAtual() {

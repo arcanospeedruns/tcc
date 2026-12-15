@@ -39,7 +39,12 @@ main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; 
 .banner p { margin: 4px 0 0; opacity: 0.9; }
 .area { flex: 1; min-height: 0; display: flex; gap: 14px; }
 .cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra); }
+.editor-area { position: relative; flex: 1; min-width: 0; display: flex; }
 #editor { flex: 1; min-width: 0; overflow: hidden; }
+/* Zoom flutuante (pílula no canto da área de blocos) */
+.zoom { position: absolute; right: 18px; bottom: 18px; display: flex; padding: 4px; gap: 2px; border-radius: 999px; background: rgba(43, 42, 51, 0.92); border: 1px solid var(--borda); box-shadow: var(--sombra); backdrop-filter: blur(6px); }
+.zoom button { width: 34px; height: 34px; border: 0; border-radius: 999px; background: transparent; font-size: 1.15rem; line-height: 1; }
+.zoom button:hover { background: rgba(255, 255, 255, 0.1); }
 #palco-area { width: 500px; display: flex; flex-direction: column; gap: 14px; overflow: auto; }
 #palco-area > .cartao:first-child { padding: 10px; }
 
@@ -71,6 +76,6 @@ main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; 
   #exemplos { display: flex; flex-wrap: wrap; flex: 1; }
   .secao, .rodape { display: none; }
   .area { flex-direction: column-reverse; }
-  #editor { flex: none; height: 70vh; }
+  .editor-area { flex: none; height: 70vh; }
   #palco-area { width: 100%; max-width: 500px; margin: 0 auto; overflow: visible; }
 }
