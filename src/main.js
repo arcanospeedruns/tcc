@@ -73,19 +73,24 @@ document.getElementById('btn-ast').addEventListener('click', () => {
   mostrar((erros.length ? `AST inválido:\n${lista}\n\n` : '') + JSON.stringify(ast, null, 2), erros.length > 0);
 });
 
-// Nome de cada exemplo na tela (o arquivo não tem acentos); sem nome aqui, usa o do arquivo.
-const TITULOS = {
-  'encenacao-camera': 'Encenação com câmera',
-  'pose-a-pose-vs-acao-direta': 'Pose a pose × ação direta',
-  'pulo-com-chapeu': 'Pulo com chapéu',
-  'suavizacao-comparada': 'Suavização comparada',
+// Nome de cada exemplo na tela (o arquivo não tem acentos) e o texto do banner,
+// que explica os princípios que o exemplo mostra. Sem entrada aqui, usa o nome do arquivo.
+const EXEMPLOS = {
+  'bola-quicando': ['Bola quicando', 'Antecipação, arcos, comprimir e esticar, exagero e continuidade: a bola se prepara, quica em arco, achata no chão e balança antes de parar. A caixa mostra timing e ação secundária.'],
+  'encenacao-camera': ['Encenação com câmera', 'Encenação: a câmera anda e dá zoom para levar o olhar do público ao que importa em cada momento.'],
+  'exagero-comparado': ['Exagero comparado', 'Exagero: o mesmo pulo duas vezes, um normal e um exagerado. Ampliar o movimento deixa a ação mais clara e expressiva.'],
+  'pose-a-pose-vs-acao-direta': ['Pose a pose × ação direta', 'Pose a pose × ação direta: a bola vermelha vai de pose-chave em pose-chave; a azul é calculada quadro a quadro pela física, sem pose final.'],
+  'pulo-com-chapeu': ['Pulo com chapéu', 'Continuidade e sobreposição: o personagem pula com antecipação e achata ao cair; o chapéu chega um pouco depois e balança até parar.'],
+  'suavizacao-comparada': ['Suavização comparada', 'Aceleração e desaceleração: quatro objetos fazem o mesmo trajeto, cada um com uma suavização (linear, acelerando, desacelerando, as duas).'],
 };
+const banner = document.getElementById('banner-texto');
+const TEXTO_PADRAO = banner.textContent;
 
 // Um botão na barra lateral para cada exemplo; o escolhido fica marcado.
 const lista = document.getElementById('exemplos');
 for (const caminho of Object.keys(exemplos)) {
   const arquivo = caminho.split('/').pop().replace('.workspace.json', '');
-  const nome = TITULOS[arquivo] ?? arquivo.replaceAll('-', ' ');
+  const [nome, texto] = EXEMPLOS[arquivo] ?? [arquivo.replaceAll('-', ' '), TEXTO_PADRAO];
   const botao = document.createElement('button');
   botao.textContent = nome[0].toUpperCase() + nome.slice(1);
   botao.addEventListener('click', () => {
@@ -93,6 +98,7 @@ for (const caminho of Object.keys(exemplos)) {
     workspace.cleanUp(); // organiza os scripts em coluna, sem sobreposição
     lista.querySelector('.ativo')?.classList.remove('ativo');
     botao.classList.add('ativo');
+    banner.textContent = texto;
   });
   lista.append(botao);
 }
@@ -128,8 +134,18 @@ escolher.addEventListener('change', async () => {
   try {
     if (!trocarBlocos(lerProjeto(await arquivo.text(), tiposConhecidos))) return;
     lista.querySelector('.ativo')?.classList.remove('ativo');
+    banner.textContent = TEXTO_PADRAO;
     saida.hidden = true;
   } catch (e) {
     mostrar(`Não deu para abrir "${arquivo.name}":\n${e.message}`, true);
   }
+});
+
+// Novo projeto: área de blocos e palco vazios (pergunta antes se houver blocos).
+document.getElementById('btn-novo').addEventListener('click', () => {
+  if (!trocarBlocos({})) return;
+  lista.querySelector('.ativo')?.classList.remove('ativo');
+  banner.textContent = TEXTO_PADRAO;
+  palco.tocar({ versao: 2, objetos: [] });
+  saida.hidden = true;
 });
