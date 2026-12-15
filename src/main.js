@@ -6,7 +6,7 @@ import { registrarBlocos, toolbox, criarTema, workspaceParaAst, validarAst } fro
 // Todos os exemplos de exemplos/*.workspace.json, pelo nome do arquivo.
 const exemplos = import.meta.glob('../exemplos/*.workspace.json', { eager: true, import: 'default' });
 
-Blockly.setLocale(Ptbr);
+Blockly.setLocale(/** @type {any} */ (Ptbr)); // textos padrão do Blockly em português
 registrarBlocos(Blockly);
 
 // media: ícones e sons do Blockly servidos localmente (funciona sem internet na banca).
@@ -37,7 +37,7 @@ document.getElementById('btn-ast').addEventListener('click', () => {
   mostrar((valido ? '' : `AST inválido:\n${erros.join('\n')}\n\n`) + JSON.stringify(ast, null, 2), !valido);
 });
 
-const seletor = document.getElementById('exemplos');
+const seletor = /** @type {HTMLSelectElement} */ (document.getElementById('exemplos'));
 for (const caminho of Object.keys(exemplos)) {
   const nome = caminho.split('/').pop().replace('.workspace.json', '');
   const texto = nome.replaceAll('-', ' ');
