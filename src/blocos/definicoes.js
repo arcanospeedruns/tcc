@@ -30,10 +30,9 @@ export const OPCOES_SUAVIZACAO = [
 ];
 
 export const OPCOES_FORMA = [
-  ['esfera', 'esfera'],
-  ['cubo', 'cubo'],
-  ['cilindro', 'cilindro'],
-  ['cone', 'cone'],
+  ['círculo', 'circulo'],
+  ['quadrado', 'quadrado'],
+  ['triângulo', 'triangulo'],
 ];
 
 export const OPCOES_COR = [
@@ -50,16 +49,14 @@ export const OPCOES_COR = [
 export const OPCOES_EIXO = [
   ['vertical (y)', 'y'],
   ['horizontal (x)', 'x'],
-  ['profundidade (z)', 'z'],
 ];
 
 const num = (name, value, extra = {}) => ({ type: 'field_number', name, value, ...extra });
 const duracao = (value = 1) => num('DURACAO', value, { min: 0.01, max: 60, precision: 0.01 });
-// três campos numéricos PREFIXO_X, PREFIXO_Y, PREFIXO_Z
-const coord = (prefixo, [x, y, z], min = -50, max = 50) => [
+// dois campos numéricos PREFIXO_X e PREFIXO_Y (em pixels, como no Scratch)
+const coord = (prefixo, [x, y], min = -1000, max = 1000) => [
   num(`${prefixo}_X`, x, { min, max }),
   num(`${prefixo}_Y`, y, { min, max }),
-  num(`${prefixo}_Z`, z, { min, max }),
 ];
 // no Blockly, o primeiro item do dropdown é o valor padrão
 const suavizacao = (padrao = 'entrada_saida') => ({
@@ -81,8 +78,8 @@ export const definicoes = [
       { type: 'field_dropdown', name: 'FORMA', options: OPCOES_FORMA },
       { type: 'field_dropdown', name: 'COR', options: OPCOES_COR },
     ],
-    message1: 'começa em x %1 y %2 z %3',
-    args1: coord('POSICAO', [0, 0, 0]),
+    message1: 'começa em x %1 y %2',
+    args1: coord('POSICAO', [0, 0]),
     message2: '%1',
     args2: [{ ...corpo, name: 'SEQUENCIA' }],
     colour: CORES.objetos,
@@ -91,45 +88,43 @@ export const definicoes = [
 
   {
     type: 'anim_camera',
-    message0: 'quando %1 for clicado, câmera em x %2 y %3 z %4',
-    args0: [BANDEIRA, ...coord('POSICAO', [0, 4, 13])],
-    message1: 'olhando para x %1 y %2 z %3',
-    args1: coord('OLHAR', [0, 1, 0]),
-    message2: '%1',
-    args2: [{ ...corpo, name: 'SEQUENCIA' }],
+    message0: 'quando %1 for clicado, câmera centrada em x %2 y %3 zoom %4',
+    args0: [BANDEIRA, ...coord('POSICAO', [0, 0]), num('ZOOM', 1, { min: 0.1, max: 10, precision: 0.01 })],
+    message1: '%1',
+    args1: [{ ...corpo, name: 'SEQUENCIA' }],
     colour: CORES.camera,
-    tooltip: 'Princípio "encenação": controla a câmera para guiar o olhar do público. Dentro dela use mover, arco, esperar, olhar para, timing, repetir e ao mesmo tempo.',
+    tooltip: 'Princípio "encenação": controla a câmera para guiar o olhar do público. A posição é o centro do palco. Dentro dela use mover, arco, esperar, zoom, timing, repetir e ao mesmo tempo.',
   },
 
   // -------------------------------------------------------------- movimento
   {
     type: 'anim_mover',
-    message0: 'mover para x %1 y %2 z %3 em %4 s %5',
-    args0: [...coord('PARA', [2, 0, 0]), duracao(1), suavizacao()],
+    message0: 'mover para x %1 y %2 em %3 s %4',
+    args0: [...coord('PARA', [100, 0]), duracao(1), suavizacao()],
     ...instrucao,
     colour: CORES.movimento,
     tooltip: 'Move o objeto em linha reta até a posição, no tempo dado. A suavização é o princípio "aceleração e desaceleração".',
   },
   {
     type: 'anim_arco',
-    message0: 'mover em arco para x %1 y %2 z %3 altura %4 em %5 s %6',
-    args0: [...coord('PARA', [4, 0, 0]), num('ALTURA', 2, { min: -50, max: 50 }), duracao(1), suavizacao('linear')],
+    message0: 'mover em arco para x %1 y %2 altura %3 em %4 s %5',
+    args0: [...coord('PARA', [160, 0]), num('ALTURA', 80, { min: -1000, max: 1000 }), duracao(1), suavizacao('linear')],
     ...instrucao,
     colour: CORES.principios,
     tooltip: 'Princípio "arcos": move até a posição por uma curva (parábola) que sobe "altura" acima da reta entre o início e o fim.',
   },
   {
     type: 'anim_girar',
-    message0: 'girar para x %1° y %2° z %3° em %4 s %5',
-    args0: [...coord('PARA', [0, 360, 0], -3600, 3600), duracao(1), suavizacao()],
+    message0: 'girar para %1 graus em %2 s %3',
+    args0: [num('PARA', 360, { min: -3600, max: 3600 }), duracao(1), suavizacao()],
     ...instrucao,
     colour: CORES.movimento,
     tooltip: 'Gira o objeto até a rotação dada (em graus, absoluta).',
   },
   {
     type: 'anim_escalar',
-    message0: 'mudar tamanho para x %1 y %2 z %3 em %4 s %5',
-    args0: [...coord('PARA', [1, 1, 1], 0.01, 20), duracao(1), suavizacao()],
+    message0: 'mudar tamanho para x %1 y %2 em %3 s %4',
+    args0: [...coord('PARA', [1, 1], 0.01, 20), duracao(1), suavizacao()],
     ...instrucao,
     colour: CORES.movimento,
     tooltip: 'Muda a escala do objeto (1 = tamanho original).',
@@ -145,21 +140,21 @@ export const definicoes = [
 
   {
     type: 'anim_lancar',
-    message0: 'lançar com velocidade x %1 y %2 z %3',
-    args0: coord('VELOCIDADE', [2, 6, 0]),
+    message0: 'lançar com velocidade x %1 y %2',
+    args0: coord('VELOCIDADE', [120, 500]),
     message1: 'gravidade %1 quique %2 por %3 s',
-    args1: [num('GRAVIDADE', 9.8, { min: 0, max: 50 }), num('QUIQUE', 0.6, { min: 0, max: 1, precision: 0.01 }), duracao(2)],
+    args1: [num('GRAVIDADE', 980, { min: 0, max: 5000 }), num('QUIQUE', 0.6, { min: 0, max: 1, precision: 0.01 }), duracao(2)],
     ...instrucao,
     colour: CORES.principios,
     tooltip: 'Princípio "animação direta": não há pose final; cada quadro é calculado a partir do anterior (velocidade e gravidade). O objeto quica no chão (quique 0 = não quica, 1 = quica sem perder altura).',
   },
   {
-    type: 'anim_olhar_para',
-    message0: 'câmera olhar para x %1 y %2 z %3 em %4 s %5',
-    args0: [...coord('PARA', [0, 1, 0]), duracao(1), suavizacao()],
+    type: 'anim_zoom',
+    message0: 'câmera zoom para %1 em %2 s %3',
+    args0: [num('PARA', 2, { min: 0.1, max: 10, precision: 0.01 }), duracao(1), suavizacao()],
     ...instrucao,
     colour: CORES.camera,
-    tooltip: 'Princípio "encenação": vira a câmera para o ponto dado (só funciona dentro do bloco câmera).',
+    tooltip: 'Princípio "encenação": aproxima (zoom > 1) ou afasta (zoom < 1) a câmera. Só funciona dentro do bloco câmera.',
   },
 
   // ------------------------------------------------------------- princípios
@@ -173,7 +168,7 @@ export const definicoes = [
     ],
     ...instrucao,
     colour: CORES.principios,
-    tooltip: 'Princípio "comprimir e esticar": deforma o objeto no eixo (fator < 1 achata, > 1 estica), compensando os outros eixos para manter o volume, e volta ao normal.',
+    tooltip: 'Princípio "comprimir e esticar": deforma o objeto no eixo (fator < 1 achata, > 1 estica), compensando o outro eixo para manter a área, e volta ao normal.',
   },
   {
     type: 'anim_antecipacao',

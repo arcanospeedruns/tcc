@@ -72,7 +72,7 @@ describe('workspace -> AST', () => {
   });
 
   it('workspace vazio vira AST sem objetos', () => {
-    expect(workspaceParaAst({})).toEqual({ versao: 1, objetos: [] });
+    expect(workspaceParaAst({})).toEqual({ versao: 2, objetos: [] });
   });
 
   it('ignora instruções soltas fora de um objeto', () => {
@@ -107,8 +107,8 @@ describe('schema do AST', () => {
   it.each([
     ['duração negativa', { tipo: 'esperar', duracao: -1 }],
     ['tipo desconhecido', { tipo: 'voar', duracao: 1 }],
-    ['suavização inválida', { tipo: 'mover', para: [0, 0, 0], duracao: 1, suavizacao: 'rapido' }],
-    ['vetor com 2 posições', { tipo: 'mover', para: [0, 0], duracao: 1, suavizacao: 'linear' }],
+    ['suavização inválida', { tipo: 'mover', para: [0, 0], duracao: 1, suavizacao: 'rapido' }],
+    ['vetor com 3 posições', { tipo: 'mover', para: [0, 0, 0], duracao: 1, suavizacao: 'linear' }],
     ['campo a mais', { tipo: 'esperar', duracao: 1, extra: true }],
     ['repetir sem corpo', { tipo: 'repetir', vezes: 2 }],
     ['em_paralelo com 1 ramo', { tipo: 'em_paralelo', ramos: [[]] }],
@@ -119,8 +119,8 @@ describe('schema do AST', () => {
     expect(r.erros.length).toBeGreaterThan(0);
   });
 
-  it('rejeita versão diferente de 1', () => {
-    expect(validarAst({ versao: 2, objetos: [] }).valido).toBe(false);
+  it('rejeita versão diferente de 2', () => {
+    expect(validarAst({ versao: 1, objetos: [] }).valido).toBe(false);
   });
 });
 

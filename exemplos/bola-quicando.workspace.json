@@ -6,42 +6,77 @@
         "type": "anim_objeto",
         "x": 20,
         "y": 20,
-        "fields": { "ID": "bola", "FORMA": "esfera", "COR": "#e74c3c", "POSICAO_X": -4, "POSICAO_Y": 0, "POSICAO_Z": 0 },
+        "fields": {
+          "ID": "bola",
+          "FORMA": "circulo",
+          "COR": "#e74c3c",
+          "POSICAO_X": -160,
+          "POSICAO_Y": -140
+        },
         "inputs": {
           "SEQUENCIA": {
             "block": {
               "type": "anim_comprimir_esticar",
-              "fields": { "FATOR": 0.6, "EIXO": "y", "DURACAO": 0.2 },
+              "fields": {
+                "DURACAO": 0.2,
+                "FATOR": 0.6,
+                "EIXO": "y"
+              },
               "next": {
                 "block": {
                   "type": "anim_antecipacao",
-                  "fields": { "QUANTIDADE": 0.15, "DURACAO": 0.3 },
+                  "fields": {
+                    "DURACAO": 0.3,
+                    "QUANTIDADE": 0.15
+                  },
                   "inputs": {
                     "CORPO": {
                       "block": {
                         "type": "anim_arco",
-                        "fields": { "PARA_X": 0, "PARA_Y": 0, "PARA_Z": 0, "ALTURA": 3, "DURACAO": 0.8, "SUAVIZACAO": "linear" }
+                        "fields": {
+                          "PARA_X": 0,
+                          "PARA_Y": -140,
+                          "ALTURA": 120,
+                          "DURACAO": 0.8,
+                          "SUAVIZACAO": "linear"
+                        }
                       }
                     }
                   },
                   "next": {
                     "block": {
                       "type": "anim_comprimir_esticar",
-                      "fields": { "FATOR": 0.5, "EIXO": "y", "DURACAO": 0.2 },
+                      "fields": {
+                        "DURACAO": 0.2,
+                        "FATOR": 0.5,
+                        "EIXO": "y"
+                      },
                       "next": {
                         "block": {
                           "type": "anim_continuidade",
-                          "fields": { "QUANTIDADE": 0.1, "OSCILACOES": 2, "DURACAO": 0.5 },
+                          "fields": {
+                            "DURACAO": 0.5,
+                            "QUANTIDADE": 0.1,
+                            "OSCILACOES": 2
+                          },
                           "inputs": {
                             "CORPO": {
                               "block": {
                                 "type": "anim_exagero",
-                                "fields": { "FATOR": 1.5 },
+                                "fields": {
+                                  "FATOR": 1.5
+                                },
                                 "inputs": {
                                   "CORPO": {
                                     "block": {
                                       "type": "anim_arco",
-                                      "fields": { "PARA_X": 4, "PARA_Y": 0, "PARA_Z": 0, "ALTURA": 1.5, "DURACAO": 0.6, "SUAVIZACAO": "linear" }
+                                      "fields": {
+                                        "PARA_X": 160,
+                                        "PARA_Y": -140,
+                                        "ALTURA": 60,
+                                        "DURACAO": 0.6,
+                                        "SUAVIZACAO": "linear"
+                                      }
                                     }
                                   }
                                 }
@@ -61,13 +96,21 @@
       {
         "type": "anim_objeto",
         "x": 20,
-        "y": 400,
-        "fields": { "ID": "caixa", "FORMA": "cubo", "COR": "#3498db", "POSICAO_X": 0, "POSICAO_Y": 0, "POSICAO_Z": -3 },
+        "y": 590,
+        "fields": {
+          "ID": "caixa",
+          "FORMA": "quadrado",
+          "COR": "#3498db",
+          "POSICAO_X": 0,
+          "POSICAO_Y": 60
+        },
         "inputs": {
           "SEQUENCIA": {
             "block": {
               "type": "anim_timing",
-              "fields": { "FATOR": 0.5 },
+              "fields": {
+                "FATOR": 0.5
+              },
               "inputs": {
                 "CORPO": {
                   "block": {
@@ -76,22 +119,38 @@
                       "RAMO_1": {
                         "block": {
                           "type": "anim_girar",
-                          "fields": { "PARA_X": 0, "PARA_Y": 360, "PARA_Z": 0, "DURACAO": 2, "SUAVIZACAO": "entrada_saida" }
+                          "fields": {
+                            "PARA": 360,
+                            "DURACAO": 2,
+                            "SUAVIZACAO": "entrada_saida"
+                          }
                         }
                       },
                       "RAMO_2": {
                         "block": {
                           "type": "anim_repetir",
-                          "fields": { "VEZES": 2 },
+                          "fields": {
+                            "VEZES": 2
+                          },
                           "inputs": {
                             "CORPO": {
                               "block": {
                                 "type": "anim_mover",
-                                "fields": { "PARA_X": 0, "PARA_Y": 1, "PARA_Z": -3, "DURACAO": 0.5, "SUAVIZACAO": "saida" },
+                                "fields": {
+                                  "PARA_X": 0,
+                                  "PARA_Y": 100,
+                                  "DURACAO": 0.5,
+                                  "SUAVIZACAO": "saida"
+                                },
                                 "next": {
                                   "block": {
                                     "type": "anim_mover",
-                                    "fields": { "PARA_X": 0, "PARA_Y": 0, "PARA_Z": -3, "DURACAO": 0.5, "SUAVIZACAO": "entrada" }
+                                    "fields": {
+                                      "PARA_X": 0,
+                                      "PARA_Y": 60,
+                                      "DURACAO": 0.5,
+                                      "SUAVIZACAO": "entrada"
+                                    }
                                   }
                                 }
                               }

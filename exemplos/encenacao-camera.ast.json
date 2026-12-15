@@ -1,24 +1,13 @@
 {
-  "versao": 1,
+  "versao": 2,
   "objetos": [
     {
       "id": "bola",
-      "forma": "esfera",
+      "forma": "circulo",
       "cor": "#e74c3c",
       "posicao": [
-        -5,
-        0,
-        0
-      ],
-      "rotacao": [
-        0,
-        0,
-        0
-      ],
-      "escala": [
-        1,
-        1,
-        1
+        -200,
+        -140
       ],
       "sequencia": [
         {
@@ -29,21 +18,19 @@
           "tipo": "arco",
           "para": [
             0,
-            0,
-            0
+            -140
           ],
-          "altura": 3,
+          "altura": 120,
           "duracao": 1.2,
           "suavizacao": "linear"
         },
         {
           "tipo": "arco",
           "para": [
-            4,
-            0,
-            0
+            160,
+            -140
           ],
-          "altura": 2,
+          "altura": 80,
           "duracao": 1,
           "suavizacao": "linear"
         }
@@ -51,22 +38,11 @@
     },
     {
       "id": "caixa",
-      "forma": "cubo",
+      "forma": "quadrado",
       "cor": "#3498db",
       "posicao": [
-        5,
-        0,
-        0
-      ],
-      "rotacao": [
-        0,
-        0,
-        0
-      ],
-      "escala": [
-        1,
-        1,
-        1
+        200,
+        -140
       ],
       "sequencia": [
         {
@@ -81,21 +57,13 @@
         },
         {
           "tipo": "girar",
-          "para": [
-            0,
-            0,
-            -20
-          ],
+          "para": 20,
           "duracao": 0.3,
           "suavizacao": "saida"
         },
         {
           "tipo": "girar",
-          "para": [
-            0,
-            0,
-            0
-          ],
+          "para": 0,
           "duracao": 0.4,
           "suavizacao": "entrada_saida"
         }
@@ -105,14 +73,9 @@
   "camera": {
     "posicao": [
       0,
-      6,
-      16
-    ],
-    "olhar": [
-      0,
-      1,
       0
     ],
+    "zoom": 1,
     "sequencia": [
       {
         "tipo": "em_paralelo",
@@ -121,9 +84,8 @@
             {
               "tipo": "mover",
               "para": [
-                -2,
-                3,
-                9
+                -160,
+                -80
               ],
               "duracao": 1,
               "suavizacao": "entrada_saida"
@@ -131,12 +93,8 @@
           ],
           [
             {
-              "tipo": "olhar_para",
-              "para": [
-                -5,
-                0,
-                0
-              ],
+              "tipo": "zoom",
+              "para": 2,
               "duracao": 1,
               "suavizacao": "entrada_saida"
             }
@@ -144,33 +102,13 @@
         ]
       },
       {
-        "tipo": "em_paralelo",
-        "ramos": [
-          [
-            {
-              "tipo": "mover",
-              "para": [
-                2,
-                2.5,
-                8
-              ],
-              "duracao": 2.2,
-              "suavizacao": "entrada_saida"
-            }
-          ],
-          [
-            {
-              "tipo": "olhar_para",
-              "para": [
-                4.5,
-                0.5,
-                0
-              ],
-              "duracao": 2.2,
-              "suavizacao": "entrada_saida"
-            }
-          ]
-        ]
+        "tipo": "mover",
+        "para": [
+          160,
+          -100
+        ],
+        "duracao": 2.2,
+        "suavizacao": "entrada_saida"
       },
       {
         "tipo": "esperar",
@@ -184,8 +122,7 @@
               "tipo": "mover",
               "para": [
                 0,
-                4,
-                13
+                0
               ],
               "duracao": 1.2,
               "suavizacao": "entrada_saida"
@@ -193,12 +130,8 @@
           ],
           [
             {
-              "tipo": "olhar_para",
-              "para": [
-                0,
-                1,
-                0
-              ],
+              "tipo": "zoom",
+              "para": 1,
               "duracao": 1.2,
               "suavizacao": "entrada_saida"
             }

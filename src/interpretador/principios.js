@@ -5,19 +5,19 @@
 export const PRINCIPIOS = {
   comprimir_e_esticar: {
     blocos: ['comprimir_esticar'],
-    tecnica: 'Escala: na 1ª metade o eixo vai a fator × escala e os outros a 1/√fator (volume constante); na 2ª metade volta. Interpola o fator, não a escala, para o volume ficar constante em todo instante.',
+    tecnica: 'Escala: na 1ª metade o eixo vai a fator × escala e o outro a 1/fator (área constante); na 2ª metade volta. Interpola o fator, não a escala, para a área ficar constante em todo instante.',
   },
   antecipacao: {
     blocos: ['antecipacao'],
     tecnica: 'Antes do corpo, recuo de quantidade × deslocamento no sentido oposto ao primeiro deslocamento do corpo (angular se for girar), com ease out.',
   },
   encenacao: {
-    blocos: ['camera', 'olhar_para'],
-    tecnica: 'A câmera é um objeto animado com posição e alvo (para onde olha); a cada quadro o renderizador posiciona a câmera e aponta para o alvo.',
+    blocos: ['camera', 'zoom'],
+    tecnica: 'A câmera é um objeto animado: a posição é o centro do palco e a escala é o zoom; a cada quadro o palco é desenhado a partir dela.',
   },
   pose_a_pose: {
     blocos: ['mover', 'arco', 'girar', 'escalar'],
-    tecnica: 'O bloco define a pose final; o interpretador gera os quadros intermediários pela curva de suavização (keyframes + interpolação).',
+    tecnica: 'O bloco define a pose final; o interpretador gera os quadros intermediários pela curva de suavização (interpolação entre poses).',
   },
   acao_direta: {
     blocos: ['lancar'],
@@ -29,7 +29,7 @@ export const PRINCIPIOS = {
   },
   arcos: {
     blocos: ['arco'],
-    tecnica: 'Parábola entre origem e destino com pico "altura" acima do ponto médio (eixo y), amostrada em keyframes.',
+    tecnica: 'Parábola entre origem e destino com pico "altura" acima do ponto médio (eixo y), calculada a cada quadro.',
   },
   continuidade: {
     blocos: ['continuidade'],
