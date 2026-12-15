@@ -22,21 +22,10 @@ function schemaDoCampo(arg) {
       return s;
     }
     case 'field_dropdown': {
-      if (!Array.isArray(arg.options)) {
-        // Dropdown dinâmico (função): não dá para enumerar estaticamente.
-        return { type: 'string' };
-      }
       return { type: 'string', enum: arg.options.map((o) => o[1]) };
     }
     case 'field_input':
-    case 'field_multilinetext':
       return { type: 'string' };
-    case 'field_checkbox':
-      return { type: 'string', enum: ['TRUE', 'FALSE'] };
-    case 'field_colour':
-      return { type: 'string', pattern: '^#[0-9a-fA-F]{6}$' };
-    case 'field_angle':
-      return { type: 'number' };
     default:
       return null; // field_label, field_image etc. não são serializados
   }
@@ -84,15 +73,6 @@ export function gerarSchemaWorkspace(definicoes) {
         inputs[arg.name] = {
           type: 'object',
           properties: { block: { $ref: '#/definitions/blocoEncaixavel' } },
-          required: ['block'],
-          additionalProperties: false,
-        };
-      } else if (arg.type === 'input_value') {
-        // SUPOSIÇÃO: o grupo não usa input_value hoje. Se usar, aceita
-        // qualquer bloco; dá para restringir pelo "check" depois.
-        inputs[arg.name] = {
-          type: 'object',
-          properties: { block: { $ref: '#/definitions/bloco' } },
           required: ['block'],
           additionalProperties: false,
         };
@@ -192,15 +172,11 @@ export function descreverBlocos(definicoes) {
       const s = schemaDoCampo(arg);
       if (arg.type === 'input_statement') {
         campos.push(`    inputs.${arg.name}: pilha de blocos dentro deste`);
-      } else if (arg.type === 'input_value') {
-        campos.push(`    inputs.${arg.name}: um bloco de valor`);
       } else if (s && arg.name) {
         let t = `    fields.${arg.name}: ${s.type}`;
-        if (arg.type === 'field_dropdown' && Array.isArray(arg.options)) {
+        if (arg.type === 'field_dropdown') {
           // valor = rótulo, para a IA saber o que cada valor significa
           t += ` em {${arg.options.map(([rotulo, valor]) => `${valor} = ${rotulo}`).join('; ')}}`;
-        } else if (s.enum) {
-          t += ` em {${s.enum.join(', ')}}`;
         }
         if (s.minimum !== undefined || s.maximum !== undefined) {
           t += ` [${s.minimum ?? '-inf'}, ${s.maximum ?? '+inf'}]`;
