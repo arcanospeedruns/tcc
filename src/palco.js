@@ -1,5 +1,5 @@
 // Palco 2D, como o do Scratch: 480×360, origem no centro, y para cima.
-// Desenha com Canvas 2D (já vem no navegador, sem biblioteca).
+// Desenha com Canvas 2D.
 // A cada quadro pergunta ao interpretador onde cada objeto está (avaliarObjeto).
 
 import { astParaTimeline, avaliarObjeto, CHAO } from './interpretador/index.js';

@@ -1,7 +1,7 @@
 # src/interpretador
 
-Transforma o AST (`docs/ast.md`) em animação. Não desenha nada: o palco
-(`src/palco.js`) pergunta, a cada quadro, onde cada objeto está.
+Transforma o AST (`docs/ast.md`) em animação: calcula onde cada objeto está
+em cada instante. O palco (`src/palco.js`) usa isso para desenhar cada quadro.
 
 ```
 AST --validar--> timeline (segmentos) --avaliarObjeto(t)--> posição, rotação e escala --> palco (Canvas 2D)
@@ -52,4 +52,4 @@ const { posicao, rotacao, escala } = avaliarObjeto(timeline, 'bola', 1.5); // es
 
 ## Testes
 
-`npm test` roda `tests/interpretador.test.js`: tudo determinístico, sem navegador.
+`npm test` roda `tests/interpretador.test.js` (testes determinísticos).

@@ -1,7 +1,7 @@
 // Validação da AST antes de interpretar.
 // Devolve uma lista de erros { caminho, mensagem } em português.
 // O schema formal fica em schema/ast.schema.json (Ajv); esta checagem é a
-// mínima para o interpretador nunca executar algo malformado, sem dependências.
+// mínima para o interpretador nunca executar algo malformado.
 
 export class ErroAST extends Error {
   constructor(erros) {
