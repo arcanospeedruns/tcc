@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: './', // caminhos relativos: funciona no executável (file://) e no GitHub Pages
+  // Caminhos relativos: o mesmo build funciona no GitHub Pages (/tcc/)
+  // e aberto como arquivo local (executável).
+  base: './',
   test: {
     environment: 'node',
   },

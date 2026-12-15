@@ -8,6 +8,8 @@ em animação 2D num palco de 480×360, como o do Scratch, desenhado com Canvas 
 
 TCC de Ciência da Computação, PUC-SP.
 
+**Usar no navegador:** https://arcanospeedruns.github.io/tcc/
+
 ## Como usar
 
 Funciona como o Scratch: arraste os blocos da paleta para a área de scripts,
@@ -19,6 +21,20 @@ identidade própria (tema escuro, barra lateral com os exemplos, banner com o
 nome, azul-turquesa e salmão), tudo em
 `src/estilo.css`. Em tela estreita a barra lateral vai para cima e o palco
 fica antes dos blocos.
+
+### Salvar e abrir
+
+- **Salvar projeto** baixa um arquivo `.json` com os blocos (o mesmo formato
+  do Blockly usado em `exemplos/*.workspace.json`).
+- **Abrir projeto** carrega esse arquivo de volta. Se o arquivo não for um
+  JSON, não tiver blocos ou tiver blocos que o editor não conhece, aparece o
+  motivo na caixa vermelha e nada muda.
+- **Salvamento automático**: a cada mudança nos blocos o projeto é guardado no
+  navegador (`localStorage`) e volta sozinho ao reabrir o editor. Antes de
+  trocar os blocos por um exemplo ou arquivo, o editor pergunta.
+
+O código fica em `src/projeto.js` (ler/validar e guardar) e no fim de
+`src/main.js` (botões); os testes em `tests/projeto.test.js`.
 
 ## Arquitetura
 
@@ -40,7 +56,14 @@ npm install
 npm run dev     # abre o editor em http://localhost:5173
 npm test        # testes
 npm run tipos   # checagem de tipos (JSDoc, sem compilar)
+npm run build   # gera o site em dist/
 ```
+
+## Site
+
+A cada push na `main`, `.github/workflows/site.yml` roda `npm run build` e
+publica a pasta `dist/` no GitHub Pages. O Vite usa caminhos relativos
+(`base: './'` em `vite.config.js`), então o site funciona dentro de `/tcc/`.
 
 ## Executável
 
@@ -70,7 +93,7 @@ princípios da animação já estão cobertos.
 
 ## Exemplos
 
-Ficam em `exemplos/` (lista "Carregar exemplo…" no editor). Cada um tem o
+Ficam em `exemplos/` (barra lateral do editor). Cada um tem o
 workspace do Blockly e o AST gerado; os testes conferem que os dois batem.
 
 | Exemplo | Princípio que mostra |

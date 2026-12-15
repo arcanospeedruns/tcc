@@ -4,6 +4,7 @@ import * as Ptbr from 'blockly/msg/pt-br';
 import { criarPalco } from './palco.js';
 import { registrarBlocos, registrarRenderizador, toolbox, criarTema, workspaceParaAst } from './blocos/index.js';
 import { validarAST } from './interpretador/index.js';
+import { lerProjeto, guardar, recuperar } from './projeto.js';
 // Todos os exemplos de exemplos/*.workspace.json, pelo nome do arquivo.
 const exemplos = import.meta.glob('../exemplos/*.workspace.json', { eager: true, import: 'default' });
 
@@ -27,9 +28,36 @@ document.getElementById('zoom-centro').addEventListener('click', () => workspace
 
 const palco = criarPalco(document.getElementById('palco'));
 
-function astAtual() {
-  return workspaceParaAst(Blockly.serialization.workspaces.save(workspace));
+const blocosAtuais = () => Blockly.serialization.workspaces.save(workspace);
+const astAtual = () => workspaceParaAst(blocosAtuais());
+const tiposConhecidos = Object.keys(Blockly.Blocks);
+
+// Troca os blocos da tela pelos de um exemplo ou arquivo. Pergunta antes de apagar
+// o que já está montado; se o Blockly recusar o estado, volta ao que havia antes.
+function trocarBlocos(estado) {
+  if (workspace.getTopBlocks().length && !confirm('Trocar os blocos atuais? O que está montado agora será substituído.')) return false;
+  const antes = blocosAtuais();
+  try {
+    Blockly.serialization.workspaces.load(estado, workspace);
+    return true;
+  } catch {
+    Blockly.serialization.workspaces.load(antes, workspace);
+    throw new Error('O Blockly não conseguiu montar esses blocos.');
+  }
 }
+
+// Salvamento automático: o projeto volta ao reabrir o editor (site ou executável).
+const salvo = recuperar(localStorage, tiposConhecidos);
+if (salvo) {
+  try {
+    Blockly.serialization.workspaces.load(salvo, workspace);
+  } catch {
+    workspace.clear(); // guardado estragado: começa vazio
+  }
+}
+workspace.addChangeListener((e) => {
+  if (!e.isUiEvent) guardar(localStorage, blocosAtuais()); // só mudanças nos blocos, não cliques e rolagem
+});
 
 const saida = document.getElementById('saida-ast');
 function mostrar(texto, erro = false) {
@@ -61,7 +89,7 @@ for (const caminho of Object.keys(exemplos)) {
   const botao = document.createElement('button');
   botao.textContent = nome[0].toUpperCase() + nome.slice(1);
   botao.addEventListener('click', () => {
-    Blockly.serialization.workspaces.load(exemplos[caminho], workspace);
+    if (!trocarBlocos(exemplos[caminho])) return;
     workspace.cleanUp(); // organiza os scripts em coluna, sem sobreposição
     lista.querySelector('.ativo')?.classList.remove('ativo');
     botao.classList.add('ativo');
@@ -77,5 +105,31 @@ document.getElementById('btn-bandeira').addEventListener('click', () => {
     saida.hidden = true;
   } catch (e) {
     mostrar(`Não deu para animar:\n${e.message}`, true); // erros do interpretador, em português, com o caminho no AST
+  }
+});
+
+// Salvar: baixa um .json com os blocos (no executável, abre a janela "Salvar como").
+document.getElementById('btn-salvar').addEventListener('click', () => {
+  const arquivo = new Blob([JSON.stringify(blocosAtuais(), null, 2)], { type: 'application/json' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(arquivo);
+  link.download = 'minha-animacao.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+
+// Abrir: escolhe um .json salvo antes; arquivo inválido mostra o motivo na caixa vermelha.
+const escolher = /** @type {HTMLInputElement} */ (document.getElementById('arquivo'));
+document.getElementById('btn-abrir').addEventListener('click', () => escolher.click());
+escolher.addEventListener('change', async () => {
+  const arquivo = escolher.files[0];
+  escolher.value = ''; // permite abrir o mesmo arquivo de novo
+  if (!arquivo) return;
+  try {
+    if (!trocarBlocos(lerProjeto(await arquivo.text(), tiposConhecidos))) return;
+    lista.querySelector('.ativo')?.classList.remove('ativo');
+    saida.hidden = true;
+  } catch (e) {
+    mostrar(`Não deu para abrir "${arquivo.name}":\n${e.message}`, true);
   }
 });
