@@ -2,7 +2,8 @@ import * as Blockly from 'blockly/core';
 import 'blockly/blocks';
 import * as Ptbr from 'blockly/msg/pt-br';
 import { criarPalco } from './palco.js';
-import { registrarBlocos, toolbox, criarTema, workspaceParaAst, validarAst } from './blocos/index.js';
+import { registrarBlocos, toolbox, criarTema, workspaceParaAst } from './blocos/index.js';
+import { validarAST } from './interpretador/index.js';
 // Todos os exemplos de exemplos/*.workspace.json, pelo nome do arquivo.
 const exemplos = import.meta.glob('../exemplos/*.workspace.json', { eager: true, import: 'default' });
 
@@ -33,8 +34,9 @@ function mostrar(texto, erro = false) {
 
 document.getElementById('btn-ast').addEventListener('click', () => {
   const ast = astAtual();
-  const { valido, erros } = validarAst(ast);
-  mostrar((valido ? '' : `AST inválido:\n${erros.join('\n')}\n\n`) + JSON.stringify(ast, null, 2), !valido);
+  const erros = validarAST(ast); // o mesmo validador da bandeira verde
+  const lista = erros.map((e) => `  - ${e.caminho}: ${e.mensagem}`).join('\n');
+  mostrar((erros.length ? `AST inválido:\n${lista}\n\n` : '') + JSON.stringify(ast, null, 2), erros.length > 0);
 });
 
 const seletor = /** @type {HTMLSelectElement} */ (document.getElementById('exemplos'));
