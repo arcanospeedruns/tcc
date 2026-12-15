@@ -18,10 +18,13 @@ function sequencia(bloco) {
 
 const entrada = (b, nome) => sequencia(b.inputs?.[nome]?.block);
 
+// mover, girar e escalar têm os mesmos campos
+const transformacao = (tipo) => (f) => ({ tipo, para: vec(f, 'PARA'), duracao: f.DURACAO, suavizacao: f.SUAVIZACAO });
+
 // Um conversor por tipo de bloco. Os testes conferem que todo bloco
 // definido em definicoes.js tem conversor aqui, e vice-versa.
 export const conversores = {
-  anim_mover: (f) => ({ tipo: 'mover', para: vec(f, 'PARA'), duracao: f.DURACAO, suavizacao: f.SUAVIZACAO }),
+  anim_mover: transformacao('mover'),
   anim_arco: (f) => ({
     tipo: 'arco',
     para: vec(f, 'PARA'),
@@ -29,8 +32,8 @@ export const conversores = {
     duracao: f.DURACAO,
     suavizacao: f.SUAVIZACAO,
   }),
-  anim_girar: (f) => ({ tipo: 'girar', para: vec(f, 'PARA'), duracao: f.DURACAO, suavizacao: f.SUAVIZACAO }),
-  anim_escalar: (f) => ({ tipo: 'escalar', para: vec(f, 'PARA'), duracao: f.DURACAO, suavizacao: f.SUAVIZACAO }),
+  anim_girar: transformacao('girar'),
+  anim_escalar: transformacao('escalar'),
   anim_esperar: (f) => ({ tipo: 'esperar', duracao: f.DURACAO }),
   anim_comprimir_esticar: (f) => ({ tipo: 'comprimir_esticar', fator: f.FATOR, eixo: f.EIXO, duracao: f.DURACAO }),
   anim_antecipacao: (f, b) => ({
@@ -82,10 +85,8 @@ export function workspaceParaAst(workspaceJson) {
   const topo = workspaceJson?.blocks?.blocks ?? [];
   const objetos = topo.filter((b) => b.type === 'anim_objeto').map(converterObjeto);
 
-  const ids = new Set();
-  for (const o of objetos) {
-    if (ids.has(o.id)) throw new ErroConversao(`Dois objetos com o mesmo nome: "${o.id}"`);
-    ids.add(o.id);
-  }
+  objetos.forEach((o, i) => {
+    if (objetos.findIndex((p) => p.id === o.id) !== i) throw new ErroConversao(`Dois objetos com o mesmo nome: "${o.id}"`);
+  });
   return { versao: VERSAO_AST, objetos };
 }

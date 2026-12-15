@@ -1,10 +1,9 @@
 # Formato do AST (versão 1)
 
-O AST é o contrato entre as três partes do projeto:
+O AST é o contrato entre os blocos e o interpretador:
 
 ```
 blocos (Blockly) --workspaceParaAst--> AST --interpretador--> animação
-IA (texto) ------------------------------^
 ```
 
 - Gerado por `src/blocos/workspace-para-ast.js` a partir do JSON do workspace
@@ -68,7 +67,7 @@ anterior terminou.
 | `saida` | começa rápido e desacelera (ease out) | `1-(1-t)²` |
 | `entrada_saida` | acelera e desacelera (ease in/out) | smoothstep |
 
-A curva exata é decisão do interpretador (suposição: quadrática).
+A curva exata é decisão do interpretador; o interpretador atual usa curvas cúbicas.
 
 ### Movimento
 
@@ -87,7 +86,7 @@ A curva exata é decisão do interpretador (suposição: quadrática).
 | `comprimir_esticar` | `fator`, `eixo` (x\|y\|z), `duracao` | princípio **comprimir e esticar**: em `duracao/2` a escala no `eixo` vai a `fator` (×escala atual) e os outros dois eixos a `1/√fator`, mantendo o volume; na outra metade volta. `fator < 1` achata, `> 1` estica. O objeto não sai do lugar. |
 | `antecipacao` | `quantidade` (0–1), `duracao`, `corpo` | princípio **antecipação**: antes de executar `corpo`, recua no sentido oposto ao primeiro deslocamento do corpo, por `quantidade × distância` desse deslocamento, em `duracao` segundos (ease out), e então executa `corpo` a partir do ponto recuado. Se o corpo começa com `girar`, o recuo é angular. Se o corpo não tem movimento, só espera `duracao`. |
 | `continuidade` | `quantidade` (0–1), `oscilacoes` (inteiro), `duracao`, `corpo` | princípio **continuidade do movimento** (follow-through): executa `corpo` e depois, em `duracao` segundos, passa do ponto final por `quantidade × distância` do último deslocamento e oscila `oscilacoes` vezes, com amplitude decrescente, até parar no ponto final. |
-| `exagero` | `fator`, `corpo` | princípio **exagero**: multiplica por `fator` os deslocamentos (relativos ao ponto de partida de cada instrução), os ângulos girados, a `altura` dos arcos e o quanto `comprimir_esticar` se afasta de 1 (`1 + (fator_cs − 1) × fator`). Durações não mudam. |
+| `exagero` | `fator`, `corpo` | princípio **exagero**: multiplica por `fator` os deslocamentos (relativos ao ponto de partida de cada instrução), os ângulos girados, a `altura` dos arcos e o quanto `comprimir_esticar` se afasta de 1 (`1 + (fator_cs − 1) × fator`). Durações não mudam. Atenção: o destino muda. No exemplo da bola, o arco de x=0 para x=4 com exagero 1,5 termina em x=6. |
 | `timing` | `fator`, `corpo` | princípio **timing**: multiplica por `fator` todas as durações dentro do `corpo` (incluindo aninhados). `< 1` mais rápido, `> 1` mais lento. |
 
 ### Controle
