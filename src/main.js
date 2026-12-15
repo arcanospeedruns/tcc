@@ -2,18 +2,19 @@ import * as Blockly from 'blockly/core';
 import 'blockly/blocks';
 import * as Ptbr from 'blockly/msg/pt-br';
 import { criarPalco } from './palco.js';
-import { registrarBlocos, toolbox, criarTema, workspaceParaAst } from './blocos/index.js';
+import { registrarBlocos, registrarRenderizador, toolbox, criarTema, workspaceParaAst } from './blocos/index.js';
 import { validarAST } from './interpretador/index.js';
 // Todos os exemplos de exemplos/*.workspace.json, pelo nome do arquivo.
 const exemplos = import.meta.glob('../exemplos/*.workspace.json', { eager: true, import: 'default' });
 
 Blockly.setLocale(/** @type {any} */ (Ptbr)); // textos padrão do Blockly em português
 registrarBlocos(Blockly);
+registrarRenderizador(Blockly);
 
 // media: ícones e sons do Blockly servidos localmente (funciona sem internet na banca).
 const workspace = Blockly.inject('editor', {
   toolbox,
-  renderer: 'zelos', // formato de blocos do Scratch, incluído no Blockly
+  renderer: 'animablocos', // "zelos" (formato do Scratch) com blocos da largura do conteúdo: src/blocos/renderizador.js
   theme: criarTema(Blockly),
   trashcan: false, // para apagar, arraste o bloco de volta para a paleta
   zoom: { controls: false, wheel: true, startScale: 0.75 }, // botões de zoom próprios, no index.html
