@@ -25,21 +25,23 @@ function astAtual() {
 }
 
 const saida = document.getElementById('saida-ast');
-function mostrar(texto) {
+function mostrar(texto, erro = false) {
   saida.hidden = false;
   saida.textContent = texto;
+  saida.classList.toggle('erro', erro); // erro: caixa vermelha (estilo.css)
 }
 
 document.getElementById('btn-ast').addEventListener('click', () => {
   const ast = astAtual();
   const { valido, erros } = validarAst(ast);
-  mostrar((valido ? '' : `AST inválido:\n${erros.join('\n')}\n\n`) + JSON.stringify(ast, null, 2));
+  mostrar((valido ? '' : `AST inválido:\n${erros.join('\n')}\n\n`) + JSON.stringify(ast, null, 2), !valido);
 });
 
 const seletor = document.getElementById('exemplos');
 for (const caminho of Object.keys(exemplos)) {
   const nome = caminho.split('/').pop().replace('.workspace.json', '');
-  seletor.add(new Option(nome.replaceAll('-', ' '), caminho));
+  const texto = nome.replaceAll('-', ' ');
+  seletor.add(new Option(texto[0].toUpperCase() + texto.slice(1), caminho));
 }
 seletor.addEventListener('change', () => {
   if (!seletor.value) return;
@@ -54,6 +56,6 @@ document.getElementById('btn-bandeira').addEventListener('click', () => {
     palco.tocar(astAtual());
     saida.hidden = true;
   } catch (e) {
-    mostrar(e.message); // erros do interpretador, em português, com o caminho no AST
+    mostrar(`Não deu para animar:\n${e.message}`, true); // erros do interpretador, em português, com o caminho no AST
   }
 });
